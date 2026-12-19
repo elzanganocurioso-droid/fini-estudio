@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MB-820 · Diseñar el enfoque de extensión</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#141210,#eeeae4);--mute:light-dark(#5d5750,#a49d94);--acc:#c8371e;--line:light-dark(#cfcac2,#3a3530);--soft:light-dark(#f4f1ec,#2a2622)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:28px 20px 8px}
+h1{font-size:clamp(26px,5vw,42px);line-height:1.05;margin:0 0 8px;font-weight:700}
+header p{margin:0;color:var(--mute);max-width:68ch}
+header a{color:inherit}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar>div{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+button.main{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.time{font-variant-numeric:tabular-nums;color:var(--mute)}
+.st{font-size:13px;color:var(--mute)}
+.prog{flex:1 1 200px;height:8px;background:var(--line);border-radius:4px;overflow:hidden;cursor:pointer}
+.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.tabs{display:flex;gap:6px;overflow-x:auto;width:100%}
+.tabs button{min-height:36px;padding:0 12px;font-size:14px;font-weight:400;border-color:var(--line);flex:none}
+.tabs button[aria-current=true]{border-color:var(--acc);color:var(--acc);font-weight:600}
+main{max-width:1240px;margin:0 auto;padding:20px}
+section{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--panel);border-radius:14px;padding:26px;margin-bottom:22px;border:2px solid transparent;transition:border-color .3s}
+section.on{border-color:var(--acc)}
+@media(max-width:800px){section{grid-template-columns:minmax(0,1fr);padding:18px}}
+section h2{font-size:24px;line-height:1.15;margin:0 0 10px}
+section .ts{color:var(--acc);font-weight:600;font-size:14px}
+section ul{padding-left:20px;margin:8px 0 0}
+section li{margin:4px 0}
+figure{margin:0}
+svg{width:100%;height:auto;display:block;color:var(--ink);font-family:inherit}
+svg .box{fill:var(--soft);stroke:currentColor;stroke-width:1.5}
+svg .acc{fill:none;stroke:var(--acc);stroke-width:2.5}
+svg .accf{fill:var(--acc)}
+svg .t{font-size:14px;fill:currentColor}
+svg .tb{font-size:15px;font-weight:700;fill:currentColor}
+svg .ta{font-size:13px;fill:var(--acc);font-weight:600}
+svg .tm{font-size:12px;fill:var(--mute)}
+svg line,svg path.l{stroke:currentColor;stroke-width:1.5;fill:none}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.note{font-size:13px;color:var(--mute);max-width:1240px;margin:0 auto;padding:0 20px 30px}
+.note a{color:inherit}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td b{color:var(--acc)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>Extiende contratos publicados, no objetos de Microsoft: cada requisito con un dueño y las dependencias en una sola dirección</h1>
+<p>MB-820 · bloque «Design Business Central solutions». Esquema de la página de Learn <a href="https://learn.microsoft.com/en-us/training/modules/assess-business-central-architecture/design-extension-approach" target="_blank">Design an extension approach for the Business Central core solution</a>. Pulsa Play: cada esquema se ilumina cuando la explicación llega a él.</p>
+</header>
+
+<div class="bar"><div>
+<button class="main" id="play">▶ Play</button>
+<span class="time" id="time">0:00 / 4:08</span>
+<div class="prog" id="prog"><i id="fill"></i></div>
+<span class="st" id="st">audio: cargando…</span>
+<a href="https://elzanganocurioso-droid.github.io/fini-estudio/mb-820/003-design-extension-approach/audio.mp3" target="_blank" style="font-size:14px;color:var(--mute)">abrir el audio aparte</a>
+<nav class="tabs" id="tabs"></nav>
+</div></div>
+<audio id="aud" preload="auto"></audio>
+
+<main>
+<section id="s1" data-t="0">
+<div><div class="ts">0:00</div><h2>Cada requisito se mapea a un objeto AL por su intención</h2><p>El diseño parte del <b>modelo lógico</b> de AL, no de las tablas físicas de SQL.</p><ul><li>Dato de una entidad que ya existe → <code>tableextension</code> (IDs estables y data classification).</li><li>Entidad nueva → <code>table</code>.</li><li>Mostrarlo → <code>pageextension</code>, anclada a elementos estables.</li><li>Contrato hacia fuera → API page o query, versionado.</li><li>Comportamiento en un proceso → event subscriber.</li><li>Cambiar un algoritmo → interface + codeunits que la implementan.</li></ul></div><figure><svg viewBox="0 0 420 290" role="img" aria-label="Requisitos mapeados a objetos AL"><defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs><text class="tm" x="90" y="16" text-anchor="middle">requisito</text><text class="tm" x="320" y="16" text-anchor="middle">objeto AL</text><g><rect class="box" x="5" y="26" width="170" height="34" rx="6"/><text class="t" x="90" y="48" text-anchor="middle">campo en tabla base</text><line x1="175" y1="43" x2="233" y2="43" marker-end="url(#m1)"/><rect x="235" y="26" width="170" height="34" rx="6" class="acc"/><text class="ta" x="320" y="48" text-anchor="middle">tableextension</text></g><g><rect class="box" x="5" y="70" width="170" height="34" rx="6"/><text class="t" x="90" y="92" text-anchor="middle">entidad nueva</text><line x1="175" y1="87" x2="233" y2="87" marker-end="url(#m1)"/><rect class="box" x="235" y="70" width="170" height="34" rx="6"/><text class="t" x="320" y="92" text-anchor="middle">table</text></g><g><rect class="box" x="5" y="114" width="170" height="34" rx="6"/><text class="t" x="90" y="136" text-anchor="middle">verlo en una página</text><line x1="175" y1="131" x2="233" y2="131" marker-end="url(#m1)"/><rect class="box" x="235" y="114" width="170" height="34" rx="6"/><text class="t" x="320" y="136" text-anchor="middle">pageextension</text></g><g><rect class="box" x="5" y="158" width="170" height="34" rx="6"/><text class="t" x="90" y="180" text-anchor="middle">integración externa</text><line x1="175" y1="175" x2="233" y2="175" marker-end="url(#m1)"/><rect class="box" x="235" y="158" width="170" height="34" rx="6"/><text class="t" x="320" y="180" text-anchor="middle">API page / query</text></g><g><rect class="box" x="5" y="202" width="170" height="34" rx="6"/><text class="t" x="90" y="224" text-anchor="middle">lógica en un proceso</text><line x1="175" y1="219" x2="233" y2="219" marker-end="url(#m1)"/><rect class="box" x="235" y="202" width="170" height="34" rx="6"/><text class="t" x="320" y="224" text-anchor="middle">event subscriber</text></g><g><rect class="box" x="5" y="246" width="170" height="34" rx="6"/><text class="t" x="90" y="268" text-anchor="middle">cambiar un algoritmo</text><line x1="175" y1="263" x2="233" y2="263" marker-end="url(#m1)"/><rect class="box" x="235" y="246" width="170" height="34" rx="6"/><text class="t" x="320" y="268" text-anchor="middle">interface + codeunits</text></g></svg><figcaption>La tabla base sigue siendo de Microsoft; la extensión es dueña solo de sus campos y su presentación.</figcaption></figure>
+</section>
+<section id="s2" data-t="46">
+<div><div class="ts">0:46</div><h2>Los eventos reducen el acoplamiento, pero no lo eliminan</h2><ul><li>El subscriber no modifica al publisher, pero sigue dependiendo de la <b>firma</b> y del <b>significado</b> del evento.</li><li>Varios subscribers corren en <b>orden no especificado</b>: ninguno debe contar con que otro vaya antes.</li><li>Suscríbete al evento <b>más estrecho</b> que sirva.</li><li>Cuidado con <code>IsHandled</code>: crea un override implícito de un solo subscriber y es sensible a cambios en el publisher.</li></ul></div><figure><svg viewBox="0 0 420 280" role="img" aria-label="Un publisher con varios subscribers en orden no especificado"><defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs><rect class="box" x="10" y="100" width="130" height="70" rx="10"/><text class="tb" x="75" y="130" text-anchor="middle">Publisher</text><text class="tm" x="75" y="152" text-anchor="middle">firma del evento</text><rect class="box" x="260" y="20" width="150" height="44" rx="8"/><text class="t" x="335" y="47" text-anchor="middle">Subscriber A</text><rect class="box" x="260" y="113" width="150" height="44" rx="8"/><text class="t" x="335" y="140" text-anchor="middle">Subscriber B</text><rect class="box" x="260" y="206" width="150" height="44" rx="8"/><text class="t" x="335" y="233" text-anchor="middle">Subscriber C</text><line x1="140" y1="120" x2="258" y2="45" marker-end="url(#m2)"/><line x1="140" y1="135" x2="258" y2="135" marker-end="url(#m2)"/><line x1="140" y1="150" x2="258" y2="225" marker-end="url(#m2)"/><text class="ta" x="200" y="104" text-anchor="middle">¿orden?</text><text class="ta" x="200" y="270" text-anchor="middle">no especificado: ninguno depende de otro</text></svg><figcaption>El subscriber depende de la firma y la semántica del evento; nunca del orden.</figcaption></figure>
+</section>
+<section id="s3" data-t="92">
+<div><div class="ts">1:32</div><h2>Separar apps solo cuando algo cambia de verdad</h2><p>Cada campo y cada comportamiento tiene <b>un dueño</b> claro.</p><ul><li>Un campo del cliente y su validación pueden ir juntos en una <b>PTE</b>.</li><li>Un contrato de integración reutilizable puede ir en otra app si tiene otra cadencia de release u otros consumidores.</li><li>Partir cada objeto en su propia app añade coste de despliegue y de dependencias.</li></ul></div><figure><svg viewBox="0 0 420 280" role="img" aria-label="Cuatro motivos para separar una app"><defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs><rect class="box" x="60" y="10" width="300" height="44" rx="10"/><text class="t" x="210" y="37" text-anchor="middle">¿Cambia alguna de estas cuatro?</text><rect class="box" x="10" y="72" width="95" height="36" rx="6"/><text class="t" x="57" y="95" text-anchor="middle">ownership</text><rect class="box" x="113" y="72" width="95" height="36" rx="6"/><text class="t" x="160" y="95" text-anchor="middle">reuse</text><rect class="box" x="216" y="72" width="95" height="36" rx="6"/><text class="t" x="263" y="95" text-anchor="middle">permissions</text><rect class="box" x="319" y="72" width="95" height="36" rx="6"/><text class="t" x="366" y="95" text-anchor="middle">lifecycle</text><line x1="150" y1="112" x2="105" y2="158" marker-end="url(#m3)"/><line x1="270" y1="112" x2="315" y2="158" marker-end="url(#m3)"/><text class="tm" x="110" y="138">no</text><text class="tm" x="300" y="138">sí</text><rect x="10" y="160" width="190" height="70" rx="10" class="acc"/><text class="tb" x="105" y="190" text-anchor="middle">Misma app</text><text class="tm" x="105" y="212" text-anchor="middle">campo + validación juntos</text><rect class="box" x="220" y="160" width="190" height="70" rx="10"/><text class="tb" x="315" y="190" text-anchor="middle">App separada</text><text class="tm" x="315" y="212" text-anchor="middle">p. ej. contrato reutilizable</text><text class="ta" x="210" y="262" text-anchor="middle">una app por objeto = coste sin beneficio</text></svg><figcaption>Separar por ownership, reuse, permissions o lifecycle; no por costumbre.</figcaption></figure>
+</section>
+<section id="s4" data-t="133">
+<div><div class="ts">2:13</div><h2>Dependencias explícitas en app.json, en una sola dirección</h2><ul><li>Cada dependencia en <code>app.json</code>: <b>app ID, name, publisher y versión mínima</b>.</li><li>El compilador las resuelve con los <b>símbolos</b> descargados.</li><li>Forman un grafo dirigido: <b>sin ciclos</b>. Si dos apps se necesitan, baja el contrato común a una app inferior o júntalas.</li><li>Las capas reales (System Application, Business Foundation, Base Application) se confirman descargando símbolos.</li></ul></div><figure><svg viewBox="0 0 420 290" role="img" aria-label="Grafo de dependencias en una dirección y ciclo prohibido"><defs><marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs><rect class="box" x="10" y="10" width="170" height="40" rx="8"/><text class="t" x="95" y="35" text-anchor="middle">App del cliente</text><rect class="box" x="10" y="90" width="170" height="40" rx="8"/><text class="t" x="95" y="115" text-anchor="middle">App de contrato</text><rect class="box" x="10" y="170" width="170" height="40" rx="8"/><text class="t" x="95" y="195" text-anchor="middle">Base Application</text><rect class="box" x="10" y="240" width="170" height="40" rx="8"/><text class="t" x="95" y="265" text-anchor="middle">System Application</text><line x1="95" y1="50" x2="95" y2="88" marker-end="url(#m4)"/><line x1="95" y1="130" x2="95" y2="168" marker-end="url(#m4)"/><line x1="95" y1="210" x2="95" y2="238" marker-end="url(#m4)"/><text class="tm" x="104" y="74">depende de</text><rect class="box" x="240" y="40" width="80" height="40" rx="8"/><text class="t" x="280" y="65" text-anchor="middle">App X</text><rect class="box" x="240" y="140" width="80" height="40" rx="8"/><text class="t" x="280" y="165" text-anchor="middle">App Y</text><path class="l" d="M262 80 L262 138" marker-end="url(#m4)"/><path class="l" d="M298 140 L298 82" marker-end="url(#m4)"/><rect x="225" y="28" width="110" height="166" rx="12" class="acc" stroke-dasharray="6 5"/><text class="ta" x="280" y="216" text-anchor="middle">✗ ciclo</text><text class="tm" x="280" y="236" text-anchor="middle">baja el contrato</text><text class="tm" x="280" y="252" text-anchor="middle">a una app inferior</text><text class="tm" x="280" y="268" text-anchor="middle">o júntalas</text></svg><figcaption>Las flechas apuntan siempre hacia abajo; un ciclo no compila.</figcaption></figure>
+</section>
+<section id="s5" data-t="174">
+<div><div class="ts">2:54</div><h2>platform, application y runtime no son dependencias; revisa de abajo arriba</h2><ul><li><code>application</code>: símbolos mínimos de la aplicación.</li><li><code>platform</code>: base de la plataforma.</li><li><code>runtime</code>: qué funciones del lenguaje AL usa la extensión.</li></ul><p>Revisión de abajo arriba. Un buen diseño: no toca objetos de Base Application, un dueño por dato y comportamiento, dependencias en una dirección y con versión, integraciones por contratos de servicio soportados, subscribers independientes del orden, y compila y pasa tests contra la siguiente versión.</p></div><figure><svg viewBox="0 0 420 290" role="img" aria-label="Campos del manifiesto frente a dependencias y checklist de revisión"><rect class="box" x="10" y="10" width="190" height="120" rx="10"/><text class="tb" x="105" y="34" text-anchor="middle">compatibilidad</text><text class="t" x="24" y="60">application</text><text class="tm" x="112" y="60">símbolos</text><text class="t" x="24" y="84">platform</text><text class="tm" x="112" y="84">plataforma</text><text class="t" x="24" y="108">runtime</text><text class="tm" x="112" y="108">lenguaje AL</text><rect class="box" x="220" y="10" width="190" height="120" rx="10"/><text class="tb" x="315" y="34" text-anchor="middle">dependencies</text><text class="t" x="315" y="64" text-anchor="middle">otras apps</text><text class="t" x="315" y="86" text-anchor="middle">ID · publisher</text><text class="t" x="315" y="108" text-anchor="middle">versión mínima</text><text class="ta" x="210" y="76" text-anchor="middle">≠</text><rect x="10" y="145" width="400" height="135" rx="10" class="acc"/><text class="tb" x="24" y="168">Checklist de la revisión</text><text class="t" x="24" y="192">✓ sin tocar objetos de Base Application</text><text class="t" x="24" y="212">✓ un dueño por dato y por comportamiento</text><text class="t" x="24" y="232">✓ dependencias en una dirección y con versión</text><text class="t" x="24" y="252">✓ subscribers sin depender del orden</text><text class="t" x="24" y="272">✓ compila y se prueba con la siguiente versión</text></svg><figcaption>Los tres valores fijan supuestos de compatibilidad; no sustituyen a las dependencias.</figcaption></figure>
+</section>
+<section id="s6" data-t="217">
+<div style="grid-column:1/-1"><div class="ts">3:37</div><h2>Resumen para el examen</h2><table><thead><tr><th>Pregunta</th><th>Respuesta buena</th><th>Trampa</th></tr></thead><tbody><tr><td><b>Campo en tabla existente</b></td><td>tableextension + pageextension</td><td>Copiar la página o tocar el objeto base</td></tr><tr><td><b>Lógica en un proceso</b></td><td>Event subscriber al evento más estrecho</td><td>Contar con el orden de otros subscribers</td></tr><tr><td><b>IsHandled</b></td><td>Con cautela: override implícito</td><td>Usarlo como extensión normal</td></tr><tr><td><b>Varias apps</b></td><td>Solo si cambia ownership, reuse, permissions o lifecycle</td><td>Una app por objeto</td></tr><tr><td><b>Dos apps se necesitan</b></td><td>Contrato común en una app inferior, o juntarlas</td><td>Dependencia cíclica</td></tr><tr><td><b>platform / application / runtime</b></td><td>Supuestos de compatibilidad</td><td>Tomarlos por dependencias</td></tr></tbody></table></div>
+</section>
+</main>
+<p class="note">Fuente: <a href="https://learn.microsoft.com/en-us/training/modules/assess-business-central-architecture/design-extension-approach" target="_blank">Design an extension approach for the Business Central core solution</a> (Microsoft Learn, módulo «Assess the Business Central architecture»). La propia página remite al <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-extensibility-overview" target="_blank">Business Central extensibility overview</a> para el modelo de extensiones y los tipos de objeto soportados.</p>
+
+<script>
+{
+const DUR=248.63, secs=[...document.querySelectorAll('section')], marks=secs.map(s=>+s.dataset.t);
+const names=["Requisito → objeto", "Eventos", "Una app o varias", "Dependencias", "Manifiesto y revisión", "Resumen"];
+const tabs=document.getElementById('tabs'), aud=document.getElementById('aud'), play=document.getElementById('play'), fill=document.getElementById('fill'), time=document.getElementById('time'), st=document.getElementById('st');
+tabs.innerHTML=names.map((n,i)=>`<button data-i="${i}">${n}</button>`).join('');
+// Notion solo deja reproducir audio "data:" (media-src data:) pero sí deja hacer fetch a cdn.jsdelivr.net.
+// Por eso: se descarga el MP3 del repo vía jsDelivr y se convierte en data: URL.
+// Si falla, los esquemas avanzan con un reloj.
+const AUDIO_URL='https://cdn.jsdelivr.net/gh/elzanganocurioso-droid/fini-estudio@main/mb-820/003-design-extension-approach/audio.mp3';
+let hasAudio=true;
+fetch(AUDIO_URL).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.blob()})
+ .then(b=>new Promise((ok,ko)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=ko;fr.readAsDataURL(b)}))
+ .then(d=>{aud.src=d})
+ .catch(e=>{hasAudio=false;st.textContent='audio: no carga ('+e.message+'), modo reloj'});
+aud.addEventListener('canplay',()=>{st.textContent='audio: listo'});
+aud.addEventListener('playing',()=>{st.textContent='audio: sonando'});
+aud.addEventListener('error',()=>{hasAudio=false;st.textContent='audio: no carga (modo reloj)'});
+let t=0,run=false,last=0,cur=-1;
+const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+function show(){
+  let i=0;marks.forEach((m,k)=>{if(t>=m)i=k});
+  fill.style.width=(t/DUR*100)+'%';time.textContent=fmt(t)+' / '+fmt(DUR);
+  if(i!==cur){cur=i;secs.forEach((s,k)=>s.classList.toggle('on',k===i));[...tabs.children].forEach((b,k)=>b.setAttribute('aria-current',k===i));
+    if(run)secs[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})}
+}
+function tick(now){if(!run)return;if(hasAudio)t=aud.currentTime;else{t+=(now-last)/1000;last=now}if(t>=DUR){t=DUR;stop()}show();requestAnimationFrame(tick)}
+function start(){run=true;play.textContent='❚❚ Pausa';last=performance.now();if(hasAudio){aud.currentTime=t;aud.play().catch(e=>{hasAudio=false;st.textContent='audio: bloqueado ('+e.name+'), modo reloj';last=performance.now()})}requestAnimationFrame(tick)}
+function stop(){run=false;play.textContent='▶ Play';if(hasAudio)aud.pause()}
+function seek(s){t=Math.max(0,Math.min(DUR,s));if(hasAudio)aud.currentTime=t;cur=-1;show();secs[cur].scrollIntoView({block:'center'})}
+play.addEventListener('click',()=>run?stop():start());
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)seek(marks[+b.dataset.i])});
+document.getElementById('prog').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();seek((e.clientX-r.left)/r.width*DUR)});
+aud.addEventListener('ended',stop);
+show();
+}
+</script>
+</body>
+</html>
