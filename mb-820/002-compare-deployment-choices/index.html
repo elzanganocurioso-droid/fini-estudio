@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MB-820 · Online u on-premises</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#141210,#eeeae4);--mute:light-dark(#5d5750,#a49d94);--acc:#c8371e;--line:light-dark(#cfcac2,#3a3530);--soft:light-dark(#f4f1ec,#2a2622)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:28px 20px 8px}
+h1{font-size:clamp(26px,5vw,42px);line-height:1.05;margin:0 0 8px;font-weight:700}
+header p{margin:0;color:var(--mute);max-width:68ch}
+header a{color:inherit}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar>div{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+button.main{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.time{font-variant-numeric:tabular-nums;color:var(--mute)}
+.st{font-size:13px;color:var(--mute)}
+.prog{flex:1 1 200px;height:8px;background:var(--line);border-radius:4px;overflow:hidden;cursor:pointer}
+.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.tabs{display:flex;gap:6px;overflow-x:auto;width:100%}
+.tabs button{min-height:36px;padding:0 12px;font-size:14px;font-weight:400;border-color:var(--line);flex:none}
+.tabs button[aria-current=true]{border-color:var(--acc);color:var(--acc);font-weight:600}
+main{max-width:1240px;margin:0 auto;padding:20px}
+section{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--panel);border-radius:14px;padding:26px;margin-bottom:22px;border:2px solid transparent;transition:border-color .3s}
+section.on{border-color:var(--acc)}
+@media(max-width:800px){section{grid-template-columns:minmax(0,1fr);padding:18px}}
+section h2{font-size:24px;line-height:1.15;margin:0 0 10px}
+section .ts{color:var(--acc);font-weight:600;font-size:14px}
+section ul{padding-left:20px;margin:8px 0 0}
+section li{margin:4px 0}
+figure{margin:0}
+svg{width:100%;height:auto;display:block;color:var(--ink);font-family:inherit}
+svg .box{fill:var(--soft);stroke:currentColor;stroke-width:1.5}
+svg .acc{fill:none;stroke:var(--acc);stroke-width:2.5}
+svg .accf{fill:var(--acc)}
+svg .t{font-size:14px;fill:currentColor}
+svg .tb{font-size:15px;font-weight:700;fill:currentColor}
+svg .ta{font-size:13px;fill:var(--acc);font-weight:600}
+svg .tm{font-size:12px;fill:var(--mute)}
+svg line,svg path.l{stroke:currentColor;stroke-width:1.5;fill:none}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.note{font-size:13px;color:var(--mute);max-width:1240px;margin:0 auto;padding:0 20px 30px}
+.note a{color:inherit}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td b{color:var(--acc)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>Online u on-premises: decide quién opera la plataforma, y que mande un requisito, no las ganas de control</h1>
+<p>MB-820 · bloque «Design Business Central solutions». Esquema de la página de Learn <a href="https://learn.microsoft.com/en-us/training/modules/assess-business-central-architecture/compare-deployment-choices" target="_blank">Compare Business Central online and on-premises deployment choices</a>. Pulsa Play: cada esquema se ilumina cuando la explicación llega a él.</p>
+</header>
+
+<div class="bar"><div>
+<button class="main" id="play">▶ Play</button>
+<span class="time" id="time">0:00 / 4:56</span>
+<div class="prog" id="prog"><i id="fill"></i></div>
+<span class="st" id="st">audio: cargando…</span>
+<a href="https://elzanganocurioso-droid.github.io/fini-estudio/mb-820/002-compare-deployment-choices/audio.mp3" target="_blank" style="font-size:14px;color:var(--mute)">abrir el audio aparte</a>
+<nav class="tabs" id="tabs"></nav>
+</div></div>
+<audio id="aud" preload="auto"></audio>
+
+<main>
+<section id="s1" data-t="0">
+<div><div class="ts">0:00</div><h2>La primera decisión: quién es dueño de la plataforma</h2><p>Antes de diseñar una sola extensión hay que decidir el despliegue, porque fija qué restricciones heredan todas.</p><ul><li><b>Online</b> es SaaS: Microsoft opera infraestructura, service tier, base de datos y actualizaciones.</li><li><b>On-premises</b>: todo eso lo opera el cliente o su hosting partner.</li><li>En los dos casos, el cliente sigue siendo dueño de la <b>solución</b>: configuración, usuarios y permisos, datos, integraciones y extensiones.</li></ul></div><figure><svg viewBox="0 0 420 290" role="img" aria-label="Reparto de responsabilidades online y on-premises"><text class="ta" x="105" y="18" text-anchor="middle">ONLINE</text><text class="ta" x="315" y="18" text-anchor="middle">ON-PREMISES</text><rect class="box" x="10" y="30" width="190" height="120" rx="10"/><text class="tb" x="105" y="62" text-anchor="middle">Microsoft</text><text class="t" x="105" y="86" text-anchor="middle">infraestructura</text><text class="t" x="105" y="106" text-anchor="middle">service tier + BD</text><text class="t" x="105" y="126" text-anchor="middle">updates</text><rect class="box" x="220" y="30" width="190" height="120" rx="10"/><text class="tb" x="315" y="62" text-anchor="middle">Cliente / partner</text><text class="t" x="315" y="86" text-anchor="middle">SO, SQL, servidor BC</text><text class="t" x="315" y="106" text-anchor="middle">backups, certificados</text><text class="t" x="315" y="126" text-anchor="middle">cuándo aplicar updates</text><text class="tm" x="210" y="178" text-anchor="middle">en los dos casos, siempre del cliente</text><rect x="10" y="188" width="400" height="90" rx="10" class="acc"/><text class="tb" x="210" y="218" text-anchor="middle">La solución</text><text class="t" x="210" y="242" text-anchor="middle">configuración · identidades y permisos · datos</text><text class="t" x="210" y="262" text-anchor="middle">integraciones · extensiones instaladas</text></svg><figcaption>Lo que cambia es quién opera la plataforma; la solución es siempre del cliente.</figcaption></figure>
+</section>
+<section id="s2" data-t="56">
+<div><div class="ts">0:56</div><h2>Cinco áreas donde se nota la diferencia</h2><ul><li><b>Base de datos</b>: en online no hay acceso directo; solo objetos AL, APIs, web services y conectores.</li><li><b>Updates</b>: online los programa Microsoft y te da preview en sandbox; on-premises los planifica y aplica el dueño del entorno.</li><li><b>Disponibilidad y recuperación</b>: online, Microsoft; on-premises, el dueño diseña backup, monitorización y alta disponibilidad.</li></ul></div><figure><svg viewBox="0 0 420 300" role="img" aria-label="Tabla de cinco áreas: quién se encarga"><text class="tm" x="180" y="18" text-anchor="middle">online</text><text class="tm" x="335" y="18" text-anchor="middle">on-premises</text><g><text class="t" x="10" y="52">Infraestructura</text><rect class="box" x="120" y="32" width="120" height="30" rx="6"/><text class="t" x="180" y="52" text-anchor="middle">Microsoft</text><rect class="box" x="275" y="32" width="120" height="30" rx="6"/><text class="t" x="335" y="52" text-anchor="middle">dueño</text></g><g><text class="t" x="10" y="104">Base de datos</text><rect x="120" y="84" width="120" height="30" rx="6" class="acc"/><text class="ta" x="180" y="104" text-anchor="middle">sin acceso</text><rect class="box" x="275" y="84" width="120" height="30" rx="6"/><text class="t" x="335" y="104" text-anchor="middle">SQL del dueño</text></g><g><text class="t" x="10" y="156">Updates</text><rect class="box" x="120" y="136" width="120" height="30" rx="6"/><text class="t" x="180" y="156" text-anchor="middle">Microsoft</text><rect class="box" x="275" y="136" width="120" height="30" rx="6"/><text class="t" x="335" y="156" text-anchor="middle">dueño</text></g><g><text class="t" x="10" y="208">Extensiones</text><rect class="box" x="120" y="188" width="120" height="30" rx="6"/><text class="t" x="180" y="208" text-anchor="middle">PTE / AppSource</text><rect class="box" x="275" y="188" width="120" height="30" rx="6"/><text class="t" x="335" y="208" text-anchor="middle">+ OnPrem</text></g><g><text class="t" x="10" y="260">Recuperación</text><rect class="box" x="120" y="240" width="120" height="30" rx="6"/><text class="t" x="180" y="260" text-anchor="middle">Microsoft</text><rect class="box" x="275" y="240" width="120" height="30" rx="6"/><text class="t" x="335" y="260" text-anchor="middle">dueño</text></g></svg><figcaption>Más control en on-premises significa más trabajo: disponibilidad, seguridad, capacidad y upgrades.</figcaption></figure>
+</section>
+<section id="s3" data-t="111">
+<div><div class="ts">1:51</div><h2>target Cloud frente a target OnPrem: la decisión de portabilidad</h2><ul><li>Una extensión para online usa <code>"target": "Cloud"</code> y no puede usar APIs limitadas a on-premises.</li><li>Eso empuja a diseños portables: <b>eventos, APIs, isolated storage</b> y servicios aprobados.</li><li><code>"target": "OnPrem"</code> abre capacidades extra, como parte de la interoperabilidad con <b>.NET</b>.</li><li>Pero una extensión que depende de algo solo de on-premises <b>no pasa a online sin cambios</b>.</li></ul></div><figure><svg viewBox="0 0 420 280" role="img" aria-label="Una app Cloud funciona en los dos sitios; una app OnPrem solo en on-premises"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs><rect class="box" x="10" y="30" width="150" height="70" rx="10"/><text class="tb" x="85" y="60" text-anchor="middle">target: Cloud</text><text class="tm" x="85" y="82" text-anchor="middle">eventos, APIs</text><rect class="box" x="10" y="170" width="150" height="70" rx="10"/><text class="tb" x="85" y="200" text-anchor="middle">target: OnPrem</text><text class="tm" x="85" y="222" text-anchor="middle">.NET interop…</text><rect class="box" x="270" y="30" width="140" height="60" rx="10"/><text class="tb" x="340" y="65" text-anchor="middle">Online</text><rect class="box" x="270" y="180" width="140" height="60" rx="10"/><text class="tb" x="340" y="215" text-anchor="middle">On-premises</text><line x1="160" y1="60" x2="268" y2="60" marker-end="url(#ar)"/><line x1="160" y1="75" x2="268" y2="200" marker-end="url(#ar)"/><line x1="160" y1="210" x2="268" y2="210" marker-end="url(#ar)"/><path class="acc" d="M160 190 L262 90" stroke-dasharray="6 5"/><text class="ta" x="85" y="130" text-anchor="middle">✗ OnPrem no pasa</text><text class="ta" x="85" y="146" text-anchor="middle">a online sin cambios</text></svg><figcaption>Cloud es la opción portable; OnPrem gana capacidades y pierde portabilidad.</figcaption></figure>
+</section>
+<section id="s4" data-t="158">
+<div><div class="ts">2:38</div><h2>Tener SQL a mano no convierte SQL en la frontera de la extensión</h2><p>Aunque en on-premises el administrador controle la base de datos, escribir directamente en SQL se salta:</p><ul><li>las validaciones,</li><li>los <b>eventos</b>,</li><li>los <b>permisos</b>,</li><li>y las reglas internas de la aplicación.</li></ul><p>La lógica de negocio va siempre por AL y por las interfaces de servicio de Business Central.</p></div><figure><svg viewBox="0 0 420 270" role="img" aria-label="Escribir por AL pasa por validaciones, eventos y permisos; escribir por SQL se los salta"><defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs><rect class="box" x="10" y="40" width="110" height="60" rx="10"/><text class="tb" x="65" y="76" text-anchor="middle">AL / API</text><rect x="150" y="20" width="130" height="100" rx="10" class="acc"/><text class="t" x="215" y="48" text-anchor="middle">validaciones</text><text class="t" x="215" y="72" text-anchor="middle">eventos</text><text class="t" x="215" y="96" text-anchor="middle">permisos</text><rect class="box" x="310" y="100" width="100" height="70" rx="10"/><text class="tb" x="360" y="140" text-anchor="middle">BD</text><line x1="120" y1="70" x2="148" y2="70" marker-end="url(#ar2)"/><line x1="280" y1="80" x2="320" y2="98" marker-end="url(#ar2)"/><rect class="box" x="10" y="190" width="110" height="60" rx="10"/><text class="tb" x="65" y="226" text-anchor="middle">SQL directo</text><path class="acc" d="M120 220 L330 220 L352 172" stroke-dasharray="6 5"/><text class="ta" x="220" y="244" text-anchor="middle">✗ se salta todo lo de arriba</text></svg><figcaption>Que se pueda escribir en SQL no significa que se deba.</figcaption></figure>
+</section>
+<section id="s5" data-t="202">
+<div><div class="ts">3:22</div><h2>Recomendar con requisitos y dejarlo escrito</h2><p>Requisitos en cuatro grupos: <b>servicio</b> (región, disponibilidad, data residency), <b>aplicación</b> (funcionalidades y diferencias on-premises), <b>integración</b> (APIs, red, autenticación, acceso directo) y <b>operación</b> (seguridad, backups, recuperación, upgrades).</p><ul><li><b>Online</b> encaja si todo cabe en las extensiones e integraciones soportadas y quieres que Microsoft opere y actualice.</li><li><b>On-premises</b>, solo con un requisito verificado de control local o una capacidad solo on-premises, aceptando toda la operación.</li></ul></div><figure><svg viewBox="0 0 420 290" role="img" aria-label="Árbol de decisión online u on-premises"><defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs><rect class="box" x="60" y="10" width="300" height="60" rx="10"/><text class="t" x="210" y="36" text-anchor="middle">¿Hay un requisito VERIFICADO que pida</text><text class="t" x="210" y="56" text-anchor="middle">control local o algo solo on-premises?</text><line x1="150" y1="70" x2="105" y2="118" marker-end="url(#ar3)"/><line x1="270" y1="70" x2="315" y2="118" marker-end="url(#ar3)"/><text class="tm" x="112" y="96">no</text><text class="tm" x="300" y="96">sí</text><rect x="10" y="120" width="190" height="60" rx="10" class="acc"/><text class="tb" x="105" y="146" text-anchor="middle">Online</text><text class="tm" x="105" y="166" text-anchor="middle">Microsoft opera y actualiza</text><rect class="box" x="220" y="120" width="190" height="60" rx="10"/><text class="tb" x="315" y="146" text-anchor="middle">On-premises</text><text class="tm" x="315" y="166" text-anchor="middle">y asumes toda la operación</text><rect class="box" x="10" y="205" width="400" height="75" rx="10"/><text class="tb" x="24" y="228">Decision record</text><text class="t" x="24" y="250">requisitos · restricciones · dueño de cada tarea</text><text class="t" x="24" y="270">fuente y fecha · qué dispara una nueva revisión</text></svg><figcaption>«Quiero control» no es un requisito; una regulación o una integración concreta sí.</figcaption></figure>
+</section>
+<section id="s6" data-t="264">
+<div style="grid-column:1/-1"><div class="ts">4:24</div><h2>Resumen para el examen</h2><table><thead><tr><th>Tema</th><th>Online</th><th>On-premises</th></tr></thead><tbody><tr><td><b>Quién opera</b></td><td>Microsoft</td><td>Cliente o hosting partner</td></tr><tr><td><b>Base de datos</b></td><td>Sin acceso directo</td><td>SQL del dueño, pero la lógica va por AL</td></tr><tr><td><b>Updates</b></td><td>Los programa Microsoft, preview en sandbox</td><td>Los planifica y aplica el dueño</td></tr><tr><td><b>target</b></td><td>Cloud, portable</td><td>OnPrem: más capacidades, no pasa a online sin cambios</td></tr><tr><td><b>Criterio</b></td><td colspan="2">Requisitos verificados y un decision record, nunca «quiero control»</td></tr></tbody></table></div>
+</section>
+</main>
+<p class="note">Fuente: <a href="https://learn.microsoft.com/en-us/training/modules/assess-business-central-architecture/compare-deployment-choices" target="_blank">Compare Business Central online and on-premises deployment choices</a> (Microsoft Learn, módulo «Assess the Business Central architecture»). Para diferencias concretas de funcionalidades, la propia página remite a <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/features-not-implemented-on-premises" target="_blank">Features not implemented in on-premises deployments</a>, que cambia en cada release wave.</p>
+
+<script>
+{
+const DUR=296.96, secs=[...document.querySelectorAll('section')], marks=secs.map(s=>+s.dataset.t);
+const names=["Quién opera qué", "Cinco áreas", "Cloud vs OnPrem", "SQL no es la frontera", "Decidir con requisitos", "Resumen"];
+const tabs=document.getElementById('tabs'), aud=document.getElementById('aud'), play=document.getElementById('play'), fill=document.getElementById('fill'), time=document.getElementById('time'), st=document.getElementById('st');
+tabs.innerHTML=names.map((n,i)=>`<button data-i="${i}">${n}</button>`).join('');
+// Notion solo deja reproducir audio "data:" (media-src data:) pero sí deja hacer fetch a cdn.jsdelivr.net.
+// Por eso: se descarga el MP3 del repo vía jsDelivr y se convierte en data: URL.
+// Si falla, los esquemas avanzan con un reloj.
+const AUDIO_URL='https://cdn.jsdelivr.net/gh/elzanganocurioso-droid/fini-estudio@main/mb-820/002-compare-deployment-choices/audio.mp3';
+let hasAudio=true;
+fetch(AUDIO_URL).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.blob()})
+ .then(b=>new Promise((ok,ko)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=ko;fr.readAsDataURL(b)}))
+ .then(d=>{aud.src=d})
+ .catch(e=>{hasAudio=false;st.textContent='audio: no carga ('+e.message+'), modo reloj'});
+aud.addEventListener('canplay',()=>{st.textContent='audio: listo'});
+aud.addEventListener('playing',()=>{st.textContent='audio: sonando'});
+aud.addEventListener('error',()=>{hasAudio=false;st.textContent='audio: no carga (modo reloj)'});
+let t=0,run=false,last=0,cur=-1;
+const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+function show(){
+  let i=0;marks.forEach((m,k)=>{if(t>=m)i=k});
+  fill.style.width=(t/DUR*100)+'%';time.textContent=fmt(t)+' / '+fmt(DUR);
+  if(i!==cur){cur=i;secs.forEach((s,k)=>s.classList.toggle('on',k===i));[...tabs.children].forEach((b,k)=>b.setAttribute('aria-current',k===i));
+    if(run)secs[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})}
+}
+function tick(now){if(!run)return;if(hasAudio)t=aud.currentTime;else{t+=(now-last)/1000;last=now}if(t>=DUR){t=DUR;stop()}show();requestAnimationFrame(tick)}
+function start(){run=true;play.textContent='❚❚ Pausa';last=performance.now();if(hasAudio){aud.currentTime=t;aud.play().catch(e=>{hasAudio=false;st.textContent='audio: bloqueado ('+e.name+'), modo reloj';last=performance.now()})}requestAnimationFrame(tick)}
+function stop(){run=false;play.textContent='▶ Play';if(hasAudio)aud.pause()}
+function seek(s){t=Math.max(0,Math.min(DUR,s));if(hasAudio)aud.currentTime=t;cur=-1;show();secs[cur].scrollIntoView({block:'center'})}
+play.addEventListener('click',()=>run?stop():start());
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)seek(marks[+b.dataset.i])});
+document.getElementById('prog').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();seek((e.clientX-r.left)/r.width*DUR)});
+aud.addEventListener('ended',stop);
+show();
+}
+</script>
+</body>
+</html>
