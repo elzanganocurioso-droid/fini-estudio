@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MB-820 · Capas y módulos de la aplicación</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#141210,#eeeae4);--mute:light-dark(#5d5750,#a49d94);--acc:#c8371e;--line:light-dark(#cfcac2,#3a3530);--soft:light-dark(#f4f1ec,#2a2622)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:28px 20px 8px}
+h1{font-size:clamp(26px,5vw,42px);line-height:1.05;margin:0 0 8px;font-weight:700}
+header p{margin:0;color:var(--mute);max-width:68ch}
+header a{color:inherit}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar>div{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+button.main{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.time{font-variant-numeric:tabular-nums;color:var(--mute)}
+.st{font-size:13px;color:var(--mute)}
+.prog{flex:1 1 200px;height:8px;background:var(--line);border-radius:4px;overflow:hidden;cursor:pointer}
+.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.tabs{display:flex;gap:6px;overflow-x:auto;width:100%}
+.tabs button{min-height:36px;padding:0 12px;font-size:14px;font-weight:400;border-color:var(--line);flex:none}
+.tabs button[aria-current=true]{border-color:var(--acc);color:var(--acc);font-weight:600}
+main{max-width:1240px;margin:0 auto;padding:20px}
+section{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--panel);border-radius:14px;padding:26px;margin-bottom:22px;border:2px solid transparent;transition:border-color .3s}
+section.on{border-color:var(--acc)}
+@media(max-width:800px){section{grid-template-columns:minmax(0,1fr);padding:18px}}
+section h2{font-size:24px;line-height:1.15;margin:0 0 10px}
+section .ts{color:var(--acc);font-weight:600;font-size:14px}
+section ul{padding-left:20px;margin:8px 0 0}
+section li{margin:4px 0}
+figure{margin:0}
+svg{width:100%;height:auto;display:block;color:var(--ink);font-family:inherit}
+svg .box{fill:var(--soft);stroke:currentColor;stroke-width:1.5}
+svg .acc{fill:none;stroke:var(--acc);stroke-width:2.5}
+svg .accf{fill:var(--acc)}
+svg .t{font-size:14px;fill:currentColor}
+svg .tb{font-size:15px;font-weight:700;fill:currentColor}
+svg .ta{font-size:13px;fill:var(--acc);font-weight:600}
+svg .tm{font-size:12px;fill:var(--mute)}
+svg line,svg path.l{stroke:currentColor;stroke-width:1.5;fill:none}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.note{font-size:13px;color:var(--mute);max-width:1240px;margin:0 auto;padding:0 20px 30px}
+.note a{color:inherit}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td b{color:var(--acc)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>Las dependencias solo apuntan hacia abajo, y lo que se usa de otro módulo es su fachada pública, nunca su código interno</h1>
+<p>MB-820 · bloque «Design Business Central solutions». Esquema de la página de Learn <a href="https://learn.microsoft.com/en-us/training/modules/analyze-business-central-apps/application-layers-modules" target="_blank">Distinguish Business Central application layers and modules</a>. Pulsa Play: cada esquema se ilumina cuando la explicación llega a él.</p>
+</header>
+
+<div class="bar"><div>
+<button class="main" id="play">▶ Play</button>
+<span class="time" id="time">0:00 / 4:04</span>
+<div class="prog" id="prog"><i id="fill"></i></div>
+<span class="st" id="st">audio: cargando…</span>
+<a href="https://elzanganocurioso-droid.github.io/fini-estudio/mb-820/009-application-layers-modules/audio.mp3" target="_blank" style="font-size:14px;color:var(--mute)">abrir el audio aparte</a>
+<nav class="tabs" id="tabs"></nav>
+</div></div>
+<audio id="aud" preload="auto"></audio>
+
+<main>
+<section id="s1" data-t="0">
+<div><div class="ts">0:00</div><h2>Cuatro capas, cada una con su responsabilidad</h2><ul><li><b>Platform</b>: runtime, compilador AL, cliente, web services, background sessions. No se modifica: se construye encima.</li><li><b>System Application</b>: módulos open source reutilizables (strings, email, notificaciones) que envuelven lo inseguro tras <b>fachadas públicas</b>.</li><li><b>Base Application</b>: la lógica estándar (ventas, compras, inventario). Consume las capas de abajo.</li><li><b>Otros módulos y extensiones</b>: añaden sin cambiar plataforma ni código estándar.</li></ul></div><figure><svg viewBox="0 0 420 280" role="img" aria-label="Pila de cuatro capas de Business Central"><rect class="box" x="30" y="10" width="360" height="52" rx="10"/><text class="tb" x="210" y="33" text-anchor="middle">Extensiones y otros módulos</text><text class="tm" x="210" y="52" text-anchor="middle">añaden sin tocar lo de abajo</text><rect class="box" x="30" y="76" width="360" height="52" rx="10"/><text class="tb" x="210" y="99" text-anchor="middle">Base Application</text><text class="tm" x="210" y="118" text-anchor="middle">ventas · compras · inventario</text><rect class="box" x="30" y="142" width="360" height="52" rx="10"/><text class="tb" x="210" y="165" text-anchor="middle">System Application</text><text class="tm" x="210" y="184" text-anchor="middle">open source · fachadas públicas seguras</text><rect x="30" y="208" width="360" height="62" rx="10" class="acc"/><text class="tb" x="210" y="233" text-anchor="middle">Platform</text><text class="tm" x="210" y="254" text-anchor="middle">runtime · compilador AL · servicios · no se modifica</text></svg><figcaption>Cada capa consume la de debajo; la plataforma no se toca.</figcaption></figure>
+</section>
+<section id="s2" data-t="48">
+<div><div class="ts">0:48</div><h2>Una capa solo depende de la suya o de las de abajo</h2><p>Ejemplo de la página: calcular una fecha de entrega.</p><ul><li>Si solo usa funciones de calendario de un módulo de la System Application, la dependencia apunta <b>hacia abajo</b>: bien.</li><li>Si ese módulo de sistema llama a una tabla de ventas personalizada, la capa baja depende de una alta: <b>no reutilizable</b> y, si la extensión de ventas también llama al módulo, <b>ciclo</b>.</li></ul></div><figure><svg viewBox="0 0 420 270" role="img" aria-label="Dependencia hacia abajo válida y hacia arriba que crea un ciclo"><defs><marker id="a9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="110" y="14" width="200" height="56" rx="10"/><text class="tb" x="210" y="38" text-anchor="middle">Extensión de ventas</text><text class="tm" x="210" y="57" text-anchor="middle">tabla de ventas propia</text><rect class="box" x="110" y="190" width="200" height="56" rx="10"/><text class="tb" x="210" y="214" text-anchor="middle">Módulo de sistema</text><text class="tm" x="210" y="233" text-anchor="middle">funciones de calendario</text><line x1="170" y1="72" x2="170" y2="186" marker-end="url(#a9)"/><text class="t" x="160" y="125" text-anchor="end">llama hacia</text><text class="t" x="160" y="143" text-anchor="end">abajo: bien</text><path d="M250 188 L250 74" stroke="#c8371e" stroke-width="2.5" stroke-dasharray="6 4" fill="none" marker-end="url(#r9)"/><text class="ta" x="262" y="125">hacia arriba:</text><text class="ta" x="262" y="143">ciclo</text></svg><figcaption>La flecha hacia arriba hace el módulo no reutilizable y cierra un ciclo.</figcaption></figure>
+</section>
+<section id="s3" data-t="89">
+<div><div class="ts">1:29</div><h2>El manifiesto dice de quién dependes y desde qué versión</h2><ul><li><code>application</code>: la versión <b>mínima</b> de la aplicación de Business Central a la que apunta la extensión.</li><li><code>dependencies</code>: cada app requerida por app ID, nombre, publisher y versión.</li><li>La versión de una dependencia es un <b>mínimo compatible</b>, no un rango abierto.</li><li>Comprueba que cada dependencia existe en todos los países o regiones que la app cubre.</li><li>Lo instalado también se ve en la página <b>Extension Management</b>.</li></ul></div><figure><svg viewBox="0 0 420 270" role="img" aria-label="Propiedades application y dependencies del app.json"><rect class="box" x="10" y="10" width="400" height="250" rx="10"/><text class="tb" x="30" y="40">app.json</text><text class="t" x="30" y="76">"application": "27.0.0.0"</text><text class="ta" x="30" y="98">→ versión mínima de la aplicación estándar</text><text class="t" x="30" y="136">"dependencies": [</text><text class="t" x="50" y="158">{ id, name, publisher,</text><text class="t" x="50" y="178">  "version": "2.1.0.0" } ]</text><text class="ta" x="30" y="204">→ apps que deben resolverse antes</text><rect x="24" y="216" width="372" height="34" rx="8" class="acc"/><text class="tb" x="210" y="238" text-anchor="middle">version = mínimo, no un rango abierto</text></svg><figcaption>Las versiones del ejemplo son ilustrativas; lo que cuenta es que marcan un mínimo.</figcaption></figure>
+</section>
+<section id="s4" data-t="133">
+<div><div class="ts">2:13</div><h2>Cinco pasos para revisar una cadena de dependencias</h2><p>Se recorre desde la app hacia su dependencia más baja:</p><ol><li>Qué app es dueña de cada objeto referenciado.</li><li>Que la dependencia está en <code>app.json</code>.</li><li>Que apunta a la misma capa o a una inferior.</li><li>Que no hay dos apps que se referencien, directa o indirectamente.</li><li>Que cada app y su versión mínima existen en el entorno destino.</li></ol><p>Dependencia que falta: no compila o no instala. Dependencia circular: problema de <b>diseño</b>.</p></div><figure><svg viewBox="0 0 420 280" role="img" aria-label="Cinco pasos de revisión y tres salidas para un ciclo"><rect class="box" x="10" y="10" width="190" height="260" rx="10"/><text class="tb" x="105" y="36" text-anchor="middle">Revisión</text><text class="t" x="24" y="70">1 dueño del objeto</text><text class="t" x="24" y="104">2 está en app.json</text><text class="t" x="24" y="138">3 apunta abajo</text><text class="t" x="24" y="172">4 sin ciclos</text><text class="t" x="24" y="206">5 existe en destino</text><text class="tm" x="24" y="244">de la app a lo más bajo</text><rect x="220" y="10" width="190" height="260" rx="10" class="acc"/><text class="tb" x="315" y="36" text-anchor="middle">Si hay ciclo</text><text class="t" x="234" y="74">cambiar la frontera</text><text class="t" x="234" y="120">contrato común en</text><text class="t" x="234" y="138">una app inferior</text><text class="t" x="234" y="184">eventos: invierten el</text><text class="t" x="234" y="202">control, no el paquete</text></svg><figcaption>Un ciclo no se arregla quitando una referencia: se arregla cambiando la frontera.</figcaption></figure>
+</section>
+<section id="s5" data-t="178">
+<div><div class="ts">2:58</div><h2>La API de un módulo es su fachada; lo demás, Internal</h2><ul><li>Cada módulo de la System Application es un proyecto con su propio <code>app.json</code> y <b>un único codeunit fachada</b>.</li><li>API pública = la fachada + lo marcado <code>Access = Public</code>. La implementación va con <code>Access = Internal</code>.</li><li>Ejemplo: una fachada pública <code>CalculateShipmentDate</code> con la búsqueda en el calendario y la validación internas.</li><li>Si otras apps llaman al codeunit interno, pasa a ser parte del <b>contrato efectivo</b> aunque nadie lo quisiera.</li></ul></div><figure><svg viewBox="0 0 420 270" role="img" aria-label="Fachada pública delante de codeunits internos"><defs><marker id="c9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs><rect class="box" x="10" y="100" width="110" height="60" rx="10"/><text class="tb" x="65" y="126" text-anchor="middle">App que</text><text class="tb" x="65" y="145" text-anchor="middle">depende</text><line x1="120" y1="130" x2="166" y2="130" marker-end="url(#c9)"/><rect x="170" y="10" width="240" height="250" rx="10" class="box"/><text class="tm" x="290" y="30" text-anchor="middle">módulo</text><rect x="184" y="100" width="212" height="60" rx="8" class="acc"/><text class="tb" x="290" y="124" text-anchor="middle">Fachada · Public</text><text class="t" x="290" y="145" text-anchor="middle">CalculateShipmentDate</text><rect x="184" y="42" width="212" height="44" rx="8" class="box"/><text class="t" x="290" y="69" text-anchor="middle">calendario · Internal</text><rect x="184" y="176" width="212" height="44" rx="8" class="box"/><text class="t" x="290" y="203" text-anchor="middle">validación · Internal</text><text class="tm" x="290" y="246" text-anchor="middle">lo interno se cambia sin romper a nadie</text></svg><figcaption>Un API pequeño e intencionado reduce lo que el publisher tiene que mantener compatible.</figcaption></figure>
+</section>
+<section id="s6" data-t="220">
+<div style="grid-column:1/-1"><div class="ts">3:40</div><h2>Resumen para el examen</h2><table><thead><tr><th>Pregunta</th><th>Respuesta buena</th><th>Trampa</th></tr></thead><tbody><tr><td><b>Dirección de dependencias</b></td><td>Misma capa o inferior</td><td>System App llamando a una tabla de una extensión</td></tr><tr><td><b>application en app.json</b></td><td>Versión mínima de la app estándar</td><td>Confundirla con la plataforma</td></tr><tr><td><b>version de una dependencia</b></td><td>Mínimo compatible</td><td>Leerla como rango abierto</td></tr><tr><td><b>Dependencia circular</b></td><td>Cambiar la frontera: contrato abajo, fachada o eventos</td><td>Solo quitar la referencia</td></tr><tr><td><b>API de un módulo</b></td><td>Fachada + Access = Public</td><td>Llamar a codeunits Internal</td></tr><tr><td><b>Tipo de app</b></td><td>Por lo que hace</td><td>Deducirlo de sus dependencias</td></tr></tbody></table></div>
+</section>
+</main>
+<p class="note">Fuente: <a href="https://learn.microsoft.com/en-us/training/modules/analyze-business-central-apps/application-layers-modules" target="_blank">Distinguish Business Central application layers and modules</a> (Microsoft Learn, módulo «Analyze Business Central apps»). Las versiones del esquema de app.json son ilustrativas, no de la página. La propia página remite a la <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/application/" target="_blank">System and Base Application reference</a> para saber a qué app pertenece un objeto.</p>
+
+<script>
+{
+const DUR=244.04, secs=[...document.querySelectorAll('section')], marks=secs.map(s=>+s.dataset.t);
+const names=["Las capas", "Dirección", "app.json", "Revisar la cadena", "Fachada pública", "Resumen"];
+const tabs=document.getElementById('tabs'), aud=document.getElementById('aud'), play=document.getElementById('play'), fill=document.getElementById('fill'), time=document.getElementById('time'), st=document.getElementById('st');
+tabs.innerHTML=names.map((n,i)=>`<button data-i="${i}">${n}</button>`).join('');
+// Notion solo deja reproducir audio "data:" (media-src data:) pero sí deja hacer fetch a cdn.jsdelivr.net.
+// Por eso: se descarga el MP3 del repo vía jsDelivr y se convierte en data: URL.
+// Si falla, los esquemas avanzan con un reloj.
+const AUDIO_URL='https://cdn.jsdelivr.net/gh/elzanganocurioso-droid/fini-estudio@main/mb-820/009-application-layers-modules/audio.mp3';
+let hasAudio=true;
+fetch(AUDIO_URL).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.blob()})
+ .then(b=>new Promise((ok,ko)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=ko;fr.readAsDataURL(b)}))
+ .then(d=>{aud.src=d})
+ .catch(e=>{hasAudio=false;st.textContent='audio: no carga ('+e.message+'), modo reloj'});
+aud.addEventListener('canplay',()=>{st.textContent='audio: listo'});
+aud.addEventListener('playing',()=>{st.textContent='audio: sonando'});
+aud.addEventListener('error',()=>{hasAudio=false;st.textContent='audio: no carga (modo reloj)'});
+let t=0,run=false,last=0,cur=-1;
+const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+function show(){
+  let i=0;marks.forEach((m,k)=>{if(t>=m)i=k});
+  fill.style.width=(t/DUR*100)+'%';time.textContent=fmt(t)+' / '+fmt(DUR);
+  if(i!==cur){cur=i;secs.forEach((s,k)=>s.classList.toggle('on',k===i));[...tabs.children].forEach((b,k)=>b.setAttribute('aria-current',k===i));
+    if(run)secs[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})}
+}
+function tick(now){if(!run)return;if(hasAudio)t=aud.currentTime;else{t+=(now-last)/1000;last=now}if(t>=DUR){t=DUR;stop()}show();requestAnimationFrame(tick)}
+function start(){run=true;play.textContent='❚❚ Pausa';last=performance.now();if(hasAudio){aud.currentTime=t;aud.play().catch(e=>{hasAudio=false;st.textContent='audio: bloqueado ('+e.name+'), modo reloj';last=performance.now()})}requestAnimationFrame(tick)}
+function stop(){run=false;play.textContent='▶ Play';if(hasAudio)aud.pause()}
+function seek(s){t=Math.max(0,Math.min(DUR,s));if(hasAudio)aud.currentTime=t;cur=-1;show();secs[cur].scrollIntoView({block:'center'})}
+play.addEventListener('click',()=>run?stop():start());
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)seek(marks[+b.dataset.i])});
+document.getElementById('prog').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();seek((e.clientX-r.left)/r.width*DUR)});
+aud.addEventListener('ended',stop);
+show();
+}
+</script>
+</body>
+</html>

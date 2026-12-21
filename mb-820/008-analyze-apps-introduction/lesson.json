@@ -1,0 +1,32 @@
+{
+ "exam": "mb-820",
+ "slug": "008-analyze-apps-introduction",
+ "page_title": "MB-820 · Analizar apps heredadas",
+ "h1": "Ante una app que no hiciste tú, tres preguntas antes de tocarla: de qué capa depende, qué tipo de app es y si pasaría la validación",
+ "intro_html": "MB-820 · bloque «Design Business Central solutions». Esquema de la página de Learn <a href=\"https://learn.microsoft.com/en-us/training/modules/analyze-business-central-apps/introduction\" target=\"_blank\">Introduction</a> del módulo <i>Analyze Business Central apps</i>. Lección corta: es el mapa del módulo. Pulsa Play: cada esquema se ilumina cuando la explicación llega a él.",
+ "sections": [
+  {
+   "tab": "El escenario",
+   "title": "Heredas una app y quieres extenderla o publicarla",
+   "body_html": "<p>El punto de partida del módulo es muy de partner: te llega una app que <b>no construiste tú</b>.</p><ul><li>O bien la vas a <b>extender</b>.</li><li>O bien la vas a <b>enviar a Microsoft Marketplace</b>.</li><li>En los dos casos, primero se recoge <b>evidencia</b>; después se decide.</li></ul>",
+   "svg": "<svg viewBox=\"0 0 420 260\" role=\"img\" aria-label=\"Una app heredada con dos caminos: extender o publicar\"><defs><marker id=\"a8\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"currentColor\"/></marker></defs><rect class=\"box\" x=\"120\" y=\"14\" width=\"180\" height=\"56\" rx=\"10\"/><text class=\"tb\" x=\"210\" y=\"38\" text-anchor=\"middle\">App heredada</text><text class=\"tm\" x=\"210\" y=\"57\" text-anchor=\"middle\">no la hiciste tú</text><rect x=\"110\" y=\"100\" width=\"200\" height=\"50\" rx=\"10\" class=\"acc\"/><text class=\"tb\" x=\"210\" y=\"130\" text-anchor=\"middle\">Recoger evidencia</text><line x1=\"210\" y1=\"70\" x2=\"210\" y2=\"96\" marker-end=\"url(#a8)\"/><line x1=\"170\" y1=\"150\" x2=\"105\" y2=\"186\" marker-end=\"url(#a8)\"/><line x1=\"250\" y1=\"150\" x2=\"315\" y2=\"186\" marker-end=\"url(#a8)\"/><rect class=\"box\" x=\"10\" y=\"190\" width=\"180\" height=\"56\" rx=\"10\"/><text class=\"tb\" x=\"100\" y=\"223\" text-anchor=\"middle\">Extenderla</text><rect class=\"box\" x=\"230\" y=\"190\" width=\"180\" height=\"56\" rx=\"10\"/><text class=\"tb\" x=\"320\" y=\"215\" text-anchor=\"middle\">Enviarla a</text><text class=\"t\" x=\"320\" y=\"235\" text-anchor=\"middle\">Marketplace</text></svg>",
+   "caption": "Primero evidencia, después decisión: ni se extiende ni se publica a ciegas.",
+   "script": "Hola Antonio. Lección ocho del MB-820, bloque Design Business Central solutions. Es la introducción del módulo Analyze Business Central apps, el mismo de la lección de tipos de app que ya hiciste. Es corta, porque es el mapa del módulo. El escenario es muy de partner: heredas una app que no construiste tú, y la quieres extender o enviar a Microsoft Marketplace. Antes de tocar nada, toca recoger evidencia."
+  },
+  {
+   "tab": "Tres preguntas",
+   "title": "Las tres preguntas del módulo, una por unidad",
+   "body_html": "<ol><li><b>¿De qué capa depende?</b> Base Application, System Application u otros módulos con versión propia.</li><li><b>¿Qué tipo de app es?</b> Connect, add-on, library o dependency app.</li><li><b>¿Está técnicamente lista?</b> El checklist que usa el servicio de validación de Business Central, para encontrar bloqueos antes de enviarla.</li></ol>",
+   "svg": "<svg viewBox=\"0 0 420 270\" role=\"img\" aria-label=\"Tres preguntas en orden: capa, tipo y validación\"><defs><marker id=\"b8\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"currentColor\"/></marker></defs><rect class=\"box\" x=\"10\" y=\"10\" width=\"400\" height=\"70\" rx=\"10\"/><text class=\"ta\" x=\"28\" y=\"38\">1</text><text class=\"tb\" x=\"50\" y=\"38\">¿De qué capa depende?</text><text class=\"tm\" x=\"50\" y=\"60\">Base App · System App · otros módulos</text><rect class=\"box\" x=\"10\" y=\"100\" width=\"400\" height=\"70\" rx=\"10\"/><text class=\"ta\" x=\"28\" y=\"128\">2</text><text class=\"tb\" x=\"50\" y=\"128\">¿Qué tipo de app es?</text><text class=\"tm\" x=\"50\" y=\"150\">connect · add-on · library · dependency</text><rect x=\"10\" y=\"190\" width=\"400\" height=\"70\" rx=\"10\" class=\"acc\"/><text class=\"ta\" x=\"28\" y=\"218\">3</text><text class=\"tb\" x=\"50\" y=\"218\">¿Pasaría la validación?</text><text class=\"tm\" x=\"50\" y=\"240\">checklist técnico antes de enviarla</text><line x1=\"210\" y1=\"80\" x2=\"210\" y2=\"98\" marker-end=\"url(#b8)\"/><line x1=\"210\" y1=\"170\" x2=\"210\" y2=\"188\" marker-end=\"url(#b8)\"/></svg>",
+   "caption": "Capa, tipo y preparación: el orden importa, cada respuesta se apoya en la anterior.",
+   "script": "El módulo responde a tres preguntas, una por unidad. Primera: de qué capa de la aplicación depende la app. Aquí se separan la Base Application, la System Application y otros módulos que se versionan por su cuenta, cada uno con su responsabilidad y su frontera de dependencias. Segunda: qué tipo de app es. Connect, add-on, library o dependency app, para elegir el enfoque de extensión adecuado. Tercera: si está técnicamente lista para la validación, aplicando el mismo checklist que usa el servicio de validación de Business Central, para encontrar los bloqueos antes de enviarla y no después."
+  },
+  {
+   "tab": "Resumen",
+   "title": "Resumen para el examen",
+   "table_html": "<table><thead><tr><th>Unidad</th><th>Pregunta</th><th>Lo que sacas</th></tr></thead><tbody><tr><td><b>Distinguish layers</b></td><td>¿De qué capa depende?</td><td>Mapa de dependencias y su dirección</td></tr><tr><td><b>Select app type</b></td><td>¿Qué tipo de app es?</td><td>Connect, add-on, library o dependency</td></tr><tr><td><b>Marketplace readiness</b></td><td>¿Pasaría la validación?</td><td>Decisión go / no-go con evidencia</td></tr></tbody></table>",
+   "script": "Resumen. Tres preguntas antes de extender o publicar una app heredada: de qué capa depende, qué tipo de app es y si pasaría la validación técnica. La siguiente lección entra en la primera: las capas y los módulos de la aplicación."
+  }
+ ],
+ "sources_html": "Fuente: <a href=\"https://learn.microsoft.com/en-us/training/modules/analyze-business-central-apps/introduction\" target=\"_blank\">Introduction</a> (Microsoft Learn, módulo «Analyze Business Central apps»)."
+}

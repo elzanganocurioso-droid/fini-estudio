@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MB-820 · Analizar apps heredadas</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#141210,#eeeae4);--mute:light-dark(#5d5750,#a49d94);--acc:#c8371e;--line:light-dark(#cfcac2,#3a3530);--soft:light-dark(#f4f1ec,#2a2622)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:28px 20px 8px}
+h1{font-size:clamp(26px,5vw,42px);line-height:1.05;margin:0 0 8px;font-weight:700}
+header p{margin:0;color:var(--mute);max-width:68ch}
+header a{color:inherit}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar>div{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+button.main{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.time{font-variant-numeric:tabular-nums;color:var(--mute)}
+.st{font-size:13px;color:var(--mute)}
+.prog{flex:1 1 200px;height:8px;background:var(--line);border-radius:4px;overflow:hidden;cursor:pointer}
+.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.tabs{display:flex;gap:6px;overflow-x:auto;width:100%}
+.tabs button{min-height:36px;padding:0 12px;font-size:14px;font-weight:400;border-color:var(--line);flex:none}
+.tabs button[aria-current=true]{border-color:var(--acc);color:var(--acc);font-weight:600}
+main{max-width:1240px;margin:0 auto;padding:20px}
+section{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--panel);border-radius:14px;padding:26px;margin-bottom:22px;border:2px solid transparent;transition:border-color .3s}
+section.on{border-color:var(--acc)}
+@media(max-width:800px){section{grid-template-columns:minmax(0,1fr);padding:18px}}
+section h2{font-size:24px;line-height:1.15;margin:0 0 10px}
+section .ts{color:var(--acc);font-weight:600;font-size:14px}
+section ul{padding-left:20px;margin:8px 0 0}
+section li{margin:4px 0}
+figure{margin:0}
+svg{width:100%;height:auto;display:block;color:var(--ink);font-family:inherit}
+svg .box{fill:var(--soft);stroke:currentColor;stroke-width:1.5}
+svg .acc{fill:none;stroke:var(--acc);stroke-width:2.5}
+svg .accf{fill:var(--acc)}
+svg .t{font-size:14px;fill:currentColor}
+svg .tb{font-size:15px;font-weight:700;fill:currentColor}
+svg .ta{font-size:13px;fill:var(--acc);font-weight:600}
+svg .tm{font-size:12px;fill:var(--mute)}
+svg line,svg path.l{stroke:currentColor;stroke-width:1.5;fill:none}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.note{font-size:13px;color:var(--mute);max-width:1240px;margin:0 auto;padding:0 20px 30px}
+.note a{color:inherit}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td b{color:var(--acc)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>Ante una app que no hiciste tú, tres preguntas antes de tocarla: de qué capa depende, qué tipo de app es y si pasaría la validación</h1>
+<p>MB-820 · bloque «Design Business Central solutions». Esquema de la página de Learn <a href="https://learn.microsoft.com/en-us/training/modules/analyze-business-central-apps/introduction" target="_blank">Introduction</a> del módulo <i>Analyze Business Central apps</i>. Lección corta: es el mapa del módulo. Pulsa Play: cada esquema se ilumina cuando la explicación llega a él.</p>
+</header>
+
+<div class="bar"><div>
+<button class="main" id="play">▶ Play</button>
+<span class="time" id="time">0:00 / 1:22</span>
+<div class="prog" id="prog"><i id="fill"></i></div>
+<span class="st" id="st">audio: cargando…</span>
+<a href="https://elzanganocurioso-droid.github.io/fini-estudio/mb-820/008-analyze-apps-introduction/audio.mp3" target="_blank" style="font-size:14px;color:var(--mute)">abrir el audio aparte</a>
+<nav class="tabs" id="tabs"></nav>
+</div></div>
+<audio id="aud" preload="auto"></audio>
+
+<main>
+<section id="s1" data-t="0">
+<div><div class="ts">0:00</div><h2>Heredas una app y quieres extenderla o publicarla</h2><p>El punto de partida del módulo es muy de partner: te llega una app que <b>no construiste tú</b>.</p><ul><li>O bien la vas a <b>extender</b>.</li><li>O bien la vas a <b>enviar a Microsoft Marketplace</b>.</li><li>En los dos casos, primero se recoge <b>evidencia</b>; después se decide.</li></ul></div><figure><svg viewBox="0 0 420 260" role="img" aria-label="Una app heredada con dos caminos: extender o publicar"><defs><marker id="a8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs><rect class="box" x="120" y="14" width="180" height="56" rx="10"/><text class="tb" x="210" y="38" text-anchor="middle">App heredada</text><text class="tm" x="210" y="57" text-anchor="middle">no la hiciste tú</text><rect x="110" y="100" width="200" height="50" rx="10" class="acc"/><text class="tb" x="210" y="130" text-anchor="middle">Recoger evidencia</text><line x1="210" y1="70" x2="210" y2="96" marker-end="url(#a8)"/><line x1="170" y1="150" x2="105" y2="186" marker-end="url(#a8)"/><line x1="250" y1="150" x2="315" y2="186" marker-end="url(#a8)"/><rect class="box" x="10" y="190" width="180" height="56" rx="10"/><text class="tb" x="100" y="223" text-anchor="middle">Extenderla</text><rect class="box" x="230" y="190" width="180" height="56" rx="10"/><text class="tb" x="320" y="215" text-anchor="middle">Enviarla a</text><text class="t" x="320" y="235" text-anchor="middle">Marketplace</text></svg><figcaption>Primero evidencia, después decisión: ni se extiende ni se publica a ciegas.</figcaption></figure>
+</section>
+<section id="s2" data-t="27">
+<div><div class="ts">0:27</div><h2>Las tres preguntas del módulo, una por unidad</h2><ol><li><b>¿De qué capa depende?</b> Base Application, System Application u otros módulos con versión propia.</li><li><b>¿Qué tipo de app es?</b> Connect, add-on, library o dependency app.</li><li><b>¿Está técnicamente lista?</b> El checklist que usa el servicio de validación de Business Central, para encontrar bloqueos antes de enviarla.</li></ol></div><figure><svg viewBox="0 0 420 270" role="img" aria-label="Tres preguntas en orden: capa, tipo y validación"><defs><marker id="b8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs><rect class="box" x="10" y="10" width="400" height="70" rx="10"/><text class="ta" x="28" y="38">1</text><text class="tb" x="50" y="38">¿De qué capa depende?</text><text class="tm" x="50" y="60">Base App · System App · otros módulos</text><rect class="box" x="10" y="100" width="400" height="70" rx="10"/><text class="ta" x="28" y="128">2</text><text class="tb" x="50" y="128">¿Qué tipo de app es?</text><text class="tm" x="50" y="150">connect · add-on · library · dependency</text><rect x="10" y="190" width="400" height="70" rx="10" class="acc"/><text class="ta" x="28" y="218">3</text><text class="tb" x="50" y="218">¿Pasaría la validación?</text><text class="tm" x="50" y="240">checklist técnico antes de enviarla</text><line x1="210" y1="80" x2="210" y2="98" marker-end="url(#b8)"/><line x1="210" y1="170" x2="210" y2="188" marker-end="url(#b8)"/></svg><figcaption>Capa, tipo y preparación: el orden importa, cada respuesta se apoya en la anterior.</figcaption></figure>
+</section>
+<section id="s3" data-t="67">
+<div style="grid-column:1/-1"><div class="ts">1:07</div><h2>Resumen para el examen</h2><table><thead><tr><th>Unidad</th><th>Pregunta</th><th>Lo que sacas</th></tr></thead><tbody><tr><td><b>Distinguish layers</b></td><td>¿De qué capa depende?</td><td>Mapa de dependencias y su dirección</td></tr><tr><td><b>Select app type</b></td><td>¿Qué tipo de app es?</td><td>Connect, add-on, library o dependency</td></tr><tr><td><b>Marketplace readiness</b></td><td>¿Pasaría la validación?</td><td>Decisión go / no-go con evidencia</td></tr></tbody></table></div>
+</section>
+</main>
+<p class="note">Fuente: <a href="https://learn.microsoft.com/en-us/training/modules/analyze-business-central-apps/introduction" target="_blank">Introduction</a> (Microsoft Learn, módulo «Analyze Business Central apps»).</p>
+
+<script>
+{
+const DUR=82.20, secs=[...document.querySelectorAll('section')], marks=secs.map(s=>+s.dataset.t);
+const names=["El escenario", "Tres preguntas", "Resumen"];
+const tabs=document.getElementById('tabs'), aud=document.getElementById('aud'), play=document.getElementById('play'), fill=document.getElementById('fill'), time=document.getElementById('time'), st=document.getElementById('st');
+tabs.innerHTML=names.map((n,i)=>`<button data-i="${i}">${n}</button>`).join('');
+// Notion solo deja reproducir audio "data:" (media-src data:) pero sí deja hacer fetch a cdn.jsdelivr.net.
+// Por eso: se descarga el MP3 del repo vía jsDelivr y se convierte en data: URL.
+// Si falla, los esquemas avanzan con un reloj.
+const AUDIO_URL='https://cdn.jsdelivr.net/gh/elzanganocurioso-droid/fini-estudio@main/mb-820/008-analyze-apps-introduction/audio.mp3';
+let hasAudio=true;
+fetch(AUDIO_URL).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.blob()})
+ .then(b=>new Promise((ok,ko)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=ko;fr.readAsDataURL(b)}))
+ .then(d=>{aud.src=d})
+ .catch(e=>{hasAudio=false;st.textContent='audio: no carga ('+e.message+'), modo reloj'});
+aud.addEventListener('canplay',()=>{st.textContent='audio: listo'});
+aud.addEventListener('playing',()=>{st.textContent='audio: sonando'});
+aud.addEventListener('error',()=>{hasAudio=false;st.textContent='audio: no carga (modo reloj)'});
+let t=0,run=false,last=0,cur=-1;
+const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+function show(){
+  let i=0;marks.forEach((m,k)=>{if(t>=m)i=k});
+  fill.style.width=(t/DUR*100)+'%';time.textContent=fmt(t)+' / '+fmt(DUR);
+  if(i!==cur){cur=i;secs.forEach((s,k)=>s.classList.toggle('on',k===i));[...tabs.children].forEach((b,k)=>b.setAttribute('aria-current',k===i));
+    if(run)secs[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})}
+}
+function tick(now){if(!run)return;if(hasAudio)t=aud.currentTime;else{t+=(now-last)/1000;last=now}if(t>=DUR){t=DUR;stop()}show();requestAnimationFrame(tick)}
+function start(){run=true;play.textContent='❚❚ Pausa';last=performance.now();if(hasAudio){aud.currentTime=t;aud.play().catch(e=>{hasAudio=false;st.textContent='audio: bloqueado ('+e.name+'), modo reloj';last=performance.now()})}requestAnimationFrame(tick)}
+function stop(){run=false;play.textContent='▶ Play';if(hasAudio)aud.pause()}
+function seek(s){t=Math.max(0,Math.min(DUR,s));if(hasAudio)aud.currentTime=t;cur=-1;show();secs[cur].scrollIntoView({block:'center'})}
+play.addEventListener('click',()=>run?stop():start());
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)seek(marks[+b.dataset.i])});
+document.getElementById('prog').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();seek((e.clientX-r.left)/r.width*DUR)});
+aud.addEventListener('ended',stop);
+show();
+}
+</script>
+</body>
+</html>
