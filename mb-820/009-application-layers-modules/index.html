@@ -127,7 +127,7 @@ tabs.innerHTML=names.map((n,i)=>`<button data-i="${i}">${n}</button>`).join('');
 // Notion solo deja reproducir audio "data:" (media-src data:) pero sí deja hacer fetch a cdn.jsdelivr.net.
 // Por eso: se descarga el MP3 del repo vía jsDelivr y se convierte en data: URL.
 // Si falla, los esquemas avanzan con un reloj.
-const AUDIO_URL='https://cdn.jsdelivr.net/gh/elzanganocurioso-droid/fini-estudio@main/mb-820/009-application-layers-modules/audio.mp3';
+const AUDIO_URL='https://cdn.jsdelivr.net/gh/elzanganocurioso-droid/fini-estudio@0ea2528ede46818b0bf82df9f011359fb7705932/mb-820/009-application-layers-modules/audio.mp3';
 let hasAudio=true;
 fetch(AUDIO_URL).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.blob()})
  .then(b=>new Promise((ok,ko)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=ko;fr.readAsDataURL(b)}))
