@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MB-820 · Configuration files</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#141210,#eeeae4);--mute:light-dark(#5d5750,#a49d94);--acc:#c8371e;--line:light-dark(#cfcac2,#3a3530);--soft:light-dark(#f4f1ec,#2a2622)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:28px 20px 8px}
+h1{font-size:clamp(26px,5vw,42px);line-height:1.05;margin:0 0 8px;font-weight:700}
+header p{margin:0;color:var(--mute);max-width:68ch}
+header a{color:inherit}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar>div{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+button.main{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.time{font-variant-numeric:tabular-nums;color:var(--mute)}
+.st{font-size:13px;color:var(--mute)}
+.prog{flex:1 1 200px;height:8px;background:var(--line);border-radius:4px;overflow:hidden;cursor:pointer}
+.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.tabs{display:flex;gap:6px;overflow-x:auto;width:100%}
+.tabs button{min-height:36px;padding:0 12px;font-size:14px;font-weight:400;border-color:var(--line);flex:none}
+.tabs button[aria-current=true]{border-color:var(--acc);color:var(--acc);font-weight:600}
+main{max-width:1240px;margin:0 auto;padding:20px}
+section{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--panel);border-radius:14px;padding:26px;margin-bottom:22px;border:2px solid transparent;transition:border-color .3s}
+section.on{border-color:var(--acc)}
+@media(max-width:800px){section{grid-template-columns:minmax(0,1fr);padding:18px}}
+section h2{font-size:24px;line-height:1.15;margin:0 0 10px}
+section .ts{color:var(--acc);font-weight:600;font-size:14px}
+section ul{padding-left:20px;margin:8px 0 0}
+section li{margin:4px 0}
+figure{margin:0}
+svg{width:100%;height:auto;display:block;color:var(--ink);font-family:inherit}
+svg .box{fill:var(--soft);stroke:currentColor;stroke-width:1.5}
+svg .acc{fill:none;stroke:var(--acc);stroke-width:2.5}
+svg .accf{fill:var(--acc)}
+svg .t{font-size:14px;fill:currentColor}
+svg .tb{font-size:15px;font-weight:700;fill:currentColor}
+svg .ta{font-size:13px;fill:var(--acc);font-weight:600}
+svg .tm{font-size:12px;fill:var(--mute)}
+svg line,svg path.l{stroke:currentColor;stroke-width:1.5;fill:none}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.note{font-size:13px;color:var(--mute);max-width:1240px;margin:0 auto;padding:0 20px 30px}
+.note a{color:inherit}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td b{color:var(--acc)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+pre{background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;padding:10px 12px;margin:10px 0;overflow-x:auto;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre code{font:inherit}
+.ej{font-size:12px;color:var(--mute);margin:2px 0 0}
+</style>
+</head>
+<body>
+<header>
+<h1>app.json dice qué es, launch.json dónde publica y settings.json cómo trabaja el editor: el fallo se busca en el fichero que lo controla</h1>
+<p>MB-820 · bloque «Install, develop, and deploy». Esquema de la página de Learn <a href="https://learn.microsoft.com/en-us/training/modules/configure-manage-business-central-development-environment/configuration-files" target="_blank">Control AL extension behavior with configuration files</a> (módulo «Configure and manage a Business Central development environment»). Pulsa Play: cada esquema se ilumina cuando la explicación llega a él.</p>
+</header>
+
+<div class="bar"><div>
+<button class="main" id="play">▶ Play</button>
+<span class="time" id="time">0:00 / 4:22</span>
+<div class="prog" id="prog"><i id="fill"></i></div>
+<span class="st" id="st">audio: cargando…</span>
+<a href="https://elzanganocurioso-droid.github.io/fini-estudio/mb-820/017-configuration-files/audio.mp3" target="_blank" style="font-size:14px;color:var(--mute)">abrir el audio aparte</a>
+<nav class="tabs" id="tabs"></nav>
+</div></div>
+<audio id="aud" preload="auto"></audio>
+
+<main>
+<section id="s1" data-t="0">
+<div><div class="ts">0:00</div><h2>Cada JSON tiene una sola responsabilidad</h2><ul><li><code>app.json</code>: <b>qué es</b> la extensión y de qué depende.</li><li><code>launch.json</code>: <b>dónde</b> publica y depura.</li><li><code>settings.json</code>: <b>cómo</b> se comportan el editor y los analyzers.</li></ul><p>Ante un fallo de build o publish, ve al fichero que controla ese síntoma en lugar de tocar los tres.</p></div><figure><svg viewBox="0 0 420 280" role="img" aria-label="Tres ficheros de configuración y su responsabilidad"><defs><marker id="a171" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r171" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="acc" x="10" y="40" width="126" height="110" rx="10"/><text class="tb" x="73" y="80" text-anchor="middle">app.json</text><text class="tm" x="73" y="106" text-anchor="middle">qué es y</text><text class="tm" x="73" y="124" text-anchor="middle">de qué depende</text><rect class="box" x="147" y="40" width="126" height="110" rx="10"/><text class="tb" x="210" y="80" text-anchor="middle">launch.json</text><text class="tm" x="210" y="106" text-anchor="middle">dónde publica</text><text class="tm" x="210" y="124" text-anchor="middle">y depura</text><rect class="box" x="284" y="40" width="126" height="110" rx="10"/><text class="tb" x="347" y="80" text-anchor="middle">settings.json</text><text class="tm" x="347" y="106" text-anchor="middle">cómo se comportan</text><text class="tm" x="347" y="124" text-anchor="middle">editor y analyzers</text><text class="ta" x="210" y="200" text-anchor="middle">Síntoma → fichero que lo controla</text><text class="tm" x="210" y="228" text-anchor="middle">no adivines entre los tres</text></svg><figcaption>Identidad, destino y comportamiento: tres ficheros, tres preguntas.</figcaption></figure>
+</section>
+<section id="s2" data-t="35">
+<div><div class="ts">0:35</div><h2>app.json: id identifica; name y publisher ya son branding</h2><ul><li><b>id</b>, <b>name</b>, <b>publisher</b>: desde <b>2021 release wave 2</b>, name y publisher no forman parte de la identidad; pueden cambiar, pero entonces hay que subir <b>version</b>.</li><li><b>application</b> y <b>platform</b>: versiones mínimas de destino.</li><li><b>idRange / idRanges</b>: el compilador da error en cualquier objeto fuera de rango.</li></ul><pre><code>// app.json: "idRanges": [{ "from": 50100, "to": 50149 }]
+table 50100 "Tracking Setup" { … }  // OK
+table 50200 "Tracking Log" { … }    // error: fuera de rango</code></pre><p class="ej">Ejemplo de Fini; los objetos son ilustrativos.</p></div><figure><svg viewBox="0 0 420 280" role="img" aria-label="Campos de identidad y versión del app.json"><defs><marker id="a172" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r172" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="10" y="10" width="400" height="44" rx="8"/><text class="tb" x="22" y="37" text-anchor="start">id</text><text class="tm" x="398" y="37" text-anchor="end">la identidad real</text><rect class="acc" x="10" y="63" width="400" height="44" rx="8"/><text class="tb" x="22" y="90" text-anchor="start">name · publisher</text><text class="tm" x="398" y="90" text-anchor="end">branding: si cambian, sube version</text><rect class="box" x="10" y="116" width="400" height="44" rx="8"/><text class="tb" x="22" y="143" text-anchor="start">version</text><text class="tm" x="398" y="143" text-anchor="end">súbela en cada publish compartido</text><rect class="box" x="10" y="169" width="400" height="44" rx="8"/><text class="tb" x="22" y="196" text-anchor="start">application · platform</text><text class="tm" x="398" y="196" text-anchor="end">versiones mínimas de destino</text><rect class="acc" x="10" y="222" width="400" height="44" rx="8"/><text class="tb" x="22" y="249" text-anchor="start">idRanges</text><text class="tm" x="398" y="249" text-anchor="end">fuera de rango: error de compilación</text></svg><figcaption>Lo marcado en rojo es lo que más cae en examen.</figcaption></figure>
+</section>
+<section id="s3" data-t="76">
+<div><div class="ts">1:16</div><h2>Dependency de paquete: versión mínima. De proyecto: los cuatro valores exactos</h2><pre><code>"dependencies": [{
+  "id": "…",
+  "name": "Contoso Licensing",
+  "publisher": "Contoso",
+  "version": "2.0.0.0"
+}]</code></pre><p class="ej">Ejemplo de Fini.</p><ul><li><b>App reference</b> (resuelta desde paquetes instalados): <code>version</code> es la mínima compatible; 2.1 también vale.</li><li><b>Project reference</b> (otro proyecto del mismo workspace): <b>id</b>, <b>name</b>, <b>publisher</b> y <b>version</b> deben coincidir exactamente con su manifiesto.</li></ul></div><figure><svg viewBox="0 0 420 280" role="img" aria-label="Diferencia entre app reference y project reference"><defs><marker id="a173" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r173" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="10" y="10" width="190" height="66" rx="10"/><text class="tb" x="105.0" y="39.0" text-anchor="middle">App reference</text><text class="tm" x="105.0" y="57.0" text-anchor="middle">paquete instalado</text><rect class="acc" x="220" y="10" width="190" height="66" rx="10"/><text class="tb" x="315.0" y="39.0" text-anchor="middle">Project reference</text><text class="tm" x="315.0" y="57.0" text-anchor="middle">otro proyecto del workspace</text><line x1="105" y1="80" x2="105" y2="120" marker-end="url(#a173)"/><line x1="315" y1="80" x2="315" y2="120" marker-end="url(#a173)"/><rect class="box" x="10" y="124" width="190" height="66" rx="10"/><text class="tb" x="105.0" y="153.0" text-anchor="middle">version = mínimo</text><text class="tm" x="105.0" y="171.0" text-anchor="middle">vale esa o superior</text><rect class="box" x="220" y="124" width="190" height="66" rx="10"/><text class="tb" x="315.0" y="153.0" text-anchor="middle">4 valores exactos</text><text class="tm" x="315.0" y="171.0" text-anchor="middle">id · name · publisher · version</text><path d="M315 194 L315 226" stroke="#c8371e" stroke-width="2.5" stroke-dasharray="6 4" fill="none" marker-end="url(#r173)"/><text class="ta" x="315" y="248" text-anchor="middle">cambias uno sin actualizar</text><text class="ta" x="315" y="266" text-anchor="middle">a los demás: se rompe</text></svg><figcaption>En un workspace, cambiar la version de un proyecto exige actualizar a quien depende de él.</figcaption></figure>
+</section>
+<section id="s4" data-t="119">
+<div><div class="ts">1:59</div><h2>launch.json dice dónde publicas; el local gana a workspace y usuario</h2><pre><code>{
+  "name": "Publish: Microsoft cloud sandbox",
+  "type": "al", "request": "launch",
+  "environmentType": "Sandbox",
+  "environmentName": "sandbox",
+  "startupObjectId": 22,
+  "launchBrowser": true
+}</code></pre><ul><li><code>environmentType</code> + <code>environmentName</code>: a qué entorno publica. <code>startupObjectId</code>: qué página abre.</li><li>Nunca user, password ni token.</li><li>Si cada dev usa su propio launch personal, no subas al proyecto un launch.json local válido que lo pise, ni un launch de workspace con el entorno de un compañero.</li></ul></div><figure><svg viewBox="0 0 420 262" role="img" aria-label="Orden de precedencia de las configuraciones de launch"><defs><marker id="a174" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r174" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="acc" x="60" y="10" width="300" height="58" rx="10"/><text class="tb" x="210.0" y="35.0" text-anchor="middle">launch.json local válido</text><text class="tm" x="210.0" y="53.0" text-anchor="middle">gana siempre</text><line x1="210" y1="70" x2="210" y2="98" marker-end="url(#a174)"/><text class="tm" x="222" y="89" text-anchor="start">override</text><rect class="box" x="60" y="102" width="300" height="58" rx="10"/><text class="tb" x="210.0" y="127.0" text-anchor="middle">launch en el workspace</text><text class="tm" x="210.0" y="145.0" text-anchor="middle">pisa al de usuario</text><line x1="210" y1="162" x2="210" y2="190" marker-end="url(#a174)"/><text class="tm" x="222" y="181" text-anchor="start">override</text><rect class="box" x="60" y="194" width="300" height="58" rx="10"/><text class="tb" x="210.0" y="219.0" text-anchor="middle">launch en settings.json</text><text class="tm" x="210.0" y="237.0" text-anchor="middle">del usuario</text></svg><figcaption>Local, luego workspace, luego usuario.</figcaption></figure>
+</section>
+<section id="s5" data-t="157">
+<div><div class="ts">2:37</div><h2>dependencyPublishingOption: Ignore solo si el server ya cuadra con tu workspace</h2><p>Con project references, <code>launch.json</code> admite <code>dependencyPublishingOption</code>:</p><ul><li><b>Default</b>: publishing de dependencias estándar.</li><li><b>Strict</b>: falla el publish si una app instalada <b>fuera</b> del workspace depende del startup project.</li><li><b>Ignore</b>: no publica dependencias, solo el startup project. Puede esconder problemas de compatibilidad hasta runtime.</li></ul><pre><code>"dependencyPublishingOption": "Strict"</code></pre></div><figure><svg viewBox="0 0 420 240" role="img" aria-label="Tres valores de dependencyPublishingOption"><defs><marker id="a175" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r175" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><text class="tb" x="210" y="26" text-anchor="middle">dependencyPublishingOption</text><rect class="box" x="10" y="50" width="126" height="130" rx="10"/><text class="tb" x="73" y="86" text-anchor="middle">Default</text><text class="tm" x="73" y="114" text-anchor="middle">publishing</text><text class="tm" x="73" y="132" text-anchor="middle">estándar</text><rect class="box" x="147" y="50" width="126" height="130" rx="10"/><text class="tb" x="210" y="86" text-anchor="middle">Strict</text><text class="tm" x="210" y="114" text-anchor="middle">falla si una app</text><text class="tm" x="210" y="132" text-anchor="middle">de fuera depende</text><text class="tm" x="210" y="150" text-anchor="middle">del startup</text><rect class="acc" x="284" y="50" width="126" height="130" rx="10"/><text class="tb" x="347" y="86" text-anchor="middle">Ignore</text><text class="tm" x="347" y="114" text-anchor="middle">solo publica el</text><text class="tm" x="347" y="132" text-anchor="middle">startup project</text><text class="tm" x="347" y="150" text-anchor="middle">oculta fallos</text><text class="ta" x="210" y="212" text-anchor="middle">Ignore: solo si el server ya cuadra con el workspace</text></svg><figcaption>Ignore es rápido, pero mueve el fallo a runtime.</figcaption></figure>
+</section>
+<section id="s6" data-t="192">
+<div><div class="ts">3:12</div><h2>settings.json manda en el editor; rad.json y snapshots.json no se tocan</h2><ul><li><code>al.packageCachePath</code>: carpeta de caché de symbols. <code>al.enableCodeAnalysis</code>: activa los code analyzers. Se ponen a nivel user, workspace o project; el del workspace vale para todos salvo override.</li><li>En <code>app.json</code>: <code>suppressWarnings</code> (IDs de diagnóstico a ocultar sin ruleset) y <code>resourceExposurePolicy</code> (si se puede depurar o descargar el código de una PTE). Revisa sus cambios como una dependency.</li><li><code>rad.json</code> y <code>snapshots.json</code> los genera el sistema (RAD publishing y snapshot debugging): no editarlos.</li></ul><pre><code>"suppressWarnings": ["AA0215"]</code></pre><p class="ej">Ejemplo de Fini; el ID es ilustrativo.</p></div><figure><svg viewBox="0 0 420 230" role="img" aria-label="Settings del editor, ajustes de higiene en app.json y ficheros generados"><defs><marker id="a176" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r176" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="10" y="10" width="195" height="70" rx="10"/><text class="tb" x="107.5" y="33.0" text-anchor="middle">settings.json</text><text class="tm" x="107.5" y="51.0" text-anchor="middle">al.packageCachePath</text><text class="tm" x="107.5" y="67.0" text-anchor="middle">al.enableCodeAnalysis</text><rect class="box" x="215" y="10" width="195" height="70" rx="10"/><text class="tb" x="312.5" y="33.0" text-anchor="middle">app.json hygiene</text><text class="tm" x="312.5" y="51.0" text-anchor="middle">suppressWarnings</text><text class="tm" x="312.5" y="67.0" text-anchor="middle">resourceExposurePolicy</text><text class="tm" x="107" y="108" text-anchor="middle">user → workspace → project</text><text class="tm" x="312" y="108" text-anchor="middle">afecta a todo el equipo</text><rect class="acc" x="60" y="140" width="300" height="70" rx="10"/><text class="tb" x="210" y="170" text-anchor="middle">rad.json · snapshots.json</text><text class="ta" x="210" y="192" text-anchor="middle">generados: no se editan</text></svg><figcaption>Los analyzers se encienden en settings.json, no en app.json.</figcaption></figure>
+</section>
+<section id="s7" data-t="233">
+<div style="grid-column:1/-1"><div class="ts">3:53</div><h2>Resumen para el examen</h2><table><thead><tr><th>Pregunta</th><th>Respuesta buena</th><th>Trampa</th></tr></thead><tbody><tr><td><b>Cambio name o publisher</b></td><td>Permitido, subiendo version</td><td>Creer que cambia la identidad</td></tr><tr><td><b>Objeto fuera de idRanges</b></td><td>Error del compilador</td><td>Pensar que es un warning</td></tr><tr><td><b>version de app reference</b></td><td>Mínimo compatible</td><td>Exigir coincidencia exacta</td></tr><tr><td><b>Project reference</b></td><td>id, name, publisher y version exactos</td><td>Solo comprobar el id</td></tr><tr><td><b>Precedencia de launch</b></td><td>Local &gt; workspace &gt; usuario</td><td>Al revés</td></tr><tr><td><b>dependencyPublishingOption Ignore</b></td><td>Solo el startup project</td><td>Usarlo sin saber qué hay en el server</td></tr><tr><td><b>Activar analyzers</b></td><td>al.enableCodeAnalysis en settings.json</td><td>Buscarlo en app.json</td></tr><tr><td><b>rad.json, snapshots.json</b></td><td>No se editan</td><td>Retocarlos a mano</td></tr></tbody></table></div>
+</section>
+</main>
+<p class="note">Fuente: <a href="https://learn.microsoft.com/en-us/training/modules/configure-manage-business-central-development-environment/configuration-files" target="_blank">Control AL extension behavior with configuration files</a> (Microsoft Learn). La unidad remite a <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-json-files" target="_blank">JSON files</a> y a <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-json-launch-file" target="_blank">Launch JSON file</a>. Los objetos AL, la app «Contoso Licensing» y el ID de suppressWarnings son ejemplos de Fini; el excerpt de launch.json sí es de la unidad.</p>
+
+<script>
+{
+const DUR=262.47, secs=[...document.querySelectorAll('section')], marks=secs.map(s=>+s.dataset.t);
+const names=["Tres ficheros", "Identidad", "Dependencies", "launch.json", "Publishing", "Settings", "Resumen"];
+const tabs=document.getElementById('tabs'), aud=document.getElementById('aud'), play=document.getElementById('play'), fill=document.getElementById('fill'), time=document.getElementById('time'), st=document.getElementById('st');
+tabs.innerHTML=names.map((n,i)=>`<button data-i="${i}">${n}</button>`).join('');
+// Notion solo deja reproducir audio "data:" (media-src data:) pero sí deja hacer fetch a cdn.jsdelivr.net.
+// Por eso: se descarga el MP3 del repo vía jsDelivr y se convierte en data: URL.
+// Si falla, los esquemas avanzan con un reloj.
+const AUDIO_URL='https://cdn.jsdelivr.net/gh/elzanganocurioso-droid/fini-estudio@main/mb-820/017-configuration-files/audio.mp3';
+let hasAudio=true;
+fetch(AUDIO_URL).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.blob()})
+ .then(b=>new Promise((ok,ko)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=ko;fr.readAsDataURL(b)}))
+ .then(d=>{aud.src=d})
+ .catch(e=>{hasAudio=false;st.textContent='audio: no carga ('+e.message+'), modo reloj'});
+aud.addEventListener('canplay',()=>{st.textContent='audio: listo'});
+aud.addEventListener('playing',()=>{st.textContent='audio: sonando'});
+aud.addEventListener('error',()=>{hasAudio=false;st.textContent='audio: no carga (modo reloj)'});
+let t=0,run=false,last=0,cur=-1;
+const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+function show(){
+  let i=0;marks.forEach((m,k)=>{if(t>=m)i=k});
+  fill.style.width=(t/DUR*100)+'%';time.textContent=fmt(t)+' / '+fmt(DUR);
+  if(i!==cur){cur=i;secs.forEach((s,k)=>s.classList.toggle('on',k===i));[...tabs.children].forEach((b,k)=>b.setAttribute('aria-current',k===i));
+    if(run)secs[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})}
+}
+function tick(now){if(!run)return;if(hasAudio)t=aud.currentTime;else{t+=(now-last)/1000;last=now}if(t>=DUR){t=DUR;stop()}show();requestAnimationFrame(tick)}
+function start(){run=true;play.textContent='❚❚ Pausa';last=performance.now();if(hasAudio){aud.currentTime=t;aud.play().catch(e=>{hasAudio=false;st.textContent='audio: bloqueado ('+e.name+'), modo reloj';last=performance.now()})}requestAnimationFrame(tick)}
+function stop(){run=false;play.textContent='▶ Play';if(hasAudio)aud.pause()}
+function seek(s){t=Math.max(0,Math.min(DUR,s));if(hasAudio)aud.currentTime=t;cur=-1;show();secs[cur].scrollIntoView({block:'center'})}
+play.addEventListener('click',()=>run?stop():start());
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)seek(marks[+b.dataset.i])});
+document.getElementById('prog').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();seek((e.clientX-r.left)/r.width*DUR)});
+aud.addEventListener('ended',stop);
+show();
+}
+</script>
+</body>
+</html>
