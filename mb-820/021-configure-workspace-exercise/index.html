@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MB-820 · Exercise: governed workspace</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#141210,#eeeae4);--mute:light-dark(#5d5750,#a49d94);--acc:#c8371e;--line:light-dark(#cfcac2,#3a3530);--soft:light-dark(#f4f1ec,#2a2622)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:28px 20px 8px}
+h1{font-size:clamp(26px,5vw,42px);line-height:1.05;margin:0 0 8px;font-weight:700}
+header p{margin:0;color:var(--mute);max-width:68ch}
+header a{color:inherit}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar>div{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+button.main{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.time{font-variant-numeric:tabular-nums;color:var(--mute)}
+.st{font-size:13px;color:var(--mute)}
+.prog{flex:1 1 200px;height:8px;background:var(--line);border-radius:4px;overflow:hidden;cursor:pointer}
+.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.tabs{display:flex;gap:6px;overflow-x:auto;width:100%}
+.tabs button{min-height:36px;padding:0 12px;font-size:14px;font-weight:400;border-color:var(--line);flex:none}
+.tabs button[aria-current=true]{border-color:var(--acc);color:var(--acc);font-weight:600}
+main{max-width:1240px;margin:0 auto;padding:20px}
+section{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--panel);border-radius:14px;padding:26px;margin-bottom:22px;border:2px solid transparent;transition:border-color .3s}
+section.on{border-color:var(--acc)}
+@media(max-width:800px){section{grid-template-columns:minmax(0,1fr);padding:18px}}
+section h2{font-size:24px;line-height:1.15;margin:0 0 10px}
+section .ts{color:var(--acc);font-weight:600;font-size:14px}
+section ul{padding-left:20px;margin:8px 0 0}
+section li{margin:4px 0}
+figure{margin:0}
+svg{width:100%;height:auto;display:block;color:var(--ink);font-family:inherit}
+svg .box{fill:var(--soft);stroke:currentColor;stroke-width:1.5}
+svg .acc{fill:none;stroke:var(--acc);stroke-width:2.5}
+svg .accf{fill:var(--acc)}
+svg .t{font-size:14px;fill:currentColor}
+svg .tb{font-size:15px;font-weight:700;fill:currentColor}
+svg .ta{font-size:13px;fill:var(--acc);font-weight:600}
+svg .tm{font-size:12px;fill:var(--mute)}
+svg line,svg path.l{stroke:currentColor;stroke-width:1.5;fill:none}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.note{font-size:13px;color:var(--mute);max-width:1240px;margin:0 auto;padding:0 20px 30px}
+.note a{color:inherit}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td b{color:var(--acc)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+pre{background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;padding:10px 12px;margin:10px 0;overflow-x:auto;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre code{font:inherit}
+.ej{font-size:12px;color:var(--mute);margin:2px 0 0}
+</style>
+</head>
+<body>
+<header>
+<h1>Cuatro defectos, cuatro ficheros: launch.json sin credenciales, versión exacta, namespace propio y reglas sin Hidden</h1>
+<p>MB-820 · bloque «Install, develop, and deploy». Esquema de la página de Learn <a href="https://learn.microsoft.com/en-us/training/modules/configure-manage-business-central-development-environment/exercise" target="_blank">Exercise: Configure a governed multi-project AL workspace</a> (módulo «Configure and manage a Business Central development environment»). Pulsa Play: cada esquema se ilumina cuando la explicación llega a él.</p>
+</header>
+
+<div class="bar"><div>
+<button class="main" id="play">▶ Play</button>
+<span class="time" id="time">0:00 / 4:32</span>
+<div class="prog" id="prog"><i id="fill"></i></div>
+<span class="st" id="st">audio: cargando…</span>
+<a href="https://elzanganocurioso-droid.github.io/fini-estudio/mb-820/021-configure-workspace-exercise/audio.mp3" target="_blank" style="font-size:14px;color:var(--mute)">abrir el audio aparte</a>
+<nav class="tabs" id="tabs"></nav>
+</div></div>
+<audio id="aud" preload="auto"></audio>
+
+<main>
+<section id="s1" data-t="0">
+<div><div class="ts">0:00</div><h2>Un evidence packet: dos proyectos y cuatro tareas, sin ejecutar nada</h2><p>Workspace <b>Contoso Shipment</b>: <b>Core</b> publica la lógica de tracking y <b>Reports</b> depende de Core y añade un report. Se revisan los ficheros y se anota el valor corregido.</p><p>Tareas: <b>connection</b>, <b>identity</b>, <b>namespace</b> y <b>analyzers</b>.</p></div><figure><svg viewBox="0 0 420 276" role="img" aria-label="Workspace con dos proyectos y cuatro ficheros a revisar"><defs><marker id="a211" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r211" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="10" y="10" width="400" height="60" rx="10"/><text class="tb" x="210.0" y="35.5" text-anchor="middle">contoso-shipment.code-workspace</text><text class="tm" x="210.0" y="54.5" text-anchor="middle">folders: Core + Reports · settings compartidos</text><rect class="box" x="20" y="100" width="170" height="60" rx="10"/><text class="tb" x="105.0" y="125.5" text-anchor="middle">Shipment Core</text><text class="tm" x="105.0" y="144.5" text-anchor="middle">publica la lógica</text><rect class="box" x="230" y="100" width="170" height="60" rx="10"/><text class="tb" x="315.0" y="125.5" text-anchor="middle">Shipment Reports</text><text class="tm" x="315.0" y="144.5" text-anchor="middle">añade un report</text><line x1="230" y1="130" x2="192" y2="130" stroke="#c8371e" stroke-width="2" marker-end="url(#r211)"/><text class="ta" x="211" y="90" text-anchor="middle">depends on</text><rect class="acc" x="10" y="196" width="92" height="64" rx="10"/><text class="tb" x="56.0" y="223.5" text-anchor="middle">launch</text><text class="tm" x="56.0" y="242.5" text-anchor="middle">conexión</text><rect class="acc" x="112" y="196" width="92" height="64" rx="10"/><text class="tb" x="158.0" y="223.5" text-anchor="middle">app.json</text><text class="tm" x="158.0" y="242.5" text-anchor="middle">identidad</text><rect class="acc" x="214" y="196" width="92" height="64" rx="10"/><text class="tb" x="260.0" y="223.5" text-anchor="middle">namespace</text><text class="tm" x="260.0" y="242.5" text-anchor="middle">nombres</text><rect class="acc" x="316" y="196" width="94" height="64" rx="10"/><text class="tb" x="363.0" y="223.5" text-anchor="middle">ruleset</text><text class="tm" x="363.0" y="242.5" text-anchor="middle">analyzers</text></svg><figcaption>Cuatro ficheros, cuatro defectos.</figcaption></figure>
+</section>
+<section id="s2" data-t="43">
+<div><div class="ts">0:43</div><h2>Cloud sandbox: environmentType Sandbox + environmentName, y ninguna credencial en el fichero</h2><pre><code>{
+  "name": "Publish: Microsoft cloud sandbox",
+  "type": "al",
+  "request": "launch",
+  "environmentType": "Sandbox",
+  "environmentName": "contoso-dev",
+  "startupObjectId": 22,
+  "launchBrowser": true
+}</code></pre><p>Fuera <code>server</code>, <code>tenant</code>, <code>authentication</code>, <code>username</code> y <code>password</code>.</p></div><figure><svg viewBox="0 0 420 276" role="img" aria-label="launch.json de on-premises a cloud sandbox"><defs><marker id="a212" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r212" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="10" y="10" width="185" height="150" rx="10"/><text class="tb" x="102.5" y="52.0" text-anchor="middle">Antes (mal)</text><text class="tm" x="102.5" y="71.0" text-anchor="middle">OnPrem + server</text><text class="tm" x="102.5" y="90.0" text-anchor="middle">UserPassword</text><text class="tm" x="102.5" y="109.0" text-anchor="middle">username/password</text><text class="tm" x="102.5" y="128.0" text-anchor="middle">tenant: default</text><rect class="acc" x="225" y="10" width="185" height="150" rx="10"/><text class="tb" x="317.5" y="52.0" text-anchor="middle">Después</text><text class="tm" x="317.5" y="71.0" text-anchor="middle">Sandbox</text><text class="tm" x="317.5" y="90.0" text-anchor="middle">environmentName</text><text class="tm" x="317.5" y="109.0" text-anchor="middle">contoso-dev</text><text class="tm" x="317.5" y="128.0" text-anchor="middle">sin credenciales</text><line x1="197" y1="85" x2="223" y2="85" stroke="#c8371e" stroke-width="2" marker-end="url(#r212)"/><rect class="box" x="60" y="190" width="300" height="70" rx="10"/><text class="tb" x="210.0" y="211.0" text-anchor="middle">Se mantienen</text><text class="tm" x="210.0" y="230.0" text-anchor="middle">startupObjectId · launchBrowser</text><text class="tm" x="210.0" y="249.0" text-anchor="middle">login: Microsoft Entra ID</text></svg><figcaption>De on-premises con usuario y contraseña a sandbox con Entra ID.</figcaption></figure>
+</section>
+<section id="s3" data-t="88">
+<div><div class="ts">1:28</div><h2>Una project reference resuelve solo si id, name, publisher y version coinciden exactamente</h2><pre><code>// ContosoShipmentReports/app.json
+"dependencies": [{
+  "id": "7a2b8f10-...",
+  "name": "Contoso Shipment Core",
+  "publisher": "Contoso",
+  "version": "1.3.0.0"   // antes 2.0.0.0
+}]</code></pre><p><code>idRanges</code> 71000-71049 y 71050-71099: no se solapan, check en verde.</p></div><figure><svg viewBox="0 0 420 276" role="img" aria-label="La dependencia debe coincidir con el manifest de Core"><defs><marker id="a213" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r213" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="10" y="10" width="185" height="100" rx="10"/><text class="tb" x="102.5" y="46.0" text-anchor="middle">Core app.json</text><text class="tm" x="102.5" y="65.0" text-anchor="middle">version 1.3.0.0</text><text class="tm" x="102.5" y="84.0" text-anchor="middle">idRanges 71000-71049</text><rect class="acc" x="225" y="10" width="185" height="100" rx="10"/><text class="tb" x="317.5" y="46.0" text-anchor="middle">Reports depende de</text><text class="tm" x="317.5" y="65.0" text-anchor="middle">Core 2.0.0.0</text><text class="tm" x="317.5" y="84.0" text-anchor="middle">idRanges 71050-71099</text><line x1="223" y1="60" x2="197" y2="60" stroke="#c8371e" stroke-width="2" marker-end="url(#r213)"/><text class="ta" x="210" y="128" text-anchor="middle">2.0.0.0 ≠ 1.3.0.0 → no resuelve</text><rect class="acc" x="10" y="150" width="185" height="110" rx="10"/><text class="tb" x="102.5" y="181.5" text-anchor="middle">Fix mínimo</text><text class="tm" x="102.5" y="200.5" text-anchor="middle">dependency version</text><text class="tm" x="102.5" y="219.5" text-anchor="middle">= 1.3.0.0</text><text class="tm" x="102.5" y="238.5" text-anchor="middle">(no subir Core)</text><rect class="box" x="225" y="150" width="185" height="110" rx="10"/><text class="tb" x="317.5" y="181.5" text-anchor="middle">idRanges</text><text class="tm" x="317.5" y="200.5" text-anchor="middle">no se solapan</text><text class="tm" x="317.5" y="219.5" text-anchor="middle">→ pass</text><text class="tm" x="317.5" y="238.5" text-anchor="middle">sin cambios</text></svg><figcaption>Se corrige quien depende, no quien publica.</figcaption></figure>
+</section>
+<section id="s4" data-t="128">
+<div><div class="ts">2:08</div><h2>El nombre sin calificar resuelve al ámbito más cercano: namespace propio y nombre fully qualified</h2><pre><code>namespace Contoso.Shipping.Reports;
+
+report 71051 "Shipment Status Report"
+{
+    var
+        CoreShipmentStatus: Codeunit
+            Contoso.Shipping.Core."Shipment Status Mgt.";
+}</code></pre><p>Un <code>using Contoso.Shipping.Core;</code> solo no basta. Y <b>Shipment Status Buffer</b> pasa de <code>Public</code> a <code>Internal</code>.</p></div><figure><svg viewBox="0 0 420 276" role="img" aria-label="Resolución de nombres por el ámbito más cercano"><defs><marker id="a214" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r214" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="10" y="10" width="185" height="90" rx="10"/><text class="tb" x="102.5" y="31.5" text-anchor="middle">Core</text><text class="tm" x="102.5" y="50.5" text-anchor="middle">Contoso.Shipping.Core</text><text class="tm" x="102.5" y="69.5" text-anchor="middle">Shipment Status Mgt.</text><text class="tm" x="102.5" y="88.5" text-anchor="middle">GetTrackingStatus</text><rect class="acc" x="225" y="10" width="185" height="90" rx="10"/><text class="tb" x="317.5" y="41.0" text-anchor="middle">Reports</text><text class="tm" x="317.5" y="60.0" text-anchor="middle">sin namespace · Shipment</text><text class="tm" x="317.5" y="79.0" text-anchor="middle">Status Mgt. FormatForPrint</text><rect class="box" x="225" y="130" width="185" height="60" rx="10"/><text class="tb" x="317.5" y="155.5" text-anchor="middle">Report 71051</text><text class="tm" x="317.5" y="174.5" text-anchor="middle">referencia sin calificar</text><line x1="317" y1="128" x2="317" y2="102" stroke="#c8371e" stroke-width="2" marker-end="url(#r214)"/><text class="ta" x="322" y="120">closest scope</text><rect class="acc" x="10" y="130" width="185" height="60" rx="10"/><text class="tb" x="102.5" y="155.5" text-anchor="middle">Buffer table</text><text class="tm" x="102.5" y="174.5" text-anchor="middle">Public → Internal</text><rect class="acc" x="10" y="210" width="400" height="56" rx="10"/><text class="tb" x="210.0" y="233.5" text-anchor="middle">Fix</text><text class="tm" x="210.0" y="252.5" text-anchor="middle">namespace Contoso.Shipping.Reports + nombre fully qualified</text></svg><figcaption>El report encontraba el codeunit local, que no tiene GetTrackingStatus.</figcaption></figure>
+</section>
+<section id="s5" data-t="183">
+<div><div class="ts">3:03</div><h2>Si el brief exige CodeCop y AA0005, se enciende el análisis y la regla no puede estar Hidden</h2><pre><code>// settings.json
+"al.enableCodeAnalysis": true,
+"al.codeAnalyzers": ["${CodeCop}"]
+
+// contoso.ruleset.json
+{ "id": "AA0005", "action": "Warning" }</code></pre><p><code>Hidden</code> quita el diagnóstico del build output; la <b>justification</b> «temporal» no cambia el requisito.</p></div><figure><svg viewBox="0 0 420 276" role="img" aria-label="Gobernanza de analyzers y del ruleset"><defs><marker id="a215" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r215" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="acc" x="10" y="10" width="185" height="100" rx="10"/><text class="tb" x="102.5" y="36.5" text-anchor="middle">settings.json</text><text class="tm" x="102.5" y="55.5" text-anchor="middle">enableCodeAnalysis</text><text class="tm" x="102.5" y="74.5" text-anchor="middle">false → true</text><text class="tm" x="102.5" y="93.5" text-anchor="middle">+ ${CodeCop}</text><rect class="acc" x="225" y="10" width="185" height="100" rx="10"/><text class="tb" x="317.5" y="36.5" text-anchor="middle">contoso.ruleset.json</text><text class="tm" x="317.5" y="55.5" text-anchor="middle">AA0005</text><text class="tm" x="317.5" y="74.5" text-anchor="middle">Hidden → Warning</text><text class="tm" x="317.5" y="93.5" text-anchor="middle">o Error</text><rect class="box" x="60" y="150" width="300" height="110" rx="10"/><text class="tb" x="210.0" y="181.5" text-anchor="middle">Por qué</text><text class="tm" x="210.0" y="200.5" text-anchor="middle">análisis apagado = nada se aplica</text><text class="tm" x="210.0" y="219.5" text-anchor="middle">Hidden borra el aviso del build</text><text class="tm" x="210.0" y="238.5" text-anchor="middle">la justification no cambia el brief</text><line x1="102" y1="112" x2="150" y2="148" marker-end="url(#a215)"/><line x1="318" y1="112" x2="270" y2="148" marker-end="url(#a215)"/></svg><figcaption>Dos cambios: encender el análisis y dejar de esconder la regla.</figcaption></figure>
+</section>
+<section id="s6" data-t="219">
+<div><div class="ts">3:39</div><h2>Se entrega una tabla de decisiones: fichero, problema y valor corregido</h2><ul><li><b>launch.json</b>: sandbox contoso-dev, sin credencial.</li><li><b>app.json</b>: versión exacta de Core; idRanges sin solape.</li><li><b>Namespaces</b> distintos, nombre fully qualified, Buffer <code>Internal</code>.</li><li><b>Code analysis</b> activo y AA0005 aplicado.</li></ul></div><figure><svg viewBox="0 0 420 276" role="img" aria-label="Tabla de decisiones y resultado"><defs><marker id="a216" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r216" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="10" y="10" width="150" height="42" rx="10"/><text class="tb" x="85.0" y="36.0" text-anchor="middle">launch.json</text><rect class="box" x="170" y="10" width="240" height="42" rx="10"/><text class="tm" x="290.0" y="36.0" text-anchor="middle">Sandbox, sin credencial</text><rect class="box" x="10" y="60" width="150" height="42" rx="10"/><text class="tb" x="85.0" y="86.0" text-anchor="middle">app.json</text><rect class="box" x="170" y="60" width="240" height="42" rx="10"/><text class="tm" x="290.0" y="86.0" text-anchor="middle">versión exacta, rangos OK</text><rect class="box" x="10" y="110" width="150" height="42" rx="10"/><text class="tb" x="85.0" y="136.0" text-anchor="middle">namespaces</text><rect class="box" x="170" y="110" width="240" height="42" rx="10"/><text class="tm" x="290.0" y="136.0" text-anchor="middle">distintos + Internal</text><rect class="box" x="10" y="160" width="150" height="42" rx="10"/><text class="tb" x="85.0" y="186.0" text-anchor="middle">ruleset</text><rect class="box" x="170" y="160" width="240" height="42" rx="10"/><text class="tm" x="290.0" y="186.0" text-anchor="middle">CodeCop on, AA0005 activo</text><rect class="acc" x="60" y="214" width="300" height="52" rx="10"/><text class="tb" x="210.0" y="235.5" text-anchor="middle">Core compila antes que Reports</text><text class="tm" x="210.0" y="254.5" text-anchor="middle">sin ambigüedad ni API de más</text></svg><figcaption>Cuatro checks en verde.</figcaption></figure>
+</section>
+<section id="s7" data-t="243">
+<div style="grid-column:1/-1"><div class="ts">4:03</div><h2>Resumen para el examen</h2><table><thead><tr><th>Síntoma</th><th>Corrección</th><th>Trampa</th></tr></thead><tbody><tr><td><b>Publicar a cloud sandbox</b></td><td><code>environmentType: Sandbox</code> + <code>environmentName</code></td><td>Dejar server/tenant/authentication</td></tr><tr><td><b>Credenciales en launch.json</b></td><td>Quitarlas: login con Microsoft Entra ID</td><td>Cambiar solo la contraseña</td></tr><tr><td><b>Project reference no resuelve</b></td><td>id, name, publisher y version exactos</td><td>Subir la versión de Core</td></tr><tr><td><b>idRanges</b> sin solape</td><td>Pass, no se toca</td><td>Cambiarlos «por si acaso»</td></tr><tr><td><b>Mismo nombre de objeto</b></td><td>Namespace propio + fully qualified name</td><td>Un <code>using</code> solo</td></tr><tr><td><b>Tabla interna en Public</b></td><td><code>Access = Internal</code></td><td>Dejarla en la API pública</td></tr><tr><td><b>Regla exigida en Hidden</b></td><td><code>Warning</code> o <code>Error</code></td><td>Aceptar la justification</td></tr></tbody></table></div>
+</section>
+</main>
+<p class="note">Fuente: <a href="https://learn.microsoft.com/en-us/training/modules/configure-manage-business-central-development-environment/exercise" target="_blank">Exercise: Configure a governed multi-project AL workspace</a> (Microsoft Learn). Todo el código y los JSON son del ejercicio, recortados.</p>
+
+<script>
+{
+const DUR=272.37, secs=[...document.querySelectorAll('section')], marks=secs.map(s=>+s.dataset.t);
+const names=["El caso", "launch.json", "app.json", "Namespaces", "Analyzers", "Validación", "Resumen"];
+const tabs=document.getElementById('tabs'), aud=document.getElementById('aud'), play=document.getElementById('play'), fill=document.getElementById('fill'), time=document.getElementById('time'), st=document.getElementById('st');
+tabs.innerHTML=names.map((n,i)=>`<button data-i="${i}">${n}</button>`).join('');
+// Notion solo deja reproducir audio "data:" (media-src data:) pero sí deja hacer fetch a cdn.jsdelivr.net.
+// Por eso: se descarga el MP3 del repo vía jsDelivr y se convierte en data: URL.
+// Si falla, los esquemas avanzan con un reloj.
+const AUDIO_URL='https://cdn.jsdelivr.net/gh/elzanganocurioso-droid/fini-estudio@main/mb-820/021-configure-workspace-exercise/audio.mp3';
+let hasAudio=true;
+fetch(AUDIO_URL).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.blob()})
+ .then(b=>new Promise((ok,ko)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=ko;fr.readAsDataURL(b)}))
+ .then(d=>{aud.src=d})
+ .catch(e=>{hasAudio=false;st.textContent='audio: no carga ('+e.message+'), modo reloj'});
+aud.addEventListener('canplay',()=>{st.textContent='audio: listo'});
+aud.addEventListener('playing',()=>{st.textContent='audio: sonando'});
+aud.addEventListener('error',()=>{hasAudio=false;st.textContent='audio: no carga (modo reloj)'});
+let t=0,run=false,last=0,cur=-1;
+const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+function show(){
+  let i=0;marks.forEach((m,k)=>{if(t>=m)i=k});
+  fill.style.width=(t/DUR*100)+'%';time.textContent=fmt(t)+' / '+fmt(DUR);
+  if(i!==cur){cur=i;secs.forEach((s,k)=>s.classList.toggle('on',k===i));[...tabs.children].forEach((b,k)=>b.setAttribute('aria-current',k===i));
+    if(run)secs[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})}
+}
+function tick(now){if(!run)return;if(hasAudio)t=aud.currentTime;else{t+=(now-last)/1000;last=now}if(t>=DUR){t=DUR;stop()}show();requestAnimationFrame(tick)}
+function start(){run=true;play.textContent='❚❚ Pausa';last=performance.now();if(hasAudio){aud.currentTime=t;aud.play().catch(e=>{hasAudio=false;st.textContent='audio: bloqueado ('+e.name+'), modo reloj';last=performance.now()})}requestAnimationFrame(tick)}
+function stop(){run=false;play.textContent='▶ Play';if(hasAudio)aud.pause()}
+function seek(s){t=Math.max(0,Math.min(DUR,s));if(hasAudio)aud.currentTime=t;cur=-1;show();secs[cur].scrollIntoView({block:'center'})}
+play.addEventListener('click',()=>run?stop():start());
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)seek(marks[+b.dataset.i])});
+document.getElementById('prog').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();seek((e.clientX-r.left)/r.width*DUR)});
+aud.addEventListener('ended',stop);
+show();
+}
+</script>
+</body>
+</html>
