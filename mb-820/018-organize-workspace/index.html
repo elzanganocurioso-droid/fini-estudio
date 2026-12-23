@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MB-820 · Organize workspace</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#141210,#eeeae4);--mute:light-dark(#5d5750,#a49d94);--acc:#c8371e;--line:light-dark(#cfcac2,#3a3530);--soft:light-dark(#f4f1ec,#2a2622)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:28px 20px 8px}
+h1{font-size:clamp(26px,5vw,42px);line-height:1.05;margin:0 0 8px;font-weight:700}
+header p{margin:0;color:var(--mute);max-width:68ch}
+header a{color:inherit}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar>div{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+button.main{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.time{font-variant-numeric:tabular-nums;color:var(--mute)}
+.st{font-size:13px;color:var(--mute)}
+.prog{flex:1 1 200px;height:8px;background:var(--line);border-radius:4px;overflow:hidden;cursor:pointer}
+.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.tabs{display:flex;gap:6px;overflow-x:auto;width:100%}
+.tabs button{min-height:36px;padding:0 12px;font-size:14px;font-weight:400;border-color:var(--line);flex:none}
+.tabs button[aria-current=true]{border-color:var(--acc);color:var(--acc);font-weight:600}
+main{max-width:1240px;margin:0 auto;padding:20px}
+section{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--panel);border-radius:14px;padding:26px;margin-bottom:22px;border:2px solid transparent;transition:border-color .3s}
+section.on{border-color:var(--acc)}
+@media(max-width:800px){section{grid-template-columns:minmax(0,1fr);padding:18px}}
+section h2{font-size:24px;line-height:1.15;margin:0 0 10px}
+section .ts{color:var(--acc);font-weight:600;font-size:14px}
+section ul{padding-left:20px;margin:8px 0 0}
+section li{margin:4px 0}
+figure{margin:0}
+svg{width:100%;height:auto;display:block;color:var(--ink);font-family:inherit}
+svg .box{fill:var(--soft);stroke:currentColor;stroke-width:1.5}
+svg .acc{fill:none;stroke:var(--acc);stroke-width:2.5}
+svg .accf{fill:var(--acc)}
+svg .t{font-size:14px;fill:currentColor}
+svg .tb{font-size:15px;font-weight:700;fill:currentColor}
+svg .ta{font-size:13px;fill:var(--acc);font-weight:600}
+svg .tm{font-size:12px;fill:var(--mute)}
+svg line,svg path.l{stroke:currentColor;stroke-width:1.5;fill:none}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.note{font-size:13px;color:var(--mute);max-width:1240px;margin:0 auto;padding:0 20px 30px}
+.note a{color:inherit}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td b{color:var(--acc)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+pre{background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;padding:10px 12px;margin:10px 0;overflow-x:auto;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre code{font:inherit}
+.ej{font-size:12px;color:var(--mute);margin:2px 0 0}
+</style>
+</head>
+<body>
+<header>
+<h1>Un multi-root workspace agrupa los proyectos AL relacionados, y las project references marcan el orden de build y publish</h1>
+<p>MB-820 · bloque «Install, develop, and deploy». Esquema de la página de Learn <a href="https://learn.microsoft.com/en-us/training/modules/configure-manage-business-central-development-environment/organize-workspace" target="_blank">Organize related AL extensions in one workspace</a> (módulo «Configure and manage a Business Central development environment»). Pulsa Play: cada esquema se ilumina cuando la explicación llega a él.</p>
+</header>
+
+<div class="bar"><div>
+<button class="main" id="play">▶ Play</button>
+<span class="time" id="time">0:00 / 3:50</span>
+<div class="prog" id="prog"><i id="fill"></i></div>
+<span class="st" id="st">audio: cargando…</span>
+<a href="https://elzanganocurioso-droid.github.io/fini-estudio/mb-820/018-organize-workspace/audio.mp3" target="_blank" style="font-size:14px;color:var(--mute)">abrir el audio aparte</a>
+<nav class="tabs" id="tabs"></nav>
+</div></div>
+<audio id="aud" preload="auto"></audio>
+
+<main>
+<section id="s1" data-t="0">
+<div><div class="ts">0:00</div><h2>Un .code-workspace agrupa los proyectos; cada uno conserva su app.json y su launch.json</h2><ol><li><b>File › Add Folder to Workspace</b> por cada proyecto AL relacionado.</li><li>Guarda el workspace: se crea un fichero <code>.code-workspace</code> con las carpetas y los settings de workspace. Usa <b>rutas relativas</b>.</li><li>Reabre ese fichero para recuperar los mismos proyectos en una ventana.</li></ol><pre><code>{
+  "folders": [
+    { "path": "Base" },
+    { "path": "Shipping" },
+    { "path": "Shipping.Test" }
+  ],
+  "settings": { "al.enableCodeAnalysis": true }
+}</code></pre><p class="ej">Ejemplo de Fini; los proyectos son ilustrativos.</p><p>Settings como <code>al.packageCachePath</code> o <code>al.enableCodeAnalysis</code> valen a nivel user, workspace o project: el de workspace aplica a todos salvo override.</p></div><figure><svg viewBox="0 0 420 260" role="img" aria-label="Multi-root workspace con tres proyectos AL"><defs><marker id="a181" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r181" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="acc" x="10" y="10" width="400" height="170" rx="10"/><text class="tb" x="210" y="36" text-anchor="middle">Shipping.code-workspace</text><rect class="box" x="16" y="52" width="126" height="112" rx="10"/><text class="tb" x="79.0" y="94.0" text-anchor="middle">Base</text><text class="tm" x="79.0" y="113.0" text-anchor="middle">app.json</text><text class="tm" x="79.0" y="132.0" text-anchor="middle">launch.json</text><rect class="box" x="147" y="52" width="126" height="112" rx="10"/><text class="tb" x="210.0" y="94.0" text-anchor="middle">Shipping</text><text class="tm" x="210.0" y="113.0" text-anchor="middle">app.json</text><text class="tm" x="210.0" y="132.0" text-anchor="middle">launch.json</text><rect class="box" x="278" y="52" width="126" height="112" rx="10"/><text class="tb" x="341.0" y="94.0" text-anchor="middle">Shipping.Test</text><text class="tm" x="341.0" y="113.0" text-anchor="middle">app.json</text><text class="tm" x="341.0" y="132.0" text-anchor="middle">launch.json</text><text class="ta" x="210" y="214" text-anchor="middle">Rutas relativas: vale para todo el equipo</text><text class="tm" x="210" y="240" text-anchor="middle">settings: user → workspace → project (override)</text></svg><figcaption>Una ventana, varios proyectos, cada uno con su propia configuración.</figcaption></figure>
+</section>
+<section id="s2" data-t="42">
+<div><div class="ts">0:42</div><h2>Una dependency hacia otro proyecto del workspace es una project reference: symbols siempre al día</h2><p>Si el <code>app.json</code> de un proyecto declara como dependency a <b>otro proyecto del mismo workspace</b>, eso es una <b>project reference</b>. Frente a un symbol package descargado:</p><ul><li>No hay que redescargar symbols cuando el proyecto referenciado cambia.</li><li>AL Language resuelve los miembros actualizados <b>mientras editas</b> el proyecto referenciado.</li></ul><pre><code>// Base: codeunit 50100 "Base Mgt."
+procedure GetCarrierCode(): Code[20]  // nuevo, public
+
+// Shipping (depende de Base)
+Carrier := BaseMgt.GetCarrierCode();  // IntelliSense ya lo ve</code></pre><p class="ej">Ejemplo de Fini; los objetos son ilustrativos.</p></div><figure><svg viewBox="0 0 420 270" role="img" aria-label="Project reference entre dos proyectos del workspace"><defs><marker id="a182" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r182" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="20" y="20" width="160" height="66" rx="10"/><text class="tb" x="100.0" y="48.5" text-anchor="middle">Shipping</text><text class="tm" x="100.0" y="67.5" text-anchor="middle">app.json → dependency</text><rect class="acc" x="20" y="184" width="160" height="66" rx="10"/><text class="tb" x="100.0" y="212.5" text-anchor="middle">Base</text><text class="tm" x="100.0" y="231.5" text-anchor="middle">mismo workspace</text><line x1="100" y1="88" x2="100" y2="180" marker-end="url(#a182)"/><text class="ta" x="110" y="140" text-anchor="start">project reference</text><rect class="box" x="230" y="20" width="180" height="100" rx="10"/><text class="tb" x="320.0" y="56.0" text-anchor="middle">Sin redescargar</text><text class="tm" x="320.0" y="75.0" text-anchor="middle">symbols cuando</text><text class="tm" x="320.0" y="94.0" text-anchor="middle">Base cambia</text><rect class="box" x="230" y="150" width="180" height="100" rx="10"/><text class="tb" x="320.0" y="186.0" text-anchor="middle">IntelliSense al día</text><text class="tm" x="320.0" y="205.0" text-anchor="middle">ve los miembros nuevos</text><text class="tm" x="320.0" y="224.0" text-anchor="middle">mientras editas Base</text></svg><figcaption>La referencia se resuelve contra el proyecto, no contra un .app descargado.</figcaption></figure>
+</section>
+<section id="s3" data-t="72">
+<div><div class="ts">1:12</div><h2>Ctrl+Shift+B copia el .app a los dependientes; Ctrl+F5 publica toda la cadena cambiada en orden</h2><ul><li><b>Ctrl+Shift+B</b>: copia el <code>.app</code> del proyecto en la carpeta <code>.alpackages</code> de cada proyecto del workspace que depende de él, y recompila las project references dependientes desactualizadas.</li><li><b>Ctrl+F5</b>: publica el conjunto de proyectos cambiados de la cadena, con el proyecto activo como <b>startup project</b>.</li></ul><p>Ejemplo de la página: C depende de B, que depende de A, y los tres cambiaron. Publicar C publica también A y B en el orden correcto. Si solo cambió C, basta con publicar C. Si cambió uno de abajo, hay que recompilar y republicar la cadena.</p></div><figure><svg viewBox="0 0 420 280" role="img" aria-label="Orden de build y publish en una cadena C, B, A"><defs><marker id="a183" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r183" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="10" y="20" width="90" height="56" rx="10"/><text class="tb" x="55.0" y="53.0" text-anchor="middle">C</text><rect class="box" x="165" y="20" width="90" height="56" rx="10"/><text class="tb" x="210.0" y="53.0" text-anchor="middle">B</text><rect class="box" x="320" y="20" width="90" height="56" rx="10"/><text class="tb" x="365.0" y="53.0" text-anchor="middle">A</text><line x1="102" y1="48" x2="161" y2="48" marker-end="url(#a183)"/><line x1="257" y1="48" x2="316" y2="48" marker-end="url(#a183)"/><text class="tm" x="210" y="102" text-anchor="middle">C depende de B, B depende de A</text><rect class="acc" x="10" y="126" width="400" height="60" rx="10"/><text class="tb" x="210.0" y="151.5" text-anchor="middle">Ctrl+F5 en C (los tres cambiados)</text><text class="ta" x="210.0" y="170.5" text-anchor="middle">publica A → B → C, en orden</text><rect class="box" x="10" y="202" width="195" height="66" rx="10"/><text class="tb" x="107.5" y="230.5" text-anchor="middle">Solo cambió C</text><text class="tm" x="107.5" y="249.5" text-anchor="middle">basta con publicar C</text><rect class="box" x="215" y="202" width="195" height="66" rx="10"/><text class="tb" x="312.5" y="230.5" text-anchor="middle">Cambió A</text><text class="tm" x="312.5" y="249.5" text-anchor="middle">rebuild + republish cadena</text></svg><figcaption>El startup project es el activo; las dependencias cambiadas van antes.</figcaption></figure>
+</section>
+<section id="s4" data-t="113">
+<div><div class="ts">1:53</div><h2>Tras un pull, Reload Window; una N en el Explorer significa que el proyecto aún está cargando</h2><ul><li>Si la resolución de referencias deja de funcionar (p. ej. tras un pull): <b>Reload Window</b> (<b>Ctrl+R</b>) o recompila la project reference.</li><li><code>al.incrementalBuild</code>: la resolución de symbols se hace directamente desde el proyecto referenciado, no desde un <code>.app</code> en la caché de paquetes. Acorta builds con muchas referencias.</li><li>Al cargar un proyecto se cargan también sus referencias (transitivo); hasta entonces no hay IntelliSense. Los que no han terminado salen con la letra <b>N</b> en el Explorer.</li></ul><pre><code>// settings.json del workspace
+"al.incrementalBuild": true</code></pre></div><figure><svg viewBox="0 0 420 262" role="img" aria-label="Síntomas en el workspace y su acción"><defs><marker id="a184" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r184" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="10" y="10" width="180" height="70" rx="10"/><text class="tb" x="100.0" y="40.5" text-anchor="middle">Tras un pull</text><text class="tm" x="100.0" y="59.5" text-anchor="middle">referencias rotas</text><line x1="192" y1="45" x2="226" y2="45" marker-end="url(#a184)"/><rect class="box" x="230" y="10" width="180" height="70" rx="10"/><text class="tb" x="320.0" y="40.5" text-anchor="middle">Reload Window</text><text class="tm" x="320.0" y="59.5" text-anchor="middle">Ctrl+R o rebuild</text><rect class="box" x="10" y="96" width="180" height="70" rx="10"/><text class="tb" x="100.0" y="126.5" text-anchor="middle">Muchas refs</text><text class="tm" x="100.0" y="145.5" text-anchor="middle">builds lentos</text><line x1="192" y1="131" x2="226" y2="131" marker-end="url(#a184)"/><rect class="box" x="230" y="96" width="180" height="70" rx="10"/><text class="tb" x="320.0" y="126.5" text-anchor="middle">al.incrementalBuild</text><text class="tm" x="320.0" y="145.5" text-anchor="middle">symbols del proyecto</text><rect class="box" x="10" y="182" width="180" height="70" rx="10"/><text class="tb" x="100.0" y="212.5" text-anchor="middle">Letra N</text><text class="tm" x="100.0" y="231.5" text-anchor="middle">en el Explorer</text><line x1="192" y1="217" x2="226" y2="217" marker-end="url(#a184)"/><rect class="acc" x="230" y="182" width="180" height="70" rx="10"/><text class="tb" x="320.0" y="212.5" text-anchor="middle">Aún cargando</text><text class="tm" x="320.0" y="231.5" text-anchor="middle">no es config: espera</text></svg><figcaption>La N es una carga en curso, no un error de configuración.</figcaption></figure>
+</section>
+<section id="s5" data-t="149">
+<div><div class="ts">2:29</div><h2>El repo guarda fuentes y configuración; .alpackages y .altemplates van al .gitignore</h2><ul><li>Alinea los límites de source control con los de cada proyecto.</li><li>El <code>.gitignore</code> de cada proyecto excluye <code>.alpackages</code> y <code>.altemplates</code>: ni symbols descargados ni artefactos de build.</li><li>El <code>.code-workspace</code> compartido es buen sitio para settings comunes (p. ej. un <code>al.packageCachePath</code> común), pero <b>no</b> para valores personales o de un entorno.</li></ul><pre><code># .gitignore de cada proyecto
+.alpackages/
+.altemplates/</code></pre></div><figure><svg viewBox="0 0 420 262" role="img" aria-label="Qué va al repositorio y qué se excluye"><defs><marker id="a185" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r185" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="10" y="20" width="195" height="160" rx="10"/><text class="tb" x="107.5" y="67.0" text-anchor="middle">Se versiona</text><text class="tm" x="107.5" y="86.0" text-anchor="middle">fuentes .al</text><text class="tm" x="107.5" y="105.0" text-anchor="middle">app.json · launch.json</text><text class="tm" x="107.5" y="124.0" text-anchor="middle">.code-workspace</text><text class="tm" x="107.5" y="143.0" text-anchor="middle">settings comunes</text><rect class="acc" x="215" y="20" width="195" height="160" rx="10"/><text class="tb" x="312.5" y="76.5" text-anchor="middle">.gitignore</text><text class="tm" x="312.5" y="95.5" text-anchor="middle">.alpackages</text><text class="tm" x="312.5" y="114.5" text-anchor="middle">.altemplates</text><text class="tm" x="312.5" y="133.5" text-anchor="middle">symbols y artefactos</text><text class="ta" x="210" y="218" text-anchor="middle">Nada personal ni de un entorno concreto</text><text class="tm" x="210" y="242" text-anchor="middle">en el .code-workspace compartido</text></svg><figcaption>Lo generado no se versiona; lo compartido, sin datos personales.</figcaption></figure>
+</section>
+<section id="s6" data-t="176">
+<div><div class="ts">2:56</div><h2>Al añadir un proyecto: idRange sin solapes y dependencies con los cuatro valores exactos</h2><ul><li>Comprueba que su <code>idRange</code> no se solapa con el de otro proyecto.</li><li>Sus dependencies hacia los demás proyectos del workspace llevan <b>id</b>, <b>name</b>, <b>publisher</b> y la <b>version exacta</b>.</li></ul><pre><code>// Base:  "idRanges": [{ "from": 50100, "to": 50149 }]
+// Nuevo: "idRanges": [{ "from": 50120, "to": 50169 }]  ✗ solapa
+// Nuevo: "idRanges": [{ "from": 50150, "to": 50199 }]  ✓</code></pre><p class="ej">Ejemplo de Fini.</p></div><figure><svg viewBox="0 0 420 262" role="img" aria-label="Solape de idRange al añadir un proyecto"><defs><marker id="a186" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r186" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="30" y="24" width="147" height="40" rx="6"/><text class="t" x="103" y="49" text-anchor="middle">Base 50100–50149</text><rect class="acc" x="90" y="84" width="147" height="40" rx="6"/><text class="t" x="163" y="109" text-anchor="middle">Nuevo 50120–50169</text><text class="ta" x="250" y="109" text-anchor="start">solapa ✗</text><rect class="box" x="180" y="144" width="147" height="40" rx="6"/><text class="t" x="253" y="169" text-anchor="middle">Nuevo 50150–50199</text><text class="tm" x="338" y="169" text-anchor="start">OK ✓</text><text class="tb" x="210" y="222" text-anchor="middle">dependencies: id · name · publisher</text><text class="ta" x="210" y="246" text-anchor="middle">y la version exacta del otro proyecto</text></svg><figcaption>Rangos disjuntos y referencias exactas: nadie rompe a su vecino.</figcaption></figure>
+</section>
+<section id="s7" data-t="201">
+<div style="grid-column:1/-1"><div class="ts">3:21</div><h2>Resumen para el examen</h2><table><thead><tr><th>Pregunta</th><th>Respuesta buena</th><th>Trampa</th></tr></thead><tbody><tr><td><b>Agrupar proyectos relacionados</b></td><td>Multi-root workspace en un <code>.code-workspace</code> con rutas relativas</td><td>Una ventana por proyecto, rutas absolutas</td></tr><tr><td><b>Dependency a otro proyecto del workspace</b></td><td>Project reference: sin redescargar symbols</td><td>Creer que hay que descargar symbols tras cada cambio</td></tr><tr><td><b>Ctrl+Shift+B</b></td><td>Copia el .app a <code>.alpackages</code> de los dependientes</td><td>Pensar que publica</td></tr><tr><td><b>Ctrl+F5 en C (C→B→A, todo cambiado)</b></td><td>Publica A, B y C en orden</td><td>Publicar solo C</td></tr><tr><td><b>Referencias rotas tras un pull</b></td><td>Reload Window (Ctrl+R)</td><td>Reinstalar la extensión AL</td></tr><tr><td><b>al.incrementalBuild</b></td><td>Symbols desde el proyecto referenciado</td><td>Confundirlo con la caché de paquetes</td></tr><tr><td><b>Letra N en el Explorer</b></td><td>Proyecto aún cargando</td><td>Tratarlo como error de configuración</td></tr><tr><td><b>.gitignore</b></td><td><code>.alpackages</code> y <code>.altemplates</code></td><td>Versionar symbols</td></tr></tbody></table></div>
+</section>
+</main>
+<p class="note">Fuente: <a href="https://learn.microsoft.com/en-us/training/modules/configure-manage-business-central-development-environment/organize-workspace" target="_blank">Organize related AL extensions in one workspace</a> (Microsoft Learn). La unidad remite a <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-multiroot-workspaces" target="_blank">Work with multiple AL project folders within one workspace</a> y <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-work-workspace-projects-references" target="_blank">Work with multiple projects and project references</a>. Los proyectos Base/Shipping, el codeunit y los rangos son ejemplos de Fini; la cadena C→B→A es de la unidad.</p>
+
+<script>
+{
+const DUR=230.23, secs=[...document.querySelectorAll('section')], marks=secs.map(s=>+s.dataset.t);
+const names=["Multi-root", "Project references", "Build y publish", "Si algo falla", "Source control", "Nuevo proyecto", "Resumen"];
+const tabs=document.getElementById('tabs'), aud=document.getElementById('aud'), play=document.getElementById('play'), fill=document.getElementById('fill'), time=document.getElementById('time'), st=document.getElementById('st');
+tabs.innerHTML=names.map((n,i)=>`<button data-i="${i}">${n}</button>`).join('');
+// Notion solo deja reproducir audio "data:" (media-src data:) pero sí deja hacer fetch a cdn.jsdelivr.net.
+// Por eso: se descarga el MP3 del repo vía jsDelivr y se convierte en data: URL.
+// Si falla, los esquemas avanzan con un reloj.
+const AUDIO_URL='https://cdn.jsdelivr.net/gh/elzanganocurioso-droid/fini-estudio@main/mb-820/018-organize-workspace/audio.mp3';
+let hasAudio=true;
+fetch(AUDIO_URL).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.blob()})
+ .then(b=>new Promise((ok,ko)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=ko;fr.readAsDataURL(b)}))
+ .then(d=>{aud.src=d})
+ .catch(e=>{hasAudio=false;st.textContent='audio: no carga ('+e.message+'), modo reloj'});
+aud.addEventListener('canplay',()=>{st.textContent='audio: listo'});
+aud.addEventListener('playing',()=>{st.textContent='audio: sonando'});
+aud.addEventListener('error',()=>{hasAudio=false;st.textContent='audio: no carga (modo reloj)'});
+let t=0,run=false,last=0,cur=-1;
+const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+function show(){
+  let i=0;marks.forEach((m,k)=>{if(t>=m)i=k});
+  fill.style.width=(t/DUR*100)+'%';time.textContent=fmt(t)+' / '+fmt(DUR);
+  if(i!==cur){cur=i;secs.forEach((s,k)=>s.classList.toggle('on',k===i));[...tabs.children].forEach((b,k)=>b.setAttribute('aria-current',k===i));
+    if(run)secs[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})}
+}
+function tick(now){if(!run)return;if(hasAudio)t=aud.currentTime;else{t+=(now-last)/1000;last=now}if(t>=DUR){t=DUR;stop()}show();requestAnimationFrame(tick)}
+function start(){run=true;play.textContent='❚❚ Pausa';last=performance.now();if(hasAudio){aud.currentTime=t;aud.play().catch(e=>{hasAudio=false;st.textContent='audio: bloqueado ('+e.name+'), modo reloj';last=performance.now()})}requestAnimationFrame(tick)}
+function stop(){run=false;play.textContent='▶ Play';if(hasAudio)aud.pause()}
+function seek(s){t=Math.max(0,Math.min(DUR,s));if(hasAudio)aud.currentTime=t;cur=-1;show();secs[cur].scrollIntoView({block:'center'})}
+play.addEventListener('click',()=>run?stop():start());
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)seek(marks[+b.dataset.i])});
+document.getElementById('prog').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();seek((e.clientX-r.left)/r.width*DUR)});
+aud.addEventListener('ended',stop);
+show();
+}
+</script>
+</body>
+</html>

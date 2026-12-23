@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MB-820 · Code analysis</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#141210,#eeeae4);--mute:light-dark(#5d5750,#a49d94);--acc:#c8371e;--line:light-dark(#cfcac2,#3a3530);--soft:light-dark(#f4f1ec,#2a2622)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:28px 20px 8px}
+h1{font-size:clamp(26px,5vw,42px);line-height:1.05;margin:0 0 8px;font-weight:700}
+header p{margin:0;color:var(--mute);max-width:68ch}
+header a{color:inherit}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar>div{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+button.main{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.time{font-variant-numeric:tabular-nums;color:var(--mute)}
+.st{font-size:13px;color:var(--mute)}
+.prog{flex:1 1 200px;height:8px;background:var(--line);border-radius:4px;overflow:hidden;cursor:pointer}
+.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.tabs{display:flex;gap:6px;overflow-x:auto;width:100%}
+.tabs button{min-height:36px;padding:0 12px;font-size:14px;font-weight:400;border-color:var(--line);flex:none}
+.tabs button[aria-current=true]{border-color:var(--acc);color:var(--acc);font-weight:600}
+main{max-width:1240px;margin:0 auto;padding:20px}
+section{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--panel);border-radius:14px;padding:26px;margin-bottom:22px;border:2px solid transparent;transition:border-color .3s}
+section.on{border-color:var(--acc)}
+@media(max-width:800px){section{grid-template-columns:minmax(0,1fr);padding:18px}}
+section h2{font-size:24px;line-height:1.15;margin:0 0 10px}
+section .ts{color:var(--acc);font-weight:600;font-size:14px}
+section ul{padding-left:20px;margin:8px 0 0}
+section li{margin:4px 0}
+figure{margin:0}
+svg{width:100%;height:auto;display:block;color:var(--ink);font-family:inherit}
+svg .box{fill:var(--soft);stroke:currentColor;stroke-width:1.5}
+svg .acc{fill:none;stroke:var(--acc);stroke-width:2.5}
+svg .accf{fill:var(--acc)}
+svg .t{font-size:14px;fill:currentColor}
+svg .tb{font-size:15px;font-weight:700;fill:currentColor}
+svg .ta{font-size:13px;fill:var(--acc);font-weight:600}
+svg .tm{font-size:12px;fill:var(--mute)}
+svg line,svg path.l{stroke:currentColor;stroke-width:1.5;fill:none}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.note{font-size:13px;color:var(--mute);max-width:1240px;margin:0 auto;padding:0 20px 30px}
+.note a{color:inherit}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td b{color:var(--acc)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+pre{background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;padding:10px 12px;margin:10px 0;overflow-x:auto;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre code{font:inherit}
+.ej{font-size:12px;color:var(--mute);margin:2px 0 0}
+</style>
+</head>
+<body>
+<header>
+<h1>Los analyzers se eligen por destino, el ruleset ajusta la severidad y el pipeline corre lo mismo que tu editor</h1>
+<p>MB-820 · bloque «Install, develop, and deploy». Esquema de la página de Learn <a href="https://learn.microsoft.com/en-us/training/modules/configure-manage-business-central-development-environment/code-analysis" target="_blank">Enforce AL quality with code analysis</a> (módulo «Configure and manage a Business Central development environment»). Pulsa Play: cada esquema se ilumina cuando la explicación llega a él.</p>
+</header>
+
+<div class="bar"><div>
+<button class="main" id="play">▶ Play</button>
+<span class="time" id="time">0:00 / 4:11</span>
+<div class="prog" id="prog"><i id="fill"></i></div>
+<span class="st" id="st">audio: cargando…</span>
+<a href="https://elzanganocurioso-droid.github.io/fini-estudio/mb-820/020-code-analysis/audio.mp3" target="_blank" style="font-size:14px;color:var(--mute)">abrir el audio aparte</a>
+<nav class="tabs" id="tabs"></nav>
+</div></div>
+<audio id="aud" preload="auto"></audio>
+
+<main>
+<section id="s1" data-t="0">
+<div><div class="ts">0:00</div><h2>AL trae cuatro analyzers y se eligen según a dónde va la extensión</h2><ul><li><b>CodeCop</b>: AL coding guidelines oficiales (espaciado, naming).</li><li><b>PerTenantExtensionCop</b>: reglas para extensiones instaladas en un solo tenant.</li><li><b>AppSourceCop</b>: reglas para lo que se envía a Microsoft Marketplace.</li><li><b>UICop</b>: reglas para extensiones que personalizan la UI del web client.</li></ul><p>Una PTE no necesita AppSourceCop; una app de Marketplace sí.</p></div><figure><svg viewBox="0 0 420 270" role="img" aria-label="Los cuatro code analyzers"><defs><marker id="a201" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r201" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="10" y="10" width="195" height="100" rx="10"/><text class="tb" x="107.5" y="46.0" text-anchor="middle">CodeCop</text><text class="tm" x="107.5" y="65.0" text-anchor="middle">AL coding guidelines</text><text class="tm" x="107.5" y="84.0" text-anchor="middle">spacing · naming</text><rect class="box" x="215" y="10" width="195" height="100" rx="10"/><text class="tb" x="312.5" y="55.5" text-anchor="middle">PerTenantExtensionCop</text><text class="tm" x="312.5" y="74.5" text-anchor="middle">extensión de un tenant</text><rect class="acc" x="10" y="120" width="195" height="100" rx="10"/><text class="tb" x="107.5" y="165.5" text-anchor="middle">AppSourceCop</text><text class="tm" x="107.5" y="184.5" text-anchor="middle">Microsoft Marketplace</text><rect class="box" x="215" y="120" width="195" height="100" rx="10"/><text class="tb" x="312.5" y="165.5" text-anchor="middle">UICop</text><text class="tm" x="312.5" y="184.5" text-anchor="middle">web client UI</text><text class="ta" x="210" y="254" text-anchor="middle">Elige según el destino de la app</text></svg><figcaption>El destino decide el analyzer.</figcaption></figure>
+</section>
+<section id="s2" data-t="41">
+<div><div class="ts">0:41</div><h2>al.enableCodeAnalysis y al.codeAnalyzers se ponen en settings.json; el resultado sale en Problems</h2><pre><code>{
+  "al.enableCodeAnalysis": true,
+  "al.codeAnalyzers": [
+    "${CodeCop}",
+    "${PerTenantExtensionCop}"
+  ]
+}</code></pre><p>A nivel user, workspace o project; el de workspace vale para todos salvo override. Corre en background al editar y sobre todo el proyecto con <b>Ctrl+Shift+B</b>.</p><pre><code>if Customer.Blocked <> Customer.Blocked::" " then begin
+    Error(BlockedErr);
+end;
+// CodeCop AA0005: BEGIN..END con una sola instrucción</code></pre><p class="ej">Ejemplo de Fini (el JSON es de la unidad).</p></div><figure><svg viewBox="0 0 420 276" role="img" aria-label="Activación y momentos de ejecución del análisis"><defs><marker id="a202" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r202" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="60" y="10" width="300" height="76" rx="10"/><text class="tb" x="210.0" y="34.0" text-anchor="middle">settings.json</text><text class="tm" x="210.0" y="53.0" text-anchor="middle">al.enableCodeAnalysis: true</text><text class="tm" x="210.0" y="72.0" text-anchor="middle">al.codeAnalyzers: [...]</text><line x1="150" y1="88" x2="110" y2="114" marker-end="url(#a202)"/><line x1="270" y1="88" x2="310" y2="114" marker-end="url(#a202)"/><rect class="box" x="10" y="118" width="190" height="58" rx="10"/><text class="tb" x="105.0" y="142.5" text-anchor="middle">Al editar</text><text class="tm" x="105.0" y="161.5" text-anchor="middle">en background</text><rect class="box" x="220" y="118" width="190" height="58" rx="10"/><text class="tb" x="315.0" y="142.5" text-anchor="middle">Ctrl+Shift+B</text><text class="tm" x="315.0" y="161.5" text-anchor="middle">todo el proyecto</text><line x1="110" y1="178" x2="160" y2="210" marker-end="url(#a202)"/><line x1="310" y1="178" x2="260" y2="210" marker-end="url(#a202)"/><rect class="acc" x="60" y="214" width="300" height="56" rx="10"/><text class="tb" x="210.0" y="237.5" text-anchor="middle">Problems view</text><text class="tm" x="210.0" y="256.5" text-anchor="middle">rule ID · fichero · línea</text></svg><figcaption>Mismo motor, dos momentos: al editar y al compilar.</figcaption></figure>
+</section>
+<section id="s3" data-t="82">
+<div><div class="ts">1:22</div><h2>El ruleset cambia la severidad de diagnósticos concretos sin cambiar los analyzers</h2><pre><code>{
+  "name": "Workspace ruleset",
+  "rules": [
+    {
+      "id": "AA0005",
+      "action": "Error",
+      "justification": "..."
+    }
+  ]
+}</code></pre><p class="ej">Recorte del ejemplo de la unidad.</p><ul><li>Nombre <code>&lt;name&gt;.ruleset.json</code> → IntelliSense al editarlo.</li><li>Se apunta con <code>al.ruleSetPath</code>.</li><li><code>action</code>: <b>Error</b>, <b>Warning</b>, <b>Info</b> o <b>Hidden</b>, por diagnostic ID.</li><li>Con AA0005 en Error, el if del tramo anterior <b>rompe el build</b>.</li></ul></div><figure><svg viewBox="0 0 420 262" role="img" aria-label="Ruleset y las cuatro actions"><defs><marker id="a203" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r203" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="10" y="10" width="400" height="58" rx="10"/><text class="tb" x="210.0" y="34.5" text-anchor="middle">workspace.ruleset.json</text><text class="tm" x="210.0" y="53.5" text-anchor="middle">apuntado por al.ruleSetPath</text><text class="tm" x="210" y="94" text-anchor="middle">action por diagnostic ID</text><rect class="acc" x="10" y="106" width="92" height="52" rx="10"/><text class="tb" x="56.0" y="137.0" text-anchor="middle">Error</text><rect class="box" x="113" y="106" width="92" height="52" rx="10"/><text class="tb" x="159.0" y="137.0" text-anchor="middle">Warning</text><rect class="box" x="216" y="106" width="92" height="52" rx="10"/><text class="tb" x="262.0" y="137.0" text-anchor="middle">Info</text><rect class="box" x="319" y="106" width="92" height="52" rx="10"/><text class="tb" x="365.0" y="137.0" text-anchor="middle">Hidden</text><rect class="box" x="10" y="182" width="400" height="70" rx="10"/><text class="tb" x="210.0" y="212.5" text-anchor="middle">AA0005 → Error</text><text class="tm" x="210.0" y="231.5" text-anchor="middle">+ justification: por qué lo decide el equipo</text></svg><figcaption>Qué analyzers corren y con qué severidad son dos decisiones distintas.</figcaption></figure>
+</section>
+<section id="s4" data-t="117">
+<div><div class="ts">1:57</div><h2>includedRuleSets reparte reglas comunes; Hidden oculta el aviso pero no arregla el código</h2><ul><li>Un ruleset de proyecto incluye el compartido con <code>includedRuleSets</code>: el del equipo fija lo común, cada proyecto solo sobrescribe lo distinto.</li><li><b>Hidden</b>: solo para diagnósticos que el equipo ha decidido no tratar, con el motivo en <code>justification</code>. Cambia lo que informa el build, no el código.</li></ul><pre><code>{
+  "name": "Shipping project",
+  "includedRuleSets": [
+    { "action": "Default", "path": "../team.ruleset.json" }
+  ],
+  "rules": [
+    { "id": "AA0215", "action": "Hidden",
+      "justification": "Nombres heredados de NAV" }
+  ]
+}</code></pre><p class="ej">Ejemplo de Fini; la forma de includedRuleSets está por verificar en la doc de ruleset.</p></div><figure><svg viewBox="0 0 420 270" role="img" aria-label="Ruleset compartido con includedRuleSets y aviso sobre Hidden"><defs><marker id="a204" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r204" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="110" y="10" width="200" height="58" rx="10"/><text class="tb" x="210.0" y="34.5" text-anchor="middle">team.ruleset.json</text><text class="tm" x="210.0" y="53.5" text-anchor="middle">reglas comunes</text><line x1="160" y1="70" x2="105" y2="116" marker-end="url(#a204)"/><line x1="260" y1="70" x2="315" y2="116" marker-end="url(#a204)"/><text class="ta" x="210" y="102" text-anchor="middle">includedRuleSets</text><rect class="box" x="10" y="120" width="190" height="58" rx="10"/><text class="tb" x="105.0" y="144.5" text-anchor="middle">Proyecto A</text><text class="tm" x="105.0" y="163.5" text-anchor="middle">solo lo que cambia</text><rect class="box" x="220" y="120" width="190" height="58" rx="10"/><text class="tb" x="315.0" y="144.5" text-anchor="middle">Proyecto B</text><text class="tm" x="315.0" y="163.5" text-anchor="middle">solo lo que cambia</text><rect class="acc" x="10" y="198" width="400" height="64" rx="10"/><text class="tb" x="210.0" y="225.5" text-anchor="middle">Hidden</text><text class="ta" x="210.0" y="244.5" text-anchor="middle">oculta el aviso; el código sigue igual</text></svg><figcaption>Hidden es una decisión de gobierno, no un arreglo.</figcaption></figure>
+</section>
+<section id="s5" data-t="145">
+<div><div class="ts">2:25</div><h2>Antes de suprimir, mira qué analyzer lo lanza; un resultado limpio solo es evidencia parcial</h2><ul><li>Un diagnostic trae <b>rule ID</b>, <b>fichero y línea</b> y el <b>analyzer</b> que lo lanzó.</li><li>Antes de suprimirlo o rebajarlo, mira qué analyzer es y qué protege: un CodeCop de formato no pesa lo mismo que un AppSourceCop sobre una propiedad obligatoria.</li><li>Pasar CodeCop limpio no garantiza pasar AppSourceCop, ni que no haya un bug que ningún analyzer mira.</li><li>Combínalo con las pruebas manuales y la <b>build validation</b> del pipeline.</li></ul><pre><code>// Problems view (ilustrativo)
+AA0005  CodeCop       Shipping.Codeunit.al(14)
+AS....  AppSourceCop  app.json  → bloquea la submission</code></pre><p class="ej">Ejemplo de Fini; el ID de AppSourceCop se omite a propósito.</p></div><figure><svg viewBox="0 0 420 270" role="img" aria-label="Anatomía de un diagnóstico y evidencia parcial"><defs><marker id="a205" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r205" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="10" y="10" width="400" height="50" rx="10"/><text class="tb" x="210.0" y="40.0" text-anchor="middle">rule ID · fichero y línea · analyzer</text><rect class="box" x="10" y="80" width="195" height="76" rx="10"/><text class="tb" x="107.5" y="104.0" text-anchor="middle">CodeCop</text><text class="tm" x="107.5" y="123.0" text-anchor="middle">formato</text><text class="tm" x="107.5" y="142.0" text-anchor="middle">impacto menor</text><rect class="acc" x="215" y="80" width="195" height="76" rx="10"/><text class="tb" x="312.5" y="104.0" text-anchor="middle">AppSourceCop</text><text class="tm" x="312.5" y="123.0" text-anchor="middle">propiedad obligatoria</text><text class="tm" x="312.5" y="142.0" text-anchor="middle">bloquea Marketplace</text><rect class="box" x="10" y="176" width="400" height="84" rx="10"/><text class="tb" x="210.0" y="204.0" text-anchor="middle">Limpio = evidencia parcial</text><text class="tm" x="210.0" y="223.0" text-anchor="middle">+ manual tests</text><text class="tm" x="210.0" y="242.0" text-anchor="middle">+ build validation en el pipeline</text></svg><figcaption>Misma vista Problems, distinto peso.</figcaption></figure>
+</section>
+<section id="s6" data-t="186">
+<div><div class="ts">3:06</div><h2>No apagues el análisis por lentitud, y corre en el pipeline exactamente lo mismo que en local</h2><ul><li>En proyectos grandes, el análisis en background puede ralentizar el editor: en vez de apagarlo, revisa los performance settings del code analysis tool (p. ej. analizar solo ficheros cambiados al editar y el set completo en <b>Ctrl+Shift+B</b>).</li><li>En el pipeline, el mismo <code>al.codeAnalyzers</code> y el mismo ruleset que en local. Si no coinciden, hay problemas que solo aparecen después del merge.</li></ul><pre><code>// Mal: local con AppSourceCop, pipeline solo con CodeCop
+// → el pipeline aprueba lo que Marketplace rechazará
+// Bien: un único settings + ruleset en el repo, usados en ambos</code></pre><p class="ej">Ejemplo de Fini.</p></div><figure><svg viewBox="0 0 420 262" role="img" aria-label="Misma configuración en local y en el pipeline"><defs><marker id="a206" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r206" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="10" y="20" width="170" height="116" rx="10"/><text class="tb" x="95.0" y="54.5" text-anchor="middle">Editor</text><text class="tm" x="95.0" y="73.5" text-anchor="middle">al editar:</text><text class="tm" x="95.0" y="92.5" text-anchor="middle">ficheros cambiados</text><text class="tm" x="95.0" y="111.5" text-anchor="middle">build: análisis completo</text><rect class="box" x="240" y="20" width="170" height="116" rx="10"/><text class="tb" x="325.0" y="64.0" text-anchor="middle">Pipeline (CI)</text><text class="tm" x="325.0" y="83.0" text-anchor="middle">mismos analyzers</text><text class="tm" x="325.0" y="102.0" text-anchor="middle">mismo ruleset</text><text class="tb" x="210" y="86" text-anchor="middle">=</text><rect class="acc" x="10" y="166" width="400" height="82" rx="10"/><text class="ta" x="210.0" y="202.5" text-anchor="middle">Si difieren: el fallo aparece tras el merge</text><text class="tm" x="210.0" y="221.5" text-anchor="middle">No apagues el análisis: ajusta el rendimiento</text></svg><figcaption>Un único listón de calidad, compile donde compile.</figcaption></figure>
+</section>
+<section id="s7" data-t="221">
+<div style="grid-column:1/-1"><div class="ts">3:41</div><h2>Resumen para el examen</h2><table><thead><tr><th>Pregunta</th><th>Respuesta buena</th><th>Trampa</th></tr></thead><tbody><tr><td><b>App para Marketplace</b></td><td>AppSourceCop</td><td>Conformarse con CodeCop</td></tr><tr><td><b>PTE de un cliente</b></td><td>PerTenantExtensionCop</td><td>AppSourceCop</td></tr><tr><td><b>Personaliza la UI del web client</b></td><td>UICop</td><td>CodeCop</td></tr><tr><td><b>Activar análisis</b></td><td><code>al.enableCodeAnalysis</code> + <code>al.codeAnalyzers</code> en settings.json</td><td>Buscarlo en app.json</td></tr><tr><td><b>Cambiar severidad de un ID</b></td><td>Ruleset (<code>al.ruleSetPath</code>), action Error/Warning/Info/Hidden</td><td>Quitar el analyzer</td></tr><tr><td><b>Reglas comunes del equipo</b></td><td><code>includedRuleSets</code></td><td>Copiar el ruleset en cada proyecto</td></tr><tr><td><b>Hidden</b></td><td>Oculta el aviso; el código no cambia</td><td>Creer que lo arregla</td></tr><tr><td><b>Editor lento</b></td><td>Ajustar performance settings</td><td>Apagar el análisis</td></tr><tr><td><b>Pipeline</b></td><td>Mismos analyzers y ruleset que en local</td><td>Configuración distinta</td></tr></tbody></table></div>
+</section>
+</main>
+<p class="note">Fuente: <a href="https://learn.microsoft.com/en-us/training/modules/configure-manage-business-central-development-environment/code-analysis" target="_blank">Enforce AL quality with code analysis</a> (Microsoft Learn). La unidad remite a <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-using-code-analysis-tool" target="_blank">The code analysis tool</a> y <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-rule-set-syntax-for-code-analysis-tools" target="_blank">Ruleset for the code analysis tool</a>. Los JSON de settings y de ruleset son de la unidad; el if con BEGIN..END, el ruleset de proyecto y el ejemplo de pipeline son de Fini. Matiz (por verificar): en CodeCop, AA0005 avisa de BEGIN..END innecesarios en una sola instrucción, mientras que la justification del ejemplo de la unidad habla de «BEGIN..END explícitos obligatorios»; el ejemplo de la unidad sirve para ilustrar la sintaxis, no el significado de la regla.</p>
+
+<script>
+{
+const DUR=251.97, secs=[...document.querySelectorAll('section')], marks=secs.map(s=>+s.dataset.t);
+const names=["Analyzers", "Activar", "Ruleset", "Hidden", "Diagnósticos", "Pipeline", "Resumen"];
+const tabs=document.getElementById('tabs'), aud=document.getElementById('aud'), play=document.getElementById('play'), fill=document.getElementById('fill'), time=document.getElementById('time'), st=document.getElementById('st');
+tabs.innerHTML=names.map((n,i)=>`<button data-i="${i}">${n}</button>`).join('');
+// Notion solo deja reproducir audio "data:" (media-src data:) pero sí deja hacer fetch a cdn.jsdelivr.net.
+// Por eso: se descarga el MP3 del repo vía jsDelivr y se convierte en data: URL.
+// Si falla, los esquemas avanzan con un reloj.
+const AUDIO_URL='https://cdn.jsdelivr.net/gh/elzanganocurioso-droid/fini-estudio@main/mb-820/020-code-analysis/audio.mp3';
+let hasAudio=true;
+fetch(AUDIO_URL).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.blob()})
+ .then(b=>new Promise((ok,ko)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=ko;fr.readAsDataURL(b)}))
+ .then(d=>{aud.src=d})
+ .catch(e=>{hasAudio=false;st.textContent='audio: no carga ('+e.message+'), modo reloj'});
+aud.addEventListener('canplay',()=>{st.textContent='audio: listo'});
+aud.addEventListener('playing',()=>{st.textContent='audio: sonando'});
+aud.addEventListener('error',()=>{hasAudio=false;st.textContent='audio: no carga (modo reloj)'});
+let t=0,run=false,last=0,cur=-1;
+const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+function show(){
+  let i=0;marks.forEach((m,k)=>{if(t>=m)i=k});
+  fill.style.width=(t/DUR*100)+'%';time.textContent=fmt(t)+' / '+fmt(DUR);
+  if(i!==cur){cur=i;secs.forEach((s,k)=>s.classList.toggle('on',k===i));[...tabs.children].forEach((b,k)=>b.setAttribute('aria-current',k===i));
+    if(run)secs[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})}
+}
+function tick(now){if(!run)return;if(hasAudio)t=aud.currentTime;else{t+=(now-last)/1000;last=now}if(t>=DUR){t=DUR;stop()}show();requestAnimationFrame(tick)}
+function start(){run=true;play.textContent='❚❚ Pausa';last=performance.now();if(hasAudio){aud.currentTime=t;aud.play().catch(e=>{hasAudio=false;st.textContent='audio: bloqueado ('+e.name+'), modo reloj';last=performance.now()})}requestAnimationFrame(tick)}
+function stop(){run=false;play.textContent='▶ Play';if(hasAudio)aud.pause()}
+function seek(s){t=Math.max(0,Math.min(DUR,s));if(hasAudio)aud.currentTime=t;cur=-1;show();secs[cur].scrollIntoView({block:'center'})}
+play.addEventListener('click',()=>run?stop():start());
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)seek(marks[+b.dataset.i])});
+document.getElementById('prog').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();seek((e.clientX-r.left)/r.width*DUR)});
+aud.addEventListener('ended',stop);
+show();
+}
+</script>
+</body>
+</html>
