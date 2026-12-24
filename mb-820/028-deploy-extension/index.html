@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MB-820 · Deploy an extension</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#141210,#eeeae4);--mute:light-dark(#5d5750,#a49d94);--acc:#c8371e;--line:light-dark(#cfcac2,#3a3530);--soft:light-dark(#f4f1ec,#2a2622)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:28px 20px 8px}
+h1{font-size:clamp(26px,5vw,42px);line-height:1.05;margin:0 0 8px;font-weight:700}
+header p{margin:0;color:var(--mute);max-width:68ch}
+header a{color:inherit}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar>div{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+button.main{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.time{font-variant-numeric:tabular-nums;color:var(--mute)}
+.st{font-size:13px;color:var(--mute)}
+.prog{flex:1 1 200px;height:8px;background:var(--line);border-radius:4px;overflow:hidden;cursor:pointer}
+.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.tabs{display:flex;gap:6px;overflow-x:auto;width:100%}
+.tabs button{min-height:36px;padding:0 12px;font-size:14px;font-weight:400;border-color:var(--line);flex:none}
+.tabs button[aria-current=true]{border-color:var(--acc);color:var(--acc);font-weight:600}
+main{max-width:1240px;margin:0 auto;padding:20px}
+section{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--panel);border-radius:14px;padding:26px;margin-bottom:22px;border:2px solid transparent;transition:border-color .3s}
+section.on{border-color:var(--acc)}
+@media(max-width:800px){section{grid-template-columns:minmax(0,1fr);padding:18px}}
+section h2{font-size:24px;line-height:1.15;margin:0 0 10px}
+section .ts{color:var(--acc);font-weight:600;font-size:14px}
+section ul{padding-left:20px;margin:8px 0 0}
+section li{margin:4px 0}
+figure{margin:0}
+svg{width:100%;height:auto;display:block;color:var(--ink);font-family:inherit}
+svg .box{fill:var(--soft);stroke:currentColor;stroke-width:1.5}
+svg .acc{fill:none;stroke:var(--acc);stroke-width:2.5}
+svg .accf{fill:var(--acc)}
+svg .t{font-size:14px;fill:currentColor}
+svg .tb{font-size:15px;font-weight:700;fill:currentColor}
+svg .ta{font-size:13px;fill:var(--acc);font-weight:600}
+svg .tm{font-size:12px;fill:var(--mute)}
+svg line,svg path.l{stroke:currentColor;stroke-width:1.5;fill:none}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.note{font-size:13px;color:var(--mute);max-width:1240px;margin:0 auto;padding:0 20px 30px}
+.note a{color:inherit}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td b{color:var(--acc)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+pre{background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;padding:10px 12px;margin:10px 0;overflow-x:auto;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre code{font:inherit}
+.ej{font-size:12px;color:var(--mute);margin:2px 0 0}
+</style>
+</head>
+<body>
+<header>
+<h1>Package → publish → sync → install → verify: en ese orden, con el schemaUpdateMode correcto y Start-NAVAppDataUpgrade para subir de versión</h1>
+<p>MB-820 · bloque «Install, develop, and deploy». Esquema de la página de Learn <a href="https://learn.microsoft.com/en-us/training/modules/create-debug-deploy-business-central-extension/deploy-extension" target="_blank">Deploy an extension to a Business Central environment</a> (módulo «Create, debug, and deploy a Business Central extension»). Pulsa Play: cada esquema se ilumina cuando la explicación llega a él.</p>
+</header>
+
+<div class="bar"><div>
+<button class="main" id="play">▶ Play</button>
+<span class="time" id="time">0:00 / 3:53</span>
+<div class="prog" id="prog"><i id="fill"></i></div>
+<span class="st" id="st">audio: cargando…</span>
+<a href="https://elzanganocurioso-droid.github.io/fini-estudio/mb-820/028-deploy-extension/audio.mp3" target="_blank" style="font-size:14px;color:var(--mute)">abrir el audio aparte</a>
+<nav class="tabs" id="tabs"></nav>
+</div></div>
+<audio id="aud" preload="auto"></audio>
+
+<main>
+<section id="s1" data-t="0">
+<div><div class="ts">0:00</div><h2>Desplegar no es un clic: package → publish → sync → install → verify, en ese orden</h2><p>El <b>.app</b> lleva dentro los valores del manifest: revisa <code>version</code>, <code>dependencies</code> e <code>idRanges</code> antes de empaquetar lo que vas a publicar, no solo lo que depuras.</p><p>Saltar o cambiar el orden da <b>symbol mismatches</b>, datos perdidos o una extensión que compila y nunca queda usable.</p></div><figure><svg viewBox="0 0 420 276" role="img" aria-label="Secuencia de despliegue"><defs><marker id="a281" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r281" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="10" y="30" width="72" height="60" rx="10"/><text class="tb" x="46.0" y="55.5" text-anchor="middle">Package</text><text class="tm" x="46.0" y="74.5" text-anchor="middle">.app</text><line x1="83" y1="60" x2="93" y2="60" marker-end="url(#a281)"/><rect class="box" x="94" y="30" width="72" height="60" rx="10"/><text class="tb" x="130.0" y="55.5" text-anchor="middle">Publish</text><text class="tm" x="130.0" y="74.5" text-anchor="middle">stage</text><line x1="167" y1="60" x2="177" y2="60" marker-end="url(#a281)"/><rect class="acc" x="178" y="30" width="72" height="60" rx="10"/><text class="tb" x="214.0" y="55.5" text-anchor="middle">Sync</text><text class="tm" x="214.0" y="74.5" text-anchor="middle">schema</text><line x1="251" y1="60" x2="261" y2="60" marker-end="url(#a281)"/><rect class="acc" x="262" y="30" width="72" height="60" rx="10"/><text class="tb" x="298.0" y="55.5" text-anchor="middle">Install</text><text class="tm" x="298.0" y="74.5" text-anchor="middle">tenant</text><line x1="335" y1="60" x2="345" y2="60" marker-end="url(#a281)"/><rect class="box" x="346" y="30" width="72" height="60" rx="10"/><text class="tb" x="382.0" y="55.5" text-anchor="middle">Verify</text><text class="tm" x="382.0" y="74.5" text-anchor="middle">evidence</text><rect class="box" x="10" y="130" width="195" height="120" rx="10"/><text class="tb" x="107.5" y="157.0" text-anchor="middle">Saltar o reordenar</text><text class="tm" x="107.5" y="176.0" text-anchor="middle">symbol mismatch</text><text class="tm" x="107.5" y="195.0" text-anchor="middle">datos perdidos</text><text class="tm" x="107.5" y="214.0" text-anchor="middle">compila pero no</text><text class="tm" x="107.5" y="233.0" text-anchor="middle">se puede usar</text><rect class="acc" x="215" y="130" width="195" height="120" rx="10"/><text class="tb" x="312.5" y="157.0" text-anchor="middle">Antes de package</text><text class="tm" x="312.5" y="176.0" text-anchor="middle">version</text><text class="tm" x="312.5" y="195.0" text-anchor="middle">dependencies</text><text class="tm" x="312.5" y="214.0" text-anchor="middle">idRanges</text><text class="tm" x="312.5" y="233.0" text-anchor="middle">(van en el manifest)</text></svg><figcaption>Cada paso opera sobre el mismo .app.</figcaption></figure>
+</section>
+<section id="s2" data-t="41">
+<div><div class="ts">0:41</div><h2>schemaUpdateMode: Synchronize conserva, Recreate borra, ForceSync solo en dev/test</h2><pre><code>{
+  &quot;type&quot;: &quot;al&quot;,
+  &quot;request&quot;: &quot;launch&quot;,
+  &quot;environmentType&quot;: &quot;Sandbox&quot;,
+  &quot;environmentName&quot;: &quot;contoso-dev&quot;,
+  &quot;schemaUpdateMode&quot;: &quot;Synchronize&quot;
+}</code></pre><p>Ejemplo: cambias la primary key de tu tabla. <b>Synchronize</b> bloquea el publish; <b>Recreate</b> pasa, pero vacía la tabla; <b>ForceSync</b> lo intenta y aun así puede perder datos.</p></div><figure><svg viewBox="0 0 420 276" role="img" aria-label="schemaUpdateMode"><defs><marker id="a282" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r282" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="10" y="10" width="400" height="48" rx="10"/><text class="tb" x="210.0" y="29.5" text-anchor="middle">Publish desde VS Code (Ctrl+F5)</text><text class="tm" x="210.0" y="48.5" text-anchor="middle">publica e instala en el sandbox del launch.json</text><rect class="acc" x="10" y="80" width="128" height="120" rx="10"/><text class="tb" x="74.0" y="107.0" text-anchor="middle">Synchronize</text><text class="ta" x="74.0" y="126.0" text-anchor="middle">default</text><text class="tm" x="74.0" y="145.0" text-anchor="middle">conserva datos</text><text class="tm" x="74.0" y="164.0" text-anchor="middle">bloquea si cambia</text><text class="tm" x="74.0" y="183.0" text-anchor="middle">la primary key</text><rect class="box" x="146" y="80" width="128" height="120" rx="10"/><text class="tb" x="210.0" y="107.0" text-anchor="middle">Recreate</text><text class="tm" x="210.0" y="126.0" text-anchor="middle">borra y rehace</text><text class="tm" x="210.0" y="145.0" text-anchor="middle">tablas y</text><text class="tm" x="210.0" y="164.0" text-anchor="middle">table extensions</text><text class="tm" x="210.0" y="183.0" text-anchor="middle">datos perdidos</text><rect class="box" x="282" y="80" width="128" height="120" rx="10"/><text class="tb" x="346.0" y="107.0" text-anchor="middle">ForceSync</text><text class="tm" x="346.0" y="126.0" text-anchor="middle">más cambios que</text><text class="tm" x="346.0" y="145.0" text-anchor="middle">Synchronize</text><text class="tm" x="346.0" y="164.0" text-anchor="middle">solo dev y test</text><text class="tm" x="346.0" y="183.0" text-anchor="middle">nunca producción</text><line x1="74" y1="60" x2="74" y2="78" marker-end="url(#a282)"/><line x1="210" y1="60" x2="210" y2="78" marker-end="url(#a282)"/><line x1="346" y1="60" x2="346" y2="78" marker-end="url(#a282)"/><text class="ta" x="210" y="230" text-anchor="middle">ForceSync también puede perder datos</text><text class="tm" x="210" y="250" text-anchor="middle">(p. ej. con un cambio de primary key)</text></svg><figcaption>El modo decide qué pasa con los datos existentes en cada publish.</figcaption></figure>
+</section>
+<section id="s3" data-t="87">
+<div><div class="ts">1:27</div><h2>Fuera de VS Code: Publish, Sync e Install; para subir de versión, Start-NAVAppDataUpgrade en vez de Install</h2><pre><code>Publish-NAVApp -ServerInstance BC `
+  -Path .\ContosoRiskManagement_1.2.0.0.app
+Sync-NAVApp -ServerInstance BC `
+  -Name &quot;Contoso Risk Management&quot; -Version 1.2.0.0
+Install-NAVApp -ServerInstance BC `
+  -Name &quot;Contoso Risk Management&quot; -Version 1.2.0.0</code></pre><p>Sync-NAVApp usa sus propios modos de sincronización, no el <code>schemaUpdateMode</code> del launch.json.</p></div><figure><svg viewBox="0 0 420 276" role="img" aria-label="Secuencia administrativa"><defs><marker id="a283" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r283" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="6" y="10" width="132" height="86" rx="10"/><text class="tb" x="72.0" y="29.5" text-anchor="middle">Publish-NAVApp</text><text class="tm" x="72.0" y="48.5" text-anchor="middle">stage + valida</text><text class="tm" x="72.0" y="67.5" text-anchor="middle">sintaxis y symbols</text><text class="tm" x="72.0" y="86.5" text-anchor="middle">ningún tenant aún</text><rect class="acc" x="144" y="10" width="132" height="86" rx="10"/><text class="tb" x="210.0" y="29.5" text-anchor="middle">Sync-NAVApp</text><text class="tm" x="210.0" y="48.5" text-anchor="middle">schema vs BD</text><text class="tm" x="210.0" y="67.5" text-anchor="middle">del tenant</text><text class="tm" x="210.0" y="86.5" text-anchor="middle">sus propios modos</text><rect class="acc" x="282" y="10" width="132" height="86" rx="10"/><text class="tb" x="348.0" y="29.5" text-anchor="middle">Install-NAVApp</text><text class="tm" x="348.0" y="48.5" text-anchor="middle">habilita para</text><text class="tm" x="348.0" y="67.5" text-anchor="middle">el tenant: objetos</text><text class="tm" x="348.0" y="86.5" text-anchor="middle">y permisos</text><line x1="138" y1="53" x2="143" y2="53" marker-end="url(#a283)"/><line x1="276" y1="53" x2="281" y2="53" marker-end="url(#a283)"/><rect class="acc" x="10" y="140" width="400" height="120" rx="10"/><text class="tb" x="210.0" y="176.5" text-anchor="middle">Versión más alta sobre una instalada</text><text class="tm" x="210.0" y="195.5" text-anchor="middle">Publish 2.0 → Sync 2.0 → Start-NAVAppDataUpgrade</text><text class="tm" x="210.0" y="214.5" text-anchor="middle">ejecuta el upgrade code y sustituye a la vieja</text><text class="ta" x="210.0" y="233.5" text-anchor="middle">Trampa: Install-NAVApp como si fuera nueva</text></svg><figcaption>Publish no publica para nadie: solo deja el paquete preparado.</figcaption></figure>
+</section>
+<section id="s4" data-t="131">
+<div><div class="ts">2:11</div><h2>Las dependencias van primero y a versión ≥ la declarada; en multitenant, cada tenant instala por su cuenta</h2><p>Si dependes de otra extensión, tiene que estar <b>publicada, sincronizada e instalada</b> antes, con versión igual o superior a la de tu manifest. Fuera de orden no hay instalación parcial: hay un fallo de <b>missing dependency</b>.</p><p>En <b>multitenant</b>, publish y sync en la server instance la dejan disponible, pero cada tenant necesita su <b>install</b>.</p></div><figure><svg viewBox="0 0 420 276" role="img" aria-label="Orden de dependencias y tenants"><defs><marker id="a284" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r284" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="10" y="10" width="180" height="70" rx="10"/><text class="tb" x="100.0" y="31.0" text-anchor="middle">Base App 27</text><text class="tm" x="100.0" y="50.0" text-anchor="middle">publicada, sync</text><text class="tm" x="100.0" y="69.0" text-anchor="middle">e instalada</text><rect class="box" x="10" y="110" width="180" height="70" rx="10"/><text class="tb" x="100.0" y="131.0" text-anchor="middle">Contoso Core ≥ 1.0</text><text class="tm" x="100.0" y="150.0" text-anchor="middle">publicada, sync</text><text class="tm" x="100.0" y="169.0" text-anchor="middle">e instalada</text><rect class="acc" x="10" y="200" width="180" height="66" rx="10"/><text class="tb" x="100.0" y="228.5" text-anchor="middle">Risk Management</text><text class="tm" x="100.0" y="247.5" text-anchor="middle">instala la última</text><line x1="100" y1="82" x2="100" y2="108" marker-end="url(#a284)"/><line x1="100" y1="182" x2="100" y2="198" stroke="#c8371e" stroke-width="2" marker-end="url(#r284)"/><text class="ta" x="110" y="194" text-anchor="start">si no: missing dependency</text><rect class="box" x="230" y="10" width="180" height="70" rx="10"/><text class="tb" x="320.0" y="31.0" text-anchor="middle">Server instance</text><text class="tm" x="320.0" y="50.0" text-anchor="middle">publish + sync</text><text class="tm" x="320.0" y="69.0" text-anchor="middle">una vez</text><rect class="acc" x="230" y="110" width="85" height="70" rx="10"/><text class="tb" x="272.5" y="140.5" text-anchor="middle">Tenant A</text><text class="tm" x="272.5" y="159.5" text-anchor="middle">Install</text><rect class="acc" x="325" y="110" width="85" height="70" rx="10"/><text class="tb" x="367.5" y="140.5" text-anchor="middle">Tenant B</text><text class="tm" x="367.5" y="159.5" text-anchor="middle">Install</text><line x1="272" y1="82" x2="272" y2="108" marker-end="url(#a284)"/><line x1="367" y1="82" x2="367" y2="108" marker-end="url(#a284)"/><text class="ta" x="320" y="236" text-anchor="middle">una instalación por tenant</text><text class="tm" x="320" y="256" text-anchor="middle">→ rollout tenant a tenant</text></svg><figcaption>El orden de instalación sigue el grafo de dependencias.</figcaption></figure>
+</section>
+<section id="s5" data-t="168">
+<div><div class="ts">2:48</div><h2>Verifica, ten pensado el rollback y guarda la evidencia del despliegue</h2><ul><li>Comprueba objetos donde trabaja el usuario, la página de setup y que los datos siguen ahí.</li><li>Extensión nueva sin dependientes: <b>uninstall</b> la deshabilita y <b>unpublish</b> quita el paquete. Qué hacer con sus datos se decide aparte.</li><li>Guarda la evidencia: versión y <b>hash</b>, entorno y tenant, dependencias, resultado del sync, versión instalada, verificación y operador.</li></ul></div><figure><svg viewBox="0 0 420 276" role="img" aria-label="Verificar y rollback"><defs><marker id="a285" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r285" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="10" y="10" width="400" height="60" rx="10"/><text class="tb" x="210.0" y="35.5" text-anchor="middle">Verify tras el install</text><text class="tm" x="210.0" y="54.5" text-anchor="middle">objetos visibles · setup page abre · datos siguen</text><rect class="acc" x="10" y="92" width="195" height="92" rx="10"/><text class="tb" x="107.5" y="114.5" text-anchor="middle">Extensión nueva</text><text class="tm" x="107.5" y="133.5" text-anchor="middle">sin dependientes</text><text class="tm" x="107.5" y="152.5" text-anchor="middle">Uninstall → la deshabilita</text><text class="tm" x="107.5" y="171.5" text-anchor="middle">Unpublish → quita el .app</text><rect class="box" x="215" y="92" width="195" height="92" rx="10"/><text class="tb" x="312.5" y="114.5" text-anchor="middle">Upgrade de una</text><text class="tm" x="312.5" y="133.5" text-anchor="middle">ya instalada</text><text class="tm" x="312.5" y="152.5" text-anchor="middle">rollback más limitado</text><text class="tm" x="312.5" y="171.5" text-anchor="middle">→ siguiente unidad</text><rect class="acc" x="10" y="200" width="400" height="66" rx="10"/><text class="tb" x="210.0" y="219.0" text-anchor="middle">Deployment evidence</text><text class="tm" x="210.0" y="238.0" text-anchor="middle">versión y hash · entorno y tenant · dependencias</text><text class="tm" x="210.0" y="257.0" text-anchor="middle">resultado de sync · versión instalada · pasos · operador</text></svg><figcaption>El hash demuestra que lo aprobado en sandbox es lo que llega al siguiente entorno.</figcaption></figure>
+</section>
+<section id="s6" data-t="209">
+<div style="grid-column:1/-1"><div class="ts">3:29</div><h2>Resumen para el examen</h2><table><thead><tr><th>Situación</th><th>Respuesta</th><th>Trampa</th></tr></thead><tbody><tr><td><b>Default de schemaUpdateMode</b></td><td>Synchronize, conserva datos</td><td>Recreate</td></tr><tr><td><b>Cambio de primary key con Synchronize</b></td><td>Bloquea el publish</td><td>Que migre solo</td></tr><tr><td><b>ForceSync</b></td><td>Solo dev y test, puede perder datos</td><td>Usarlo en producción</td></tr><tr><td><b>Publish-NAVApp</b></td><td>Stage y valida symbols, ningún tenant</td><td>Ya disponible para usuarios</td></tr><tr><td><b>Install-NAVApp</b></td><td>Habilita para un tenant</td><td>Una vez para todos los tenants</td></tr><tr><td><b>Subir de versión</b></td><td>Publish + Sync + Start-NAVAppDataUpgrade</td><td>Install-NAVApp</td></tr><tr><td><b>Dependencia ausente</b></td><td>Fallo de missing dependency</td><td>Instalación parcial</td></tr><tr><td><b>Rollback de una nueva</b></td><td>Uninstall y luego unpublish</td><td>Borrar datos sin decidir</td></tr></tbody></table></div>
+</section>
+</main>
+<p class="note">Fuente: <a href="https://learn.microsoft.com/en-us/training/modules/create-debug-deploy-business-central-extension/deploy-extension" target="_blank">Deploy an extension to a Business Central environment</a> (Microsoft Learn). La unidad remite a <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-how-publish-and-install-an-extension-v2" target="_blank">Publish and install an extension</a>. El launch.json y los cmdlets son de la unidad; el ejemplo de Contoso Core como dependencia es de Fini.</p>
+
+<script>
+{
+const DUR=233.34, secs=[...document.querySelectorAll('section')], marks=secs.map(s=>+s.dataset.t);
+const names=["Secuencia", "schemaUpdateMode", "PowerShell", "Dependencias", "Verificar", "Resumen"];
+const tabs=document.getElementById('tabs'), aud=document.getElementById('aud'), play=document.getElementById('play'), fill=document.getElementById('fill'), time=document.getElementById('time'), st=document.getElementById('st');
+tabs.innerHTML=names.map((n,i)=>`<button data-i="${i}">${n}</button>`).join('');
+// Notion solo deja reproducir audio "data:" (media-src data:) pero sí deja hacer fetch a cdn.jsdelivr.net.
+// Por eso: se descarga el MP3 del repo vía jsDelivr y se convierte en data: URL.
+// Si falla, los esquemas avanzan con un reloj.
+const AUDIO_URL='https://cdn.jsdelivr.net/gh/elzanganocurioso-droid/fini-estudio@main/mb-820/028-deploy-extension/audio.mp3';
+let hasAudio=true;
+fetch(AUDIO_URL).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.blob()})
+ .then(b=>new Promise((ok,ko)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=ko;fr.readAsDataURL(b)}))
+ .then(d=>{aud.src=d})
+ .catch(e=>{hasAudio=false;st.textContent='audio: no carga ('+e.message+'), modo reloj'});
+aud.addEventListener('canplay',()=>{st.textContent='audio: listo'});
+aud.addEventListener('playing',()=>{st.textContent='audio: sonando'});
+aud.addEventListener('error',()=>{hasAudio=false;st.textContent='audio: no carga (modo reloj)'});
+let t=0,run=false,last=0,cur=-1;
+const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+function show(){
+  let i=0;marks.forEach((m,k)=>{if(t>=m)i=k});
+  fill.style.width=(t/DUR*100)+'%';time.textContent=fmt(t)+' / '+fmt(DUR);
+  if(i!==cur){cur=i;secs.forEach((s,k)=>s.classList.toggle('on',k===i));[...tabs.children].forEach((b,k)=>b.setAttribute('aria-current',k===i));
+    if(run)secs[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})}
+}
+function tick(now){if(!run)return;if(hasAudio)t=aud.currentTime;else{t+=(now-last)/1000;last=now}if(t>=DUR){t=DUR;stop()}show();requestAnimationFrame(tick)}
+function start(){run=true;play.textContent='❚❚ Pausa';last=performance.now();if(hasAudio){aud.currentTime=t;aud.play().catch(e=>{hasAudio=false;st.textContent='audio: bloqueado ('+e.name+'), modo reloj';last=performance.now()})}requestAnimationFrame(tick)}
+function stop(){run=false;play.textContent='▶ Play';if(hasAudio)aud.pause()}
+function seek(s){t=Math.max(0,Math.min(DUR,s));if(hasAudio)aud.currentTime=t;cur=-1;show();secs[cur].scrollIntoView({block:'center'})}
+play.addEventListener('click',()=>run?stop():start());
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)seek(marks[+b.dataset.i])});
+document.getElementById('prog').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();seek((e.clientX-r.left)/r.width*DUR)});
+aud.addEventListener('ended',stop);
+show();
+}
+</script>
+</body>
+</html>

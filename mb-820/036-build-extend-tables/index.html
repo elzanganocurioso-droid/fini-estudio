@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MB-820 · Build and extend tables</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#141210,#eeeae4);--mute:light-dark(#5d5750,#a49d94);--acc:#c8371e;--line:light-dark(#cfcac2,#3a3530);--soft:light-dark(#f4f1ec,#2a2622)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:28px 20px 8px}
+h1{font-size:clamp(26px,5vw,42px);line-height:1.05;margin:0 0 8px;font-weight:700}
+header p{margin:0;color:var(--mute);max-width:68ch}
+header a{color:inherit}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar>div{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+button.main{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.time{font-variant-numeric:tabular-nums;color:var(--mute)}
+.st{font-size:13px;color:var(--mute)}
+.prog{flex:1 1 200px;height:8px;background:var(--line);border-radius:4px;overflow:hidden;cursor:pointer}
+.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.tabs{display:flex;gap:6px;overflow-x:auto;width:100%}
+.tabs button{min-height:36px;padding:0 12px;font-size:14px;font-weight:400;border-color:var(--line);flex:none}
+.tabs button[aria-current=true]{border-color:var(--acc);color:var(--acc);font-weight:600}
+main{max-width:1240px;margin:0 auto;padding:20px}
+section{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--panel);border-radius:14px;padding:26px;margin-bottom:22px;border:2px solid transparent;transition:border-color .3s}
+section.on{border-color:var(--acc)}
+@media(max-width:800px){section{grid-template-columns:minmax(0,1fr);padding:18px}}
+section h2{font-size:24px;line-height:1.15;margin:0 0 10px}
+section .ts{color:var(--acc);font-weight:600;font-size:14px}
+section ul{padding-left:20px;margin:8px 0 0}
+section li{margin:4px 0}
+figure{margin:0}
+svg{width:100%;height:auto;display:block;color:var(--ink);font-family:inherit}
+svg .box{fill:var(--soft);stroke:currentColor;stroke-width:1.5}
+svg .acc{fill:none;stroke:var(--acc);stroke-width:2.5}
+svg .accf{fill:var(--acc)}
+svg .t{font-size:14px;fill:currentColor}
+svg .tb{font-size:15px;font-weight:700;fill:currentColor}
+svg .ta{font-size:13px;fill:var(--acc);font-weight:600}
+svg .tm{font-size:12px;fill:var(--mute)}
+svg line,svg path.l{stroke:currentColor;stroke-width:1.5;fill:none}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.note{font-size:13px;color:var(--mute);max-width:1240px;margin:0 auto;padding:0 20px 30px}
+.note a{color:inherit}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td b{color:var(--acc)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+pre{background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;padding:10px 12px;margin:10px 0;overflow-x:auto;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre code{font:inherit}
+.ej{font-size:12px;color:var(--mute);margin:2px 0 0}
+</style>
+</head>
+<body>
+<header>
+<h1>ID y tipo son un contrato: reglas en la tabla, keys con medida, FlowFields para contar y cambios de schema solo aditivos</h1>
+<p>MB-820 · bloque «Develop AL objects». Esquema de la página de Learn <a href="https://learn.microsoft.com/en-us/training/modules/build-extend-business-central-tables-pages/build-extend-tables" target="_blank">Build and extend a compatible table model</a> (módulo «Build and extend Business Central tables and pages»). Pulsa Play: cada esquema se ilumina cuando la explicación llega a él.</p>
+</header>
+
+<div class="bar"><div>
+<button class="main" id="play">▶ Play</button>
+<span class="time" id="time">0:00 / 4:11</span>
+<div class="prog" id="prog"><i id="fill"></i></div>
+<span class="st" id="st">audio: cargando…</span>
+<a href="https://elzanganocurioso-droid.github.io/fini-estudio/mb-820/036-build-extend-tables/audio.mp3" target="_blank" style="font-size:14px;color:var(--mute)">abrir el audio aparte</a>
+<nav class="tabs" id="tabs"></nav>
+</div></div>
+<audio id="aud" preload="auto"></audio>
+
+<main>
+<section id="s1" data-t="0">
+<div><div class="ts">0:00</div><h2>El ID y el tipo de un campo son un contrato; DataClassification es gobierno de datos, no control de acceso</h2><ul><li><code>Caption</code>: texto traducible.</li><li><code>DataClassification</code>: qué tipo de dato guarda.</li><li><code>TableRelation</code>: restringe a otra tabla y da lookup.</li><li><code>NotBlank</code>: exige valor.</li><li><code>InitValue</code>: valor inicial en registros nuevos.</li></ul><p>La clasificación <b>no</b> controla el acceso: eso siguen siendo permisos y lógica.</p></div><figure><svg viewBox="0 0 420 276" role="img" aria-label="Campo como contrato"><defs><marker id="a361" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r361" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="acc" x="10" y="10" width="400" height="64" rx="10"/><text class="tb" x="210.0" y="37.5" text-anchor="middle">Field = ID + nombre + tipo + propiedades</text><text class="ta" x="210.0" y="56.5" text-anchor="middle">ID y tipo almacenado = contrato de persistencia</text><rect class="box" x="10" y="96" width="195" height="74" rx="10"/><text class="tb" x="107.5" y="119.0" text-anchor="middle">Renombrar</text><text class="tm" x="107.5" y="138.0" text-anchor="middle">manteniendo ID</text><text class="tm" x="107.5" y="157.0" text-anchor="middle">✓ conserva identidad</text><rect class="acc" x="215" y="96" width="195" height="74" rx="10"/><text class="tb" x="312.5" y="119.0" text-anchor="middle">Reutilizar un ID</text><text class="tm" x="312.5" y="138.0" text-anchor="middle">con otro significado</text><text class="ta" x="312.5" y="157.0" text-anchor="middle">✗ datos mal leídos</text><rect class="box" x="10" y="190" width="400" height="78" rx="10"/><text class="tb" x="210.0" y="215.0" text-anchor="middle">DataClassification</text><text class="tm" x="210.0" y="234.0" text-anchor="middle">CustomerContent · EndUserIdentifiableInformation</text><text class="tm" x="210.0" y="253.0" text-anchor="middle">SystemMetadata · ToBeClassified (solo en desarrollo)</text></svg><figcaption>El nombre es para leer; el ID une el schema entre versiones.</figcaption></figure>
+</section>
+<section id="s2" data-t="52">
+<div><div class="ts">0:52</div><h2>La regla de un campo va en su OnValidate de tabla, con TestField o FieldError</h2><pre><code>field(20; &quot;Due Date&quot;; Date)
+{
+    trigger OnValidate()
+    begin
+        if &quot;Due Date&quot; &lt; &quot;Created Date&quot; then
+            FieldError(&quot;Due Date&quot;,
+              &#x27;cannot be earlier than the created date&#x27;);
+    end;
+}</code></pre><p class="ej">Ejemplo de Fini, no sale tal cual de la unidad.</p></div><figure><svg viewBox="0 0 420 276" role="img" aria-label="Validación en la tabla"><defs><marker id="a362" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r362" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="acc" x="130" y="10" width="160" height="56" rx="10"/><text class="tb" x="210.0" y="33.5" text-anchor="middle">Field OnValidate</text><text class="tm" x="210.0" y="52.5" text-anchor="middle">en la tabla</text><rect class="box" x="10" y="110" width="120" height="56" rx="10"/><text class="tb" x="70.0" y="133.5" text-anchor="middle">Page</text><text class="tm" x="70.0" y="152.5" text-anchor="middle">UI</text><line x1="70" y1="108" x2="210" y2="68" marker-end="url(#a362)"/><rect class="box" x="150" y="110" width="120" height="56" rx="10"/><text class="tb" x="210.0" y="133.5" text-anchor="middle">Import</text><text class="tm" x="210.0" y="152.5" text-anchor="middle">datos</text><line x1="210" y1="108" x2="210" y2="68" marker-end="url(#a362)"/><rect class="box" x="290" y="110" width="120" height="56" rx="10"/><text class="tb" x="350.0" y="133.5" text-anchor="middle">API</text><text class="tm" x="350.0" y="152.5" text-anchor="middle">integración</text><line x1="350" y1="108" x2="210" y2="68" marker-end="url(#a362)"/><rect class="box" x="10" y="190" width="400" height="78" rx="10"/><text class="tb" x="210.0" y="215.0" text-anchor="middle">Solo en el trigger de la página</text><text class="ta" x="210.0" y="234.0" text-anchor="middle">import, API y otras páginas se la saltan</text><text class="tm" x="210.0" y="253.0" text-anchor="middle">TestField y FieldError para errores precisos</text></svg><figcaption>Una regla, todas las entradas.</figcaption></figure>
+</section>
+<section id="s3" data-t="89">
+<div><div class="ts">1:29</div><h2>Primary key compacta e inmutable; secondary keys solo para patrones de acceso recurrentes</h2><pre><code>keys
+{
+    key(PK; &quot;Entry No.&quot;) { Clustered = true; }
+    key(StatusPriority; Status, Priority) { }
+}</code></pre><p class="ej">La key StatusPriority es de la unidad; el bloque completo es de Fini.</p><p>Nombres de objetos, campos y keys ayudan a leer, pero lo que conecta el schema entre upgrades son los <b>IDs</b>.</p></div><figure><svg viewBox="0 0 420 276" role="img" aria-label="Claves"><defs><marker id="a363" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r363" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="acc" x="10" y="10" width="400" height="70" rx="10"/><text class="tb" x="210.0" y="31.0" text-anchor="middle">Primary key = la primera</text><text class="tm" x="210.0" y="50.0" text-anchor="middle">identifica el registro · storage clustered</text><text class="ta" x="210.0" y="69.0" text-anchor="middle">mejor: Entry No. compacto e inmutable</text><rect class="box" x="10" y="100" width="195" height="90" rx="10"/><text class="tb" x="107.5" y="121.5" text-anchor="middle">Secondary key</text><text class="tm" x="107.5" y="140.5" text-anchor="middle">StatusPriority</text><text class="tm" x="107.5" y="159.5" text-anchor="middle">Status, Priority</text><text class="tm" x="107.5" y="178.5" text-anchor="middle">filtro del revisor</text><rect class="box" x="215" y="100" width="195" height="90" rx="10"/><text class="tb" x="312.5" y="121.5" text-anchor="middle">Coste</text><text class="tm" x="312.5" y="140.5" text-anchor="middle">cada key más</text><text class="tm" x="312.5" y="159.5" text-anchor="middle">encarece escrituras</text><text class="tm" x="312.5" y="178.5" text-anchor="middle">y mantenimiento</text><rect class="box" x="10" y="208" width="400" height="60" rx="10"/><text class="tb" x="210.0" y="233.5" text-anchor="middle">Añade keys para patrones medidos o recurrentes</text><text class="tm" x="210.0" y="252.5" text-anchor="middle">no para cada filtro posible</text></svg><figcaption>Más keys = lecturas más rápidas, escrituras más caras.</figcaption></figure>
+</section>
+<section id="s4" data-t="128">
+<div><div class="ts">2:08</div><h2>TableRelation valida y da lookup; un FlowField calcula sin almacenar</h2><pre><code>field(10; &quot;High Priority Items&quot;; Integer)
+{
+    FieldClass = FlowField;
+    CalcFormula = count(&quot;Work Area Item&quot;
+        where(Priority = const(High)));
+    Editable = false;
+}</code></pre><p>Las <b>conditional table relations</b> varían según otro campo; cada rama debe seguir siendo comprensible y testeable.</p></div><figure><svg viewBox="0 0 420 276" role="img" aria-label="TableRelation y FlowField"><defs><marker id="a364" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r364" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="10" y="10" width="140" height="70" rx="10"/><text class="tb" x="80.0" y="40.5" text-anchor="middle">Work Area Item</text><text class="tm" x="80.0" y="59.5" text-anchor="middle">Customer No.</text><rect class="box" x="270" y="10" width="140" height="70" rx="10"/><text class="tb" x="340.0" y="40.5" text-anchor="middle">Customer</text><text class="tm" x="340.0" y="59.5" text-anchor="middle">No.</text><line x1="152" y1="45" x2="268" y2="45" marker-end="url(#a364)"/><text class="tm" x="210" y="37" text-anchor="middle">TableRelation</text><text class="tm" x="210" y="98" text-anchor="middle">valida + lookup</text><rect class="acc" x="10" y="120" width="400" height="70" rx="10"/><text class="tb" x="210.0" y="150.5" text-anchor="middle">FlowField: calcula, no guarda</text><text class="tm" x="210.0" y="169.5" text-anchor="middle">Count · Sum · Lookup · Exist</text><rect class="box" x="10" y="208" width="400" height="60" rx="10"/><text class="tb" x="210.0" y="233.5" text-anchor="middle">Depende de filtros y keys</text><text class="tm" x="210.0" y="252.5" text-anchor="middle">calcular solo cuando haga falta</text></svg><figcaption>Muchos FlowFields en una página muy abierta = coste.</figcaption></figure>
+</section>
+<section id="s5" data-t="174">
+<div><div class="ts">2:54</div><h2>tableextension: añadir es compatible; cambiar tipos, borrar o reutilizar IDs, no</h2><p>Una <code>tableextension</code> añade campos, keys y triggers soportados a una tabla ajena, en tu rango de IDs. <b>No</b> redefine la primary key de la base ni cambia libremente tipos existentes.</p><p>Cambio de tipo o de significado: campo nuevo → migrar en upgrade code → mover consumidores → <code>ObsoleteState</code> en el viejo a lo largo de versiones soportadas.</p></div><figure><svg viewBox="0 0 420 276" role="img" aria-label="Compatibilidad de cambios de schema"><defs><marker id="a365" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r365" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="10" y="8" width="230" height="44" rx="10"/><text class="t" x="125.0" y="35.0" text-anchor="middle">Campo nuevo, ID nuevo</text><rect class="box" x="250" y="8" width="160" height="44" rx="10"/><text class="tm" x="330.0" y="35.0" text-anchor="middle">✓ default del tipo</text><rect class="box" x="10" y="60" width="230" height="44" rx="10"/><text class="t" x="125.0" y="87.0" text-anchor="middle">Renombrar, mismo ID y tipo</text><rect class="box" x="250" y="60" width="160" height="44" rx="10"/><text class="tm" x="330.0" y="87.0" text-anchor="middle">✓ identidad intacta</text><rect class="acc" x="10" y="112" width="230" height="44" rx="10"/><text class="t" x="125.0" y="139.0" text-anchor="middle">Cambiar tipo o longitud</text><rect class="acc" x="250" y="112" width="160" height="44" rx="10"/><text class="ta" x="330.0" y="139.0" text-anchor="middle">⚠ migración por fases</text><rect class="acc" x="10" y="164" width="230" height="44" rx="10"/><text class="t" x="125.0" y="191.0" text-anchor="middle">Borrar un campo</text><rect class="acc" x="250" y="164" width="160" height="44" rx="10"/><text class="ta" x="330.0" y="191.0" text-anchor="middle">⚠ Obsolete antes</text><rect class="acc" x="10" y="216" width="230" height="44" rx="10"/><text class="t" x="125.0" y="243.0" text-anchor="middle">Reutilizar un ID viejo</text><rect class="acc" x="250" y="216" width="160" height="44" rx="10"/><text class="ta" x="330.0" y="243.0" text-anchor="middle">✗ nunca</text></svg><figcaption>Schema sync compara el schema publicado con el nuevo paquete.</figcaption></figure>
+</section>
+<section id="s6" data-t="224">
+<div style="grid-column:1/-1"><div class="ts">3:44</div><h2>Resumen para el examen</h2><table><thead><tr><th>Situación</th><th>Respuesta</th><th>Trampa</th></tr></thead><tbody><tr><td><b>Identidad de un campo</b></td><td>ID + tipo almacenado</td><td>El nombre</td></tr><tr><td><b>DataClassification</b></td><td>Gobierno de datos</td><td>Control de acceso</td></tr><tr><td><b>Regla de un campo</b></td><td>OnValidate en la tabla</td><td>Trigger de página</td></tr><tr><td><b>Primary key</b></td><td>Compacta e inmutable</td><td>Descripción editable</td></tr><tr><td><b>Secondary keys</b></td><td>Patrones recurrentes</td><td>Una por filtro</td></tr><tr><td><b>Contar sin guardar</b></td><td>FlowField con CalcFormula</td><td>Campo normal actualizado</td></tr><tr><td><b>Cambiar tipo de un campo</b></td><td>Campo nuevo + upgrade + Obsolete</td><td>Cambiar el tipo</td></tr><tr><td><b>ID de un campo borrado</b></td><td>No se reutiliza</td><td>Reciclarlo</td></tr></tbody></table></div>
+</section>
+</main>
+<p class="note">Fuente: <a href="https://learn.microsoft.com/en-us/training/modules/build-extend-business-central-tables-pages/build-extend-tables" target="_blank">Build and extend a compatible table model</a> (Microsoft Learn). La unidad remite a <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-table-object" target="_blank">Table object</a>, <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-table-ext-object" target="_blank">Table extension object</a> y <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-table-keys" target="_blank">Table keys</a>. El FlowField es de la unidad; el OnValidate de Due Date y el bloque keys son de Fini a partir de los ejemplos que la unidad describe.</p>
+
+<script>
+{
+const DUR=251.70, secs=[...document.querySelectorAll('section')], marks=secs.map(s=>+s.dataset.t);
+const names=["Campos", "OnValidate", "Keys", "Relaciones", "tableextension", "Resumen"];
+const tabs=document.getElementById('tabs'), aud=document.getElementById('aud'), play=document.getElementById('play'), fill=document.getElementById('fill'), time=document.getElementById('time'), st=document.getElementById('st');
+tabs.innerHTML=names.map((n,i)=>`<button data-i="${i}">${n}</button>`).join('');
+// Notion solo deja reproducir audio "data:" (media-src data:) pero sí deja hacer fetch a cdn.jsdelivr.net.
+// Por eso: se descarga el MP3 del repo vía jsDelivr y se convierte en data: URL.
+// Si falla, los esquemas avanzan con un reloj.
+const AUDIO_URL='https://cdn.jsdelivr.net/gh/elzanganocurioso-droid/fini-estudio@main/mb-820/036-build-extend-tables/audio.mp3';
+let hasAudio=true;
+fetch(AUDIO_URL).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.blob()})
+ .then(b=>new Promise((ok,ko)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=ko;fr.readAsDataURL(b)}))
+ .then(d=>{aud.src=d})
+ .catch(e=>{hasAudio=false;st.textContent='audio: no carga ('+e.message+'), modo reloj'});
+aud.addEventListener('canplay',()=>{st.textContent='audio: listo'});
+aud.addEventListener('playing',()=>{st.textContent='audio: sonando'});
+aud.addEventListener('error',()=>{hasAudio=false;st.textContent='audio: no carga (modo reloj)'});
+let t=0,run=false,last=0,cur=-1;
+const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+function show(){
+  let i=0;marks.forEach((m,k)=>{if(t>=m)i=k});
+  fill.style.width=(t/DUR*100)+'%';time.textContent=fmt(t)+' / '+fmt(DUR);
+  if(i!==cur){cur=i;secs.forEach((s,k)=>s.classList.toggle('on',k===i));[...tabs.children].forEach((b,k)=>b.setAttribute('aria-current',k===i));
+    if(run)secs[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})}
+}
+function tick(now){if(!run)return;if(hasAudio)t=aud.currentTime;else{t+=(now-last)/1000;last=now}if(t>=DUR){t=DUR;stop()}show();requestAnimationFrame(tick)}
+function start(){run=true;play.textContent='❚❚ Pausa';last=performance.now();if(hasAudio){aud.currentTime=t;aud.play().catch(e=>{hasAudio=false;st.textContent='audio: bloqueado ('+e.name+'), modo reloj';last=performance.now()})}requestAnimationFrame(tick)}
+function stop(){run=false;play.textContent='▶ Play';if(hasAudio)aud.pause()}
+function seek(s){t=Math.max(0,Math.min(DUR,s));if(hasAudio)aud.currentTime=t;cur=-1;show();secs[cur].scrollIntoView({block:'center'})}
+play.addEventListener('click',()=>run?stop():start());
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)seek(marks[+b.dataset.i])});
+document.getElementById('prog').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();seek((e.clientX-r.left)/r.width*DUR)});
+aud.addEventListener('ended',stop);
+show();
+}
+</script>
+</body>
+</html>

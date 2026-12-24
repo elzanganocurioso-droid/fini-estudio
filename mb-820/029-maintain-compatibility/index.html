@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MB-820 · Maintain compatibility</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#141210,#eeeae4);--mute:light-dark(#5d5750,#a49d94);--acc:#c8371e;--line:light-dark(#cfcac2,#3a3530);--soft:light-dark(#f4f1ec,#2a2622)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:28px 20px 8px}
+h1{font-size:clamp(26px,5vw,42px);line-height:1.05;margin:0 0 8px;font-weight:700}
+header p{margin:0;color:var(--mute);max-width:68ch}
+header a{color:inherit}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar>div{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+button.main{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.time{font-variant-numeric:tabular-nums;color:var(--mute)}
+.st{font-size:13px;color:var(--mute)}
+.prog{flex:1 1 200px;height:8px;background:var(--line);border-radius:4px;overflow:hidden;cursor:pointer}
+.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.tabs{display:flex;gap:6px;overflow-x:auto;width:100%}
+.tabs button{min-height:36px;padding:0 12px;font-size:14px;font-weight:400;border-color:var(--line);flex:none}
+.tabs button[aria-current=true]{border-color:var(--acc);color:var(--acc);font-weight:600}
+main{max-width:1240px;margin:0 auto;padding:20px}
+section{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--panel);border-radius:14px;padding:26px;margin-bottom:22px;border:2px solid transparent;transition:border-color .3s}
+section.on{border-color:var(--acc)}
+@media(max-width:800px){section{grid-template-columns:minmax(0,1fr);padding:18px}}
+section h2{font-size:24px;line-height:1.15;margin:0 0 10px}
+section .ts{color:var(--acc);font-weight:600;font-size:14px}
+section ul{padding-left:20px;margin:8px 0 0}
+section li{margin:4px 0}
+figure{margin:0}
+svg{width:100%;height:auto;display:block;color:var(--ink);font-family:inherit}
+svg .box{fill:var(--soft);stroke:currentColor;stroke-width:1.5}
+svg .acc{fill:none;stroke:var(--acc);stroke-width:2.5}
+svg .accf{fill:var(--acc)}
+svg .t{font-size:14px;fill:currentColor}
+svg .tb{font-size:15px;font-weight:700;fill:currentColor}
+svg .ta{font-size:13px;fill:var(--acc);font-weight:600}
+svg .tm{font-size:12px;fill:var(--mute)}
+svg line,svg path.l{stroke:currentColor;stroke-width:1.5;fill:none}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.note{font-size:13px;color:var(--mute);max-width:1240px;margin:0 auto;padding:0 20px 30px}
+.note a{color:inherit}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td b{color:var(--acc)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+pre{background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;padding:10px 12px;margin:10px 0;overflow-x:auto;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre code{font:inherit}
+.ej{font-size:12px;color:var(--mute);margin:2px 0 0}
+</style>
+</head>
+<body>
+<header>
+<h1>Versión como mínimo, upgrade codeunit para los datos, upgrade tags para no repetir y Obsolete antes de borrar</h1>
+<p>MB-820 · bloque «Install, develop, and deploy». Esquema de la página de Learn <a href="https://learn.microsoft.com/en-us/training/modules/create-debug-deploy-business-central-extension/maintain-compatibility" target="_blank">Maintain extension compatibility across versions</a> (módulo «Create, debug, and deploy a Business Central extension»). Pulsa Play: cada esquema se ilumina cuando la explicación llega a él.</p>
+</header>
+
+<div class="bar"><div>
+<button class="main" id="play">▶ Play</button>
+<span class="time" id="time">0:00 / 4:34</span>
+<div class="prog" id="prog"><i id="fill"></i></div>
+<span class="st" id="st">audio: cargando…</span>
+<a href="https://elzanganocurioso-droid.github.io/fini-estudio/mb-820/029-maintain-compatibility/audio.mp3" target="_blank" style="font-size:14px;color:var(--mute)">abrir el audio aparte</a>
+<nav class="tabs" id="tabs"></nav>
+</div></div>
+<audio id="aud" preload="auto"></audio>
+
+<main>
+<section id="s1" data-t="0">
+<div><div class="ts">0:00</div><h2>La versión de una dependencia es un mínimo: añadir no rompe, cambiar o borrar lo público sí</h2><pre><code>// app.json del dependiente
+&quot;dependencies&quot;: [{
+  &quot;id&quot;: &quot;3f6e9c21-8a4d-4b7e-9c31-2d4f5a6b7c80&quot;,
+  &quot;name&quot;: &quot;Contoso Risk Management&quot;,
+  &quot;publisher&quot;: &quot;Contoso&quot;,
+  &quot;version&quot;: &quot;1.0.0.0&quot;
+}]</code></pre><p class="ej">Ejemplo de Fini, no sale tal cual de la unidad.</p><p>Sube <code>version</code> en cada release que otros deban distinguir. BC no da significado a las cuatro partes: tu equipo documenta su política (p. ej. major = breaking change).</p></div><figure><svg viewBox="0 0 420 276" role="img" aria-label="Dependencia como versión mínima"><defs><marker id="a291" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r291" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="10" y="10" width="180" height="64" rx="10"/><text class="tb" x="100.0" y="37.5" text-anchor="middle">Risk Mgt 1.0</text><text class="tm" x="100.0" y="56.5" text-anchor="middle">procedure Calc()</text><rect class="box" x="230" y="10" width="180" height="64" rx="10"/><text class="tb" x="320.0" y="37.5" text-anchor="middle">Dependiente</text><text class="tm" x="320.0" y="56.5" text-anchor="middle">requiere ≥ 1.0</text><line x1="228" y1="42" x2="192" y2="42" marker-end="url(#a291)"/><text class="tm" x="210" y="34" text-anchor="middle">llama</text><rect class="box" x="10" y="100" width="180" height="70" rx="10"/><text class="tb" x="100.0" y="121.0" text-anchor="middle">Risk Mgt 2.0</text><text class="tm" x="100.0" y="140.0" text-anchor="middle">añade Calc2()</text><text class="tm" x="100.0" y="159.0" text-anchor="middle">Calc() sigue</text><rect class="box" x="230" y="100" width="180" height="70" rx="10"/><text class="tb" x="320.0" y="121.0" text-anchor="middle">Dependiente</text><text class="tm" x="320.0" y="140.0" text-anchor="middle">instala igual</text><text class="tm" x="320.0" y="159.0" text-anchor="middle">y funciona</text><line x1="100" y1="76" x2="100" y2="98" marker-end="url(#a291)"/><rect class="acc" x="10" y="192" width="180" height="74" rx="10"/><text class="tb" x="100.0" y="215.0" text-anchor="middle">Risk Mgt 2.0</text><text class="tm" x="100.0" y="234.0" text-anchor="middle">cambia o borra</text><text class="tm" x="100.0" y="253.0" text-anchor="middle">Calc()</text><rect class="acc" x="230" y="192" width="180" height="74" rx="10"/><text class="tb" x="320.0" y="215.0" text-anchor="middle">Dependiente</text><text class="tm" x="320.0" y="234.0" text-anchor="middle">instala contra 2.0</text><text class="tm" x="320.0" y="253.0" text-anchor="middle">y se rompe</text><line x1="192" y1="229" x2="228" y2="229" stroke="#c8371e" stroke-width="2" marker-end="url(#r291)"/></svg><figcaption>El dependiente que no pidió la 2.0 también la recibe.</figcaption></figure>
+</section>
+<section id="s2" data-t="55">
+<div><div class="ts">0:55</div><h2>Synchronize cambia la estructura; los datos los migra un codeunit Subtype = Upgrade</h2><pre><code>codeunit 50110 &quot;Contoso Risk Mgt Upgrade&quot;
+{
+    Subtype = Upgrade;
+
+    trigger OnUpgradePerCompany()
+    var
+        Customer: Record Customer;
+        Rating: Enum &quot;Contoso Risk Rating&quot;;
+    begin
+        Customer.SetRange(&quot;Contoso Risk Rating&quot;, Rating::&quot; &quot;);
+        Customer.ModifyAll(&quot;Contoso Risk Rating&quot;, Rating::Unrated);
+    end;
+}</code></pre><p class="ej">Versión resumida por Fini; la unidad recorre los clientes con FindSet/Modify.</p><p>Cada trigger <b>PerCompany</b> corre una vez por empresa, en su propia sesión. Para datos no ligados a empresa: los equivalentes <b>PerDatabase</b>.</p></div><figure><svg viewBox="0 0 420 276" role="img" aria-label="Orden de los triggers de upgrade"><defs><marker id="a292" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r292" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="10" y="10" width="400" height="46" rx="10"/><text class="tb" x="210.0" y="28.5" text-anchor="middle">Sync: cambia la estructura</text><text class="tm" x="210.0" y="47.5" text-anchor="middle">no rellena ni migra datos</text><line x1="210" y1="58" x2="210" y2="74" marker-end="url(#a292)"/><rect class="box" x="10" y="78" width="400" height="44" rx="10"/><text class="tb" x="210.0" y="95.5" text-anchor="middle">OnCheckPreconditionsPerCompany</text><text class="tm" x="210.0" y="114.5" text-anchor="middle">¿se puede seguir?</text><line x1="210" y1="124" x2="210" y2="140" marker-end="url(#a292)"/><rect class="acc" x="10" y="144" width="400" height="44" rx="10"/><text class="tb" x="210.0" y="161.5" text-anchor="middle">OnUpgradePerCompany</text><text class="tm" x="210.0" y="180.5" text-anchor="middle">migra los datos</text><line x1="210" y1="190" x2="210" y2="206" marker-end="url(#a292)"/><rect class="box" x="10" y="210" width="400" height="56" rx="10"/><text class="tb" x="210.0" y="233.5" text-anchor="middle">OnValidateUpgradePerCompany</text><text class="tm" x="210.0" y="252.5" text-anchor="middle">confirma el resultado · Error() si falta algo</text></svg><figcaption>Check → Upgrade → Validate, siempre en ese orden.</figcaption></figure>
+</section>
+<section id="s3" data-t="108">
+<div><div class="ts">1:48</div><h2>Upgrade tag: la migración corre una sola vez; también se registra en el install y en empresas nuevas</h2><pre><code>trigger OnUpgradePerCompany()
+var
+    UpgradeTag: Codeunit &quot;Upgrade Tag&quot;;
+begin
+    if UpgradeTag.HasUpgradeTag(RiskRatingTagLbl) then
+        exit;
+    SetUnratedCustomers();
+    UpgradeTag.SetUpgradeTag(RiskRatingTagLbl);
+end;</code></pre><p class="ej">Ejemplo de Fini, no sale tal cual de la unidad.</p><p>Los tags <b>complementan</b> las comprobaciones: no sustituyen a la que evita sobrescribir un campo de reemplazo que ya tiene datos.</p></div><figure><svg viewBox="0 0 420 276" role="img" aria-label="Upgrade tag"><defs><marker id="a293" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r293" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="10" y="10" width="400" height="50" rx="10"/><text class="tb" x="210.0" y="30.5" text-anchor="middle">¿HasUpgradeTag(MyTag)?</text><text class="tm" x="210.0" y="49.5" text-anchor="middle">antes de tocar datos</text><rect class="box" x="10" y="96" width="180" height="70" rx="10"/><text class="tb" x="100.0" y="117.0" text-anchor="middle">sí</text><text class="tm" x="100.0" y="136.0" text-anchor="middle">ya migrado</text><text class="tm" x="100.0" y="155.0" text-anchor="middle">exit, no repite</text><rect class="acc" x="230" y="96" width="180" height="70" rx="10"/><text class="tb" x="320.0" y="117.0" text-anchor="middle">no</text><text class="tm" x="320.0" y="136.0" text-anchor="middle">migra los datos</text><text class="tm" x="320.0" y="155.0" text-anchor="middle">SetUpgradeTag(MyTag)</text><line x1="100" y1="62" x2="100" y2="94" marker-end="url(#a293)"/><text class="tm" x="106" y="82" text-anchor="start">sí</text><line x1="320" y1="62" x2="320" y2="94" stroke="#c8371e" stroke-width="2" marker-end="url(#r293)"/><text class="ta" x="326" y="82" text-anchor="start">no</text><rect class="acc" x="10" y="188" width="400" height="78" rx="10"/><text class="tb" x="210.0" y="213.0" text-anchor="middle">Registra el mismo tag en el install</text><text class="tm" x="210.0" y="232.0" text-anchor="middle">y para empresas creadas después</text><text class="ta" x="210.0" y="251.0" text-anchor="middle">→ no migra datos que nunca lo necesitaron</text></svg><figcaption>Has antes de cambiar, Set después de que salga bien.</figcaption></figure>
+</section>
+<section id="s4" data-t="160">
+<div><div class="ts">2:40</div><h2>No borres lo público: ObsoleteState = Pending y, en una versión posterior, Removed</h2><pre><code>codeunit 50109 &quot;Old Risk Calculator&quot;
+{
+    ObsoleteState = Pending;
+    ObsoleteReason = &#x27;Replaced by codeunit 50102.&#x27;;
+    ObsoleteTag = &#x27;2.0&#x27;;
+
+    procedure CalculateRating(CustomerNo: Code[20]): Integer
+    begin
+        // Retained for backward compatibility.
+    end;
+}</code></pre><p>En <b>Removed</b>, conserva la declaración en el código fuente: los analyzers verifican el ciclo y el compilador avisa a los dependientes.</p></div><figure><svg viewBox="0 0 420 276" role="img" aria-label="Ciclo de obsolescencia"><defs><marker id="a294" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r294" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="10" y="30" width="120" height="90" rx="10"/><text class="tb" x="70.0" y="61.0" text-anchor="middle">v1</text><text class="tm" x="70.0" y="80.0" text-anchor="middle">Normal</text><text class="tm" x="70.0" y="99.0" text-anchor="middle">en uso</text><rect class="acc" x="150" y="30" width="120" height="90" rx="10"/><text class="tb" x="210.0" y="51.5" text-anchor="middle">v2</text><text class="tm" x="210.0" y="70.5" text-anchor="middle">Pending</text><text class="tm" x="210.0" y="89.5" text-anchor="middle">sigue el código</text><text class="tm" x="210.0" y="108.5" text-anchor="middle">warning</text><rect class="acc" x="290" y="30" width="120" height="90" rx="10"/><text class="tb" x="350.0" y="51.5" text-anchor="middle">v3</text><text class="tm" x="350.0" y="70.5" text-anchor="middle">Removed</text><text class="tm" x="350.0" y="89.5" text-anchor="middle">se queda la</text><text class="tm" x="350.0" y="108.5" text-anchor="middle">declaración</text><line x1="132" y1="75" x2="148" y2="75" marker-end="url(#a294)"/><line x1="272" y1="75" x2="288" y2="75" marker-end="url(#a294)"/><rect class="box" x="10" y="150" width="195" height="110" rx="10"/><text class="tb" x="107.5" y="181.5" text-anchor="middle">Borrar sin más</text><text class="tm" x="107.5" y="200.5" text-anchor="middle">rompe dependientes</text><text class="tm" x="107.5" y="219.5" text-anchor="middle">y falla el</text><text class="tm" x="107.5" y="238.5" text-anchor="middle">dependency check</text><rect class="acc" x="215" y="150" width="195" height="110" rx="10"/><text class="tb" x="312.5" y="181.5" text-anchor="middle">Pending → Removed</text><text class="tm" x="312.5" y="200.5" text-anchor="middle">da tiempo a migrar</text><text class="tm" x="312.5" y="219.5" text-anchor="middle">analyzers y compilador</text><text class="tm" x="312.5" y="238.5" text-anchor="middle">avisan a dependientes</text></svg><figcaption>Deprecate instead of deleting.</figcaption></figure>
+</section>
+<section id="s5" data-t="211">
+<div><div class="ts">3:31</div><h2>Prueba el upgrade en una copia o tenant de test antes de publicarlo sobre datos reales</h2><ul><li>El schema sincroniza sin perder datos.</li><li>Pasa el precondition check.</li><li>La migración da los valores esperados.</li><li>El trigger de validación termina sin Error.</li></ul><p>Si algo falla en producción, la salida puede ser una migración correctora o restaurar un backup previo verificado.</p></div><figure><svg viewBox="0 0 420 276" role="img" aria-label="Probar el upgrade path"><defs><marker id="a295" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r295" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="60" y="10" width="300" height="44" rx="10"/><text class="tb" x="210.0" y="27.5" text-anchor="middle">Schema</text><text class="tm" x="210.0" y="46.5" text-anchor="middle">sync sin pérdida</text><line x1="210" y1="55" x2="210" y2="61" marker-end="url(#a295)"/><rect class="box" x="60" y="62" width="300" height="44" rx="10"/><text class="tb" x="210.0" y="79.5" text-anchor="middle">Check</text><text class="tm" x="210.0" y="98.5" text-anchor="middle">precondition OK</text><line x1="210" y1="107" x2="210" y2="113" marker-end="url(#a295)"/><rect class="acc" x="60" y="114" width="300" height="44" rx="10"/><text class="tb" x="210.0" y="131.5" text-anchor="middle">Upgrade</text><text class="tm" x="210.0" y="150.5" text-anchor="middle">valores esperados</text><line x1="210" y1="159" x2="210" y2="165" marker-end="url(#a295)"/><rect class="box" x="60" y="166" width="300" height="44" rx="10"/><text class="tb" x="210.0" y="183.5" text-anchor="middle">Validate</text><text class="tm" x="210.0" y="202.5" text-anchor="middle">sin Error()</text><rect class="acc" x="10" y="222" width="400" height="44" rx="10"/><text class="tb" x="210.0" y="239.5" text-anchor="middle">Falla algo → arregla y repite en la copia</text><text class="tm" x="210.0" y="258.5" text-anchor="middle">no publicar y reparar datos después</text></svg><figcaption>Se arregla en la copia, no en los datos del cliente.</figcaption></figure>
+</section>
+<section id="s6" data-t="246">
+<div style="grid-column:1/-1"><div class="ts">4:06</div><h2>Resumen para el examen</h2><table><thead><tr><th>Situación</th><th>Respuesta</th><th>Trampa</th></tr></thead><tbody><tr><td><b>Versión en dependencies</b></td><td>Mínimo, no exacta</td><td>Solo instala contra la pedida</td></tr><tr><td><b>Cambio que rompe</b></td><td>Cambiar o borrar lo público</td><td>Añadir procedures</td></tr><tr><td><b>Significado de las 4 partes</b></td><td>Política del equipo</td><td>Lo impone BC</td></tr><tr><td><b>Rellenar campo nuevo</b></td><td>Codeunit Subtype = Upgrade</td><td>Confiar en Synchronize</td></tr><tr><td><b>Orden de triggers</b></td><td>Check → Upgrade → Validate</td><td>Validate antes</td></tr><tr><td><b>Migrar solo una vez</b></td><td>HasUpgradeTag / SetUpgradeTag</td><td>Un booleano en setup</td></tr><tr><td><b>Retirar un objeto</b></td><td>Pending y luego Removed</td><td>Borrarlo</td></tr><tr><td><b>En Removed</b></td><td>Se queda la declaración</td><td>Borrar el fuente</td></tr></tbody></table></div>
+</section>
+</main>
+<p class="note">Fuente: <a href="https://learn.microsoft.com/en-us/training/modules/create-debug-deploy-business-central-extension/maintain-compatibility" target="_blank">Maintain extension compatibility across versions</a> (Microsoft Learn). La unidad remite a <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-upgrading-extensions" target="_blank">Upgrade extensions</a> y <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-obsolete-objects" target="_blank">Obsolete objects, methods, and symbols</a>. El codeunit Old Risk Calculator es de la unidad; el bloque de dependencies, el ModifyAll y el ejemplo de upgrade tag son de Fini (la unidad recorre los clientes con FindSet/Modify y no muestra código de tags).</p>
+
+<script>
+{
+const DUR=274.01, secs=[...document.querySelectorAll('section')], marks=secs.map(s=>+s.dataset.t);
+const names=["Versión", "Upgrade", "Upgrade tag", "Obsolete", "Probar", "Resumen"];
+const tabs=document.getElementById('tabs'), aud=document.getElementById('aud'), play=document.getElementById('play'), fill=document.getElementById('fill'), time=document.getElementById('time'), st=document.getElementById('st');
+tabs.innerHTML=names.map((n,i)=>`<button data-i="${i}">${n}</button>`).join('');
+// Notion solo deja reproducir audio "data:" (media-src data:) pero sí deja hacer fetch a cdn.jsdelivr.net.
+// Por eso: se descarga el MP3 del repo vía jsDelivr y se convierte en data: URL.
+// Si falla, los esquemas avanzan con un reloj.
+const AUDIO_URL='https://cdn.jsdelivr.net/gh/elzanganocurioso-droid/fini-estudio@main/mb-820/029-maintain-compatibility/audio.mp3';
+let hasAudio=true;
+fetch(AUDIO_URL).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.blob()})
+ .then(b=>new Promise((ok,ko)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=ko;fr.readAsDataURL(b)}))
+ .then(d=>{aud.src=d})
+ .catch(e=>{hasAudio=false;st.textContent='audio: no carga ('+e.message+'), modo reloj'});
+aud.addEventListener('canplay',()=>{st.textContent='audio: listo'});
+aud.addEventListener('playing',()=>{st.textContent='audio: sonando'});
+aud.addEventListener('error',()=>{hasAudio=false;st.textContent='audio: no carga (modo reloj)'});
+let t=0,run=false,last=0,cur=-1;
+const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+function show(){
+  let i=0;marks.forEach((m,k)=>{if(t>=m)i=k});
+  fill.style.width=(t/DUR*100)+'%';time.textContent=fmt(t)+' / '+fmt(DUR);
+  if(i!==cur){cur=i;secs.forEach((s,k)=>s.classList.toggle('on',k===i));[...tabs.children].forEach((b,k)=>b.setAttribute('aria-current',k===i));
+    if(run)secs[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})}
+}
+function tick(now){if(!run)return;if(hasAudio)t=aud.currentTime;else{t+=(now-last)/1000;last=now}if(t>=DUR){t=DUR;stop()}show();requestAnimationFrame(tick)}
+function start(){run=true;play.textContent='❚❚ Pausa';last=performance.now();if(hasAudio){aud.currentTime=t;aud.play().catch(e=>{hasAudio=false;st.textContent='audio: bloqueado ('+e.name+'), modo reloj';last=performance.now()})}requestAnimationFrame(tick)}
+function stop(){run=false;play.textContent='▶ Play';if(hasAudio)aud.pause()}
+function seek(s){t=Math.max(0,Math.min(DUR,s));if(hasAudio)aud.currentTime=t;cur=-1;show();secs[cur].scrollIntoView({block:'center'})}
+play.addEventListener('click',()=>run?stop():start());
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)seek(marks[+b.dataset.i])});
+document.getElementById('prog').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();seek((e.clientX-r.left)/r.width*DUR)});
+aud.addEventListener('ended',stop);
+show();
+}
+</script>
+</body>
+</html>

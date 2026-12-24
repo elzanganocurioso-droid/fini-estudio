@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MB-820 · Model enums</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#141210,#eeeae4);--mute:light-dark(#5d5750,#a49d94);--acc:#c8371e;--line:light-dark(#cfcac2,#3a3530);--soft:light-dark(#f4f1ec,#2a2622)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:28px 20px 8px}
+h1{font-size:clamp(26px,5vw,42px);line-height:1.05;margin:0 0 8px;font-weight:700}
+header p{margin:0;color:var(--mute);max-width:68ch}
+header a{color:inherit}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar>div{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+button.main{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.time{font-variant-numeric:tabular-nums;color:var(--mute)}
+.st{font-size:13px;color:var(--mute)}
+.prog{flex:1 1 200px;height:8px;background:var(--line);border-radius:4px;overflow:hidden;cursor:pointer}
+.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.tabs{display:flex;gap:6px;overflow-x:auto;width:100%}
+.tabs button{min-height:36px;padding:0 12px;font-size:14px;font-weight:400;border-color:var(--line);flex:none}
+.tabs button[aria-current=true]{border-color:var(--acc);color:var(--acc);font-weight:600}
+main{max-width:1240px;margin:0 auto;padding:20px}
+section{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--panel);border-radius:14px;padding:26px;margin-bottom:22px;border:2px solid transparent;transition:border-color .3s}
+section.on{border-color:var(--acc)}
+@media(max-width:800px){section{grid-template-columns:minmax(0,1fr);padding:18px}}
+section h2{font-size:24px;line-height:1.15;margin:0 0 10px}
+section .ts{color:var(--acc);font-weight:600;font-size:14px}
+section ul{padding-left:20px;margin:8px 0 0}
+section li{margin:4px 0}
+figure{margin:0}
+svg{width:100%;height:auto;display:block;color:var(--ink);font-family:inherit}
+svg .box{fill:var(--soft);stroke:currentColor;stroke-width:1.5}
+svg .acc{fill:none;stroke:var(--acc);stroke-width:2.5}
+svg .accf{fill:var(--acc)}
+svg .t{font-size:14px;fill:currentColor}
+svg .tb{font-size:15px;font-weight:700;fill:currentColor}
+svg .ta{font-size:13px;fill:var(--acc);font-weight:600}
+svg .tm{font-size:12px;fill:var(--mute)}
+svg line,svg path.l{stroke:currentColor;stroke-width:1.5;fill:none}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.note{font-size:13px;color:var(--mute);max-width:1240px;margin:0 auto;padding:0 20px 30px}
+.note a{color:inherit}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td b{color:var(--acc)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+pre{background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;padding:10px 12px;margin:10px 0;overflow-x:auto;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre code{font:inherit}
+.ej{font-size:12px;color:var(--mute);margin:2px 0 0}
+</style>
+</head>
+<body>
+<header>
+<h1>El integer de un enum es su identidad: no se renumera, no se reutiliza, y tu código siempre tiene un else</h1>
+<p>MB-820 · bloque «Develop AL objects». Esquema de la página de Learn <a href="https://learn.microsoft.com/en-us/training/modules/build-extend-business-central-tables-pages/model-enums" target="_blank">Model extensible choices with AL enums</a> (módulo «Build and extend Business Central tables and pages»). Pulsa Play: cada esquema se ilumina cuando la explicación llega a él.</p>
+</header>
+
+<div class="bar"><div>
+<button class="main" id="play">▶ Play</button>
+<span class="time" id="time">0:00 / 3:41</span>
+<div class="prog" id="prog"><i id="fill"></i></div>
+<span class="st" id="st">audio: cargando…</span>
+<a href="https://elzanganocurioso-droid.github.io/fini-estudio/mb-820/037-model-enums/audio.mp3" target="_blank" style="font-size:14px;color:var(--mute)">abrir el audio aparte</a>
+<nav class="tabs" id="tabs"></nav>
+</div></div>
+<audio id="aud" preload="auto"></audio>
+
+<main>
+<section id="s1" data-t="0">
+<div><div class="ts">0:00</div><h2>Un enum guarda el integer y enseña la caption: el integer es la identidad, nunca se renumera ni se reutiliza</h2><pre><code>enum 70300 &quot;Work Area Priority&quot;
+{
+    Extensible = true;
+
+    value(0; Normal) { Caption = &#x27;Normal&#x27;; }
+    value(10; High) { Caption = &#x27;High&#x27;; }
+}</code></pre><p>El hueco 0–10 no es obligatorio, pero deja un esquema de asignación legible. La caption se puede traducir sin tocar la identidad del valor.</p></div><figure><svg viewBox="0 0 420 276" role="img" aria-label="Valor guardado vs caption"><defs><marker id="a371" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r371" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="acc" x="10" y="10" width="180" height="80" rx="10"/><text class="tb" x="100.0" y="36.0" text-anchor="middle">En la tabla</text><text class="tm" x="100.0" y="55.0" text-anchor="middle">se guarda</text><text class="tm" x="100.0" y="74.0" text-anchor="middle">el integer: 10</text><rect class="box" x="230" y="10" width="180" height="80" rx="10"/><text class="tb" x="320.0" y="36.0" text-anchor="middle">En pantalla</text><text class="tm" x="320.0" y="55.0" text-anchor="middle">se ve la caption</text><text class="tm" x="320.0" y="74.0" text-anchor="middle">&#x27;High&#x27; / &#x27;Hoch&#x27;</text><line x1="192" y1="50" x2="228" y2="50" marker-end="url(#a371)"/><rect class="acc" x="10" y="116" width="195" height="70" rx="10"/><text class="tb" x="107.5" y="137.0" text-anchor="middle">Renumerar High</text><text class="tm" x="107.5" y="156.0" text-anchor="middle">10 → 5 para ordenar</text><text class="ta" x="107.5" y="175.0" text-anchor="middle">✗ filas viejas mienten</text><rect class="acc" x="215" y="116" width="195" height="70" rx="10"/><text class="tb" x="312.5" y="137.0" text-anchor="middle">Reutilizar 10</text><text class="tm" x="312.5" y="156.0" text-anchor="middle">para otro valor</text><text class="ta" x="312.5" y="175.0" text-anchor="middle">✗ significado cambiado</text><rect class="box" x="10" y="206" width="400" height="62" rx="10"/><text class="tb" x="210.0" y="232.5" text-anchor="middle">Comparar valores de enum</text><text class="tm" x="210.0" y="251.5" text-anchor="middle">nunca captions ni texto formateado</text></svg><figcaption>Extensible = true solo si otra app tiene motivo para añadir valores.</figcaption></figure>
+</section>
+<section id="s2" data-t="55">
+<div><div class="ts">0:55</div><h2>Asigna enum a enum; AsInteger para integrar; y valida al convertir desde integer</h2><pre><code>WorkItem.Priority := &quot;Work Area Priority&quot;::High;
+
+// hacia una integración
+PriorityValue := WorkItem.Priority.AsInteger();</code></pre><p class="ej">La segunda línea es de Fini; la unidad nombra AsInteger() sin código.</p><p>Nada de lógica que suponga un número fijo de valores o una secuencia sin huecos.</p></div><figure><svg viewBox="0 0 420 276" role="img" aria-label="Asignar y convertir"><defs><marker id="a372" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r372" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="10" y="10" width="400" height="54" rx="10"/><text class="tb" x="210.0" y="32.5" text-anchor="middle">Mismo tipo de enum</text><text class="tm" x="210.0" y="51.5" text-anchor="middle">WorkItem.Priority := &quot;Work Area Priority&quot;::High</text><rect class="box" x="10" y="84" width="195" height="80" rx="10"/><text class="tb" x="107.5" y="110.0" text-anchor="middle">AsInteger()</text><text class="tm" x="107.5" y="129.0" text-anchor="middle">expone el integer</text><text class="tm" x="107.5" y="148.0" text-anchor="middle">para integraciones</text><rect class="acc" x="215" y="84" width="195" height="80" rx="10"/><text class="tb" x="312.5" y="110.0" text-anchor="middle">integer → enum</text><text class="tm" x="312.5" y="129.0" text-anchor="middle">valídalo: puede</text><text class="tm" x="312.5" y="148.0" text-anchor="middle">venir de otra app</text><rect class="box" x="10" y="184" width="400" height="84" rx="10"/><text class="tb" x="210.0" y="212.0" text-anchor="middle">Hacia fuera (browser, API)</text><text class="tm" x="210.0" y="231.0" text-anchor="middle">valor de máquina estable + caption aparte</text><text class="ta" x="210.0" y="250.0" text-anchor="middle">AL sigue interpretando el valor</text></svg><figcaption>El browser muestra; AL decide.</figcaption></figure>
+</section>
+<section id="s3" data-t="100">
+<div><div class="ts">1:40</div><h2>enumextension añade valores; tu código necesita un else para los que no conoce</h2><pre><code>enumextension 70301 &quot;Work Area Priority Ext&quot;
+    extends &quot;Work Area Priority&quot;
+{
+    value(20; Critical) { Caption = &#x27;Critical&#x27;; }
+}</code></pre><pre><code>case WorkItem.Priority of
+    WorkItem.Priority::High:
+        DueDays := 2;
+    else
+        DueDays := 10; // también Critical u otros
+end;</code></pre><p class="ej">Ejemplo de Fini, no sale tal cual de la unidad.</p></div><figure><svg viewBox="0 0 420 276" role="img" aria-label="enumextension y camino por defecto"><defs><marker id="a373" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r373" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="10" y="10" width="160" height="100" rx="10"/><text class="tb" x="90.0" y="36.5" text-anchor="middle">Work Area Priority</text><text class="tm" x="90.0" y="55.5" text-anchor="middle">0 Normal</text><text class="tm" x="90.0" y="74.5" text-anchor="middle">10 High</text><text class="tm" x="90.0" y="93.5" text-anchor="middle">Extensible = true</text><rect class="acc" x="250" y="10" width="160" height="100" rx="10"/><text class="tb" x="330.0" y="36.5" text-anchor="middle">enumextension</text><text class="tm" x="330.0" y="55.5" text-anchor="middle">20 Critical</text><text class="tm" x="330.0" y="74.5" text-anchor="middle">ID propio</text><text class="tm" x="330.0" y="93.5" text-anchor="middle">integer único</text><line x1="248" y1="60" x2="172" y2="60" marker-end="url(#a373)"/><text class="tm" x="210" y="52" text-anchor="middle">añade</text><rect class="acc" x="10" y="134" width="400" height="64" rx="10"/><text class="tb" x="210.0" y="161.5" text-anchor="middle">Tu case conoce Normal y High</text><text class="ta" x="210.0" y="180.5" text-anchor="middle">Critical llega sin avisar</text><rect class="box" x="10" y="214" width="400" height="54" rx="10"/><text class="tb" x="210.0" y="236.5" text-anchor="middle">else = camino por defecto</text><text class="tm" x="210.0" y="255.5" text-anchor="middle">la app sigue usable</text><line x1="210" y1="200" x2="210" y2="212" marker-end="url(#a373)"/></svg><figcaption>Extensible es una promesa de diseño.</figcaption></figure>
+</section>
+<section id="s4" data-t="144">
+<div><div class="ts">2:24</div><h2>Option a enum es un cambio de schema: campo nuevo, upgrade que mapea ordinales y obsoleto el viejo</h2><p>Un <code>Option</code> identifica a sus miembros por posición ordinal. El enum mejora nombres, tipos, captions y extensibilidad, pero cambiar el campo sigue afectando al schema y al código dependiente.</p><p><b>Trampa:</b> que las captions coincidan no hace compatibles option y enum. Verifica el mapeo ordinal → integer y trata explícitamente blancos, desconocidos y valores retirados.</p></div><figure><svg viewBox="0 0 420 276" role="img" aria-label="Migrar Option a enum"><defs><marker id="a374" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r374" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="10" y="6" width="400" height="46" rx="10"/><text class="tb" x="210.0" y="24.5" text-anchor="middle">1 · Campo enum nuevo</text><text class="tm" x="210.0" y="43.5" text-anchor="middle">ID de campo nuevo</text><line x1="210" y1="53" x2="210" y2="59" marker-end="url(#a374)"/><rect class="acc" x="10" y="60" width="400" height="46" rx="10"/><text class="tb" x="210.0" y="78.5" text-anchor="middle">2 · Upgrade code</text><text class="tm" x="210.0" y="97.5" text-anchor="middle">ordinal option → valor enum</text><line x1="210" y1="107" x2="210" y2="113" marker-end="url(#a374)"/><rect class="box" x="10" y="114" width="400" height="46" rx="10"/><text class="tb" x="210.0" y="132.5" text-anchor="middle">3 · Mover consumidores</text><text class="tm" x="210.0" y="151.5" text-anchor="middle">pages, reports, integraciones</text><line x1="210" y1="161" x2="210" y2="167" marker-end="url(#a374)"/><rect class="box" x="10" y="168" width="400" height="46" rx="10"/><text class="tb" x="210.0" y="186.5" text-anchor="middle">4 · Option obsoleto</text><text class="tm" x="210.0" y="205.5" text-anchor="middle">ObsoleteState</text><line x1="210" y1="215" x2="210" y2="221" marker-end="url(#a374)"/><rect class="box" x="10" y="222" width="400" height="46" rx="10"/><text class="tb" x="210.0" y="240.5" text-anchor="middle">5 · Quitarlo</text><text class="tm" x="210.0" y="259.5" text-anchor="middle">según la política</text></svg><figcaption>Por fases, como cualquier cambio de tipo (lección 036).</figcaption></figure>
+</section>
+<section id="s5" data-t="193">
+<div style="grid-column:1/-1"><div class="ts">3:13</div><h2>Resumen para el examen</h2><table><thead><tr><th>Situación</th><th>Respuesta</th><th>Trampa</th></tr></thead><tbody><tr><td><b>Qué guarda la tabla</b></td><td>El integer del valor</td><td>La caption</td></tr><tr><td><b>Reordenar valores</b></td><td>No se renumera</td><td>Cambiar el integer</td></tr><tr><td><b>Valor retirado</b></td><td>Su integer no se reutiliza</td><td>Darle otro significado</td></tr><tr><td><b>Comparar en código</b></td><td>Valores de enum</td><td>Captions</td></tr><tr><td><b>integer → enum</b></td><td>Validar</td><td>Suponer valores fijos</td></tr><tr><td><b>Añadir valores desde otra app</b></td><td>enumextension sobre Extensible = true</td><td>Modificar el enum base</td></tr><tr><td><b>Valor desconocido en un case</b></td><td>Rama else por defecto</td><td>Error</td></tr><tr><td><b>Option a enum</b></td><td>Campo nuevo + upgrade + Obsolete</td><td>Cambiar el tipo</td></tr></tbody></table></div>
+</section>
+</main>
+<p class="note">Fuente: <a href="https://learn.microsoft.com/en-us/training/modules/build-extend-business-central-tables-pages/model-enums" target="_blank">Model extensible choices with AL enums</a> (Microsoft Learn). La unidad remite a <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-extensible-enums" target="_blank">Extensible enums</a> y <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/methods-auto/enum/enum-data-type" target="_blank">Enum data type</a>. El enum, la asignación y la enumextension son de la unidad; el AsInteger y el case con else son de Fini.</p>
+
+<script>
+{
+const DUR=221.00, secs=[...document.querySelectorAll('section')], marks=secs.map(s=>+s.dataset.t);
+const names=["Valores", "Convertir", "Extender", "Option → enum", "Resumen"];
+const tabs=document.getElementById('tabs'), aud=document.getElementById('aud'), play=document.getElementById('play'), fill=document.getElementById('fill'), time=document.getElementById('time'), st=document.getElementById('st');
+tabs.innerHTML=names.map((n,i)=>`<button data-i="${i}">${n}</button>`).join('');
+// Notion solo deja reproducir audio "data:" (media-src data:) pero sí deja hacer fetch a cdn.jsdelivr.net.
+// Por eso: se descarga el MP3 del repo vía jsDelivr y se convierte en data: URL.
+// Si falla, los esquemas avanzan con un reloj.
+const AUDIO_URL='https://cdn.jsdelivr.net/gh/elzanganocurioso-droid/fini-estudio@main/mb-820/037-model-enums/audio.mp3';
+let hasAudio=true;
+fetch(AUDIO_URL).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.blob()})
+ .then(b=>new Promise((ok,ko)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=ko;fr.readAsDataURL(b)}))
+ .then(d=>{aud.src=d})
+ .catch(e=>{hasAudio=false;st.textContent='audio: no carga ('+e.message+'), modo reloj'});
+aud.addEventListener('canplay',()=>{st.textContent='audio: listo'});
+aud.addEventListener('playing',()=>{st.textContent='audio: sonando'});
+aud.addEventListener('error',()=>{hasAudio=false;st.textContent='audio: no carga (modo reloj)'});
+let t=0,run=false,last=0,cur=-1;
+const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+function show(){
+  let i=0;marks.forEach((m,k)=>{if(t>=m)i=k});
+  fill.style.width=(t/DUR*100)+'%';time.textContent=fmt(t)+' / '+fmt(DUR);
+  if(i!==cur){cur=i;secs.forEach((s,k)=>s.classList.toggle('on',k===i));[...tabs.children].forEach((b,k)=>b.setAttribute('aria-current',k===i));
+    if(run)secs[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})}
+}
+function tick(now){if(!run)return;if(hasAudio)t=aud.currentTime;else{t+=(now-last)/1000;last=now}if(t>=DUR){t=DUR;stop()}show();requestAnimationFrame(tick)}
+function start(){run=true;play.textContent='❚❚ Pausa';last=performance.now();if(hasAudio){aud.currentTime=t;aud.play().catch(e=>{hasAudio=false;st.textContent='audio: bloqueado ('+e.name+'), modo reloj';last=performance.now()})}requestAnimationFrame(tick)}
+function stop(){run=false;play.textContent='▶ Play';if(hasAudio)aud.pause()}
+function seek(s){t=Math.max(0,Math.min(DUR,s));if(hasAudio)aud.currentTime=t;cur=-1;show();secs[cur].scrollIntoView({block:'center'})}
+play.addEventListener('click',()=>run?stop():start());
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)seek(marks[+b.dataset.i])});
+document.getElementById('prog').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();seek((e.clientX-r.left)/r.width*DUR)});
+aud.addEventListener('ended',stop);
+show();
+}
+</script>
+</body>
+</html>

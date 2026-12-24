@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MB-820 · Exercise: diagnosable extension</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#141210,#eeeae4);--mute:light-dark(#5d5750,#a49d94);--acc:#c8371e;--line:light-dark(#cfcac2,#3a3530);--soft:light-dark(#f4f1ec,#2a2622)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:28px 20px 8px}
+h1{font-size:clamp(26px,5vw,42px);line-height:1.05;margin:0 0 8px;font-weight:700}
+header p{margin:0;color:var(--mute);max-width:68ch}
+header a{color:inherit}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar>div{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+button.main{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.time{font-variant-numeric:tabular-nums;color:var(--mute)}
+.st{font-size:13px;color:var(--mute)}
+.prog{flex:1 1 200px;height:8px;background:var(--line);border-radius:4px;overflow:hidden;cursor:pointer}
+.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.tabs{display:flex;gap:6px;overflow-x:auto;width:100%}
+.tabs button{min-height:36px;padding:0 12px;font-size:14px;font-weight:400;border-color:var(--line);flex:none}
+.tabs button[aria-current=true]{border-color:var(--acc);color:var(--acc);font-weight:600}
+main{max-width:1240px;margin:0 auto;padding:20px}
+section{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--panel);border-radius:14px;padding:26px;margin-bottom:22px;border:2px solid transparent;transition:border-color .3s}
+section.on{border-color:var(--acc)}
+@media(max-width:800px){section{grid-template-columns:minmax(0,1fr);padding:18px}}
+section h2{font-size:24px;line-height:1.15;margin:0 0 10px}
+section .ts{color:var(--acc);font-weight:600;font-size:14px}
+section ul{padding-left:20px;margin:8px 0 0}
+section li{margin:4px 0}
+figure{margin:0}
+svg{width:100%;height:auto;display:block;color:var(--ink);font-family:inherit}
+svg .box{fill:var(--soft);stroke:currentColor;stroke-width:1.5}
+svg .acc{fill:none;stroke:var(--acc);stroke-width:2.5}
+svg .accf{fill:var(--acc)}
+svg .t{font-size:14px;fill:currentColor}
+svg .tb{font-size:15px;font-weight:700;fill:currentColor}
+svg .ta{font-size:13px;fill:var(--acc);font-weight:600}
+svg .tm{font-size:12px;fill:var(--mute)}
+svg line,svg path.l{stroke:currentColor;stroke-width:1.5;fill:none}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.note{font-size:13px;color:var(--mute);max-width:1240px;margin:0 auto;padding:0 20px 30px}
+.note a{color:inherit}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td b{color:var(--acc)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+pre{background:var(--soft);border-left:3px solid var(--acc);border-radius:6px;padding:10px 12px;margin:10px 0;overflow-x:auto;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre code{font:inherit}
+.ej{font-size:12px;color:var(--mute);margin:2px 0 0}
+</style>
+</head>
+<body>
+<header>
+<h1>Versión aditiva 1.3, dos traducciones que faltaban, interactive vs snapshot, Synchronize… y no se acepta sin trigger de validación</h1>
+<p>MB-820 · bloque «Install, develop, and deploy». Esquema de la página de Learn <a href="https://learn.microsoft.com/en-us/training/modules/create-debug-deploy-business-central-extension/exercise" target="_blank">Exercise: Complete and deploy a diagnosable extension</a> (módulo «Create, debug, and deploy a Business Central extension»). Pulsa Play: cada esquema se ilumina cuando la explicación llega a él.</p>
+</header>
+
+<div class="bar"><div>
+<button class="main" id="play">▶ Play</button>
+<span class="time" id="time">0:00 / 4:27</span>
+<div class="prog" id="prog"><i id="fill"></i></div>
+<span class="st" id="st">audio: cargando…</span>
+<a href="https://elzanganocurioso-droid.github.io/fini-estudio/mb-820/030-exercise-diagnosable-extension/audio.mp3" target="_blank" style="font-size:14px;color:var(--mute)">abrir el audio aparte</a>
+<nav class="tabs" id="tabs"></nav>
+</div></div>
+<audio id="aud" preload="auto"></audio>
+
+<main>
+<section id="s1" data-t="0">
+<div><div class="ts">0:00</div><h2>Task 1: completar CalculateRating y subir a 1.3.0.0 porque el cambio es aditivo</h2><pre><code>procedure CalculateRating(DaysOverdue: Integer):
+    Enum &quot;Contoso Risk Rating&quot;
+begin
+    case true of
+        DaysOverdue &lt;= 0:
+            exit(&quot;Contoso Risk Rating&quot;::Low);
+        DaysOverdue &lt;= 30:
+            exit(&quot;Contoso Risk Rating&quot;::Medium);
+        else
+            exit(&quot;Contoso Risk Rating&quot;::High);
+    end;
+end;</code></pre><p>Nuevo enum + nuevo procedure público, sin tocar nada de la v1 → <b>additive change</b>. IDs 50100 y 50102 dentro de <code>idRanges</code>.</p></div><figure><svg viewBox="0 0 420 276" role="img" aria-label="Regla de rating y versión"><defs><marker id="a301" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r301" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="10" y="10" width="400" height="44" rx="10"/><text class="tb" x="210.0" y="27.5" text-anchor="middle">CalculateRating(DaysOverdue)</text><text class="tm" x="210.0" y="46.5" text-anchor="middle">case true of</text><rect class="box" x="10" y="78" width="125" height="60" rx="10"/><text class="tb" x="72.5" y="103.5" text-anchor="middle">≤ 0</text><text class="tm" x="72.5" y="122.5" text-anchor="middle">Low</text><rect class="box" x="147" y="78" width="126" height="60" rx="10"/><text class="tb" x="210.0" y="103.5" text-anchor="middle">1 … 30</text><text class="tm" x="210.0" y="122.5" text-anchor="middle">Medium</text><rect class="acc" x="285" y="78" width="125" height="60" rx="10"/><text class="tb" x="347.5" y="103.5" text-anchor="middle">&gt; 30</text><text class="tm" x="347.5" y="122.5" text-anchor="middle">High</text><line x1="72" y1="56" x2="72" y2="76" marker-end="url(#a301)"/><line x1="210" y1="56" x2="210" y2="76" marker-end="url(#a301)"/><line x1="347" y1="56" x2="347" y2="76" marker-end="url(#a301)"/><rect class="box" x="10" y="166" width="180" height="100" rx="10"/><text class="tb" x="100.0" y="192.5" text-anchor="middle">Draft v2</text><text class="tm" x="100.0" y="211.5" text-anchor="middle">version 1.2.0.0</text><text class="tm" x="100.0" y="230.5" text-anchor="middle">igual que la v1</text><text class="ta" x="100.0" y="249.5" text-anchor="middle">✗ no distingue</text><rect class="acc" x="230" y="166" width="180" height="100" rx="10"/><text class="tb" x="320.0" y="192.5" text-anchor="middle">v2 correcta</text><text class="tm" x="320.0" y="211.5" text-anchor="middle">version 1.3.0.0</text><text class="tm" x="320.0" y="230.5" text-anchor="middle">cambio aditivo</text><text class="tm" x="320.0" y="249.5" text-anchor="middle">(política Contoso)</text><line x1="192" y1="216" x2="228" y2="216" stroke="#c8371e" stroke-width="2" marker-end="url(#r301)"/></svg><figcaption>La semántica de la versión la pone la política del equipo, no BC.</figcaption></figure>
+</section>
+<section id="s2" data-t="55">
+<div><div class="ts">0:55</div><h2>Task 2: faltan dos trans-units en el francés; el Comment llega como note y lo Locked no aparece</h2><pre><code>&lt;trans-unit id=&quot;Enum 50100 - Value 1&quot; ...&gt;
+  &lt;source&gt;Unrated&lt;/source&gt;
+  &lt;target&gt;Non évalué&lt;/target&gt;
+&lt;/trans-unit&gt;</code></pre><p>El otro que falta es <code>RatingUpdatedMsg</code>: «Risk rating for customer %1 was updated.», con su <code>&lt;note&gt;</code> «%1 = Customer number». Los <b>id</b> se copian tal cual del source generado.</p></div><figure><svg viewBox="0 0 420 276" role="img" aria-label="Comparación de XLIFF"><defs><marker id="a302" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r302" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="10" y="10" width="180" height="120" rx="10"/><text class="tb" x="100.0" y="46.5" text-anchor="middle">Source .g.xlf</text><text class="tm" x="100.0" y="65.5" text-anchor="middle">Unrated</text><text class="tm" x="100.0" y="84.5" text-anchor="middle">Low · Medium · High</text><text class="tm" x="100.0" y="103.5" text-anchor="middle">RatingUpdatedMsg</text><rect class="acc" x="230" y="10" width="180" height="120" rx="10"/><text class="tb" x="320.0" y="46.5" text-anchor="middle">fr-FR.xlf (v1)</text><text class="tm" x="320.0" y="65.5" text-anchor="middle">Faible · Moyen · Élevé</text><text class="ta" x="320.0" y="84.5" text-anchor="middle">falta: Unrated</text><text class="ta" x="320.0" y="103.5" text-anchor="middle">falta: RatingUpdatedMsg</text><line x1="192" y1="70" x2="228" y2="70" marker-end="url(#a302)"/><text class="tm" x="210" y="62" text-anchor="middle">diff</text><rect class="box" x="10" y="156" width="195" height="110" rx="10"/><text class="tb" x="107.5" y="187.5" text-anchor="middle">Comment</text><text class="tm" x="107.5" y="206.5" text-anchor="middle">&#x27;%1 = Customer number&#x27;</text><text class="tm" x="107.5" y="225.5" text-anchor="middle">viaja como &lt;note&gt;</text><text class="tm" x="107.5" y="244.5" text-anchor="middle">al target</text><rect class="box" x="215" y="156" width="195" height="110" rx="10"/><text class="tb" x="312.5" y="187.5" text-anchor="middle">Locked</text><text class="tm" x="312.5" y="206.5" text-anchor="middle">solo aparece con</text><text class="tm" x="312.5" y="225.5" text-anchor="middle">GenerateLocked-</text><text class="tm" x="312.5" y="244.5" text-anchor="middle">Translations</text></svg><figcaption>Comparar source y target saca las unidades que faltan.</figcaption></figure>
+</section>
+<section id="s3" data-t="107">
+<div><div class="ts">1:47</div><h2>Task 3: síntoma reproducible → interactive; producción, diferido y sin parar → snapshot</h2><pre><code>{
+  &quot;request&quot;: &quot;snapshotInitialize&quot;,
+  &quot;environmentType&quot;: &quot;Production&quot;,
+  &quot;environmentName&quot;: &quot;contoso-prod&quot;,
+  &quot;breakOnNext&quot;: &quot;Background&quot;,
+  &quot;executionContext&quot;: &quot;DebugAndProfile&quot;
+}</code></pre><p>Snappoints: <code>DaysOverdue: 812</code> y <code>-4</code> → <b>Low</b>. El timeout no está en CalculateRating: hay que investigar el bucle que lo llama.</p></div><figure><svg viewBox="0 0 420 276" role="img" aria-label="Elección del modo de debugging"><defs><marker id="a303" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r303" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="10" y="10" width="195" height="110" rx="10"/><text class="tb" x="107.5" y="41.5" text-anchor="middle">Symptom A</text><text class="tm" x="107.5" y="60.5" text-anchor="middle">Customer Card</text><text class="tm" x="107.5" y="79.5" text-anchor="middle">rating en blanco</text><text class="tm" x="107.5" y="98.5" text-anchor="middle">lo reproduce él</text><rect class="box" x="215" y="10" width="195" height="110" rx="10"/><text class="tb" x="312.5" y="41.5" text-anchor="middle">Symptom B</text><text class="tm" x="312.5" y="60.5" text-anchor="middle">job queue nocturno</text><text class="tm" x="312.5" y="79.5" text-anchor="middle">timeout solo en prod</text><text class="tm" x="312.5" y="98.5" text-anchor="middle">no se puede parar</text><line x1="107" y1="122" x2="107" y2="150" marker-end="url(#a303)"/><line x1="312" y1="122" x2="312" y2="150" stroke="#c8371e" stroke-width="2" marker-end="url(#r303)"/><rect class="acc" x="10" y="154" width="195" height="112" rx="10"/><text class="tb" x="107.5" y="186.5" text-anchor="middle">Interactive</text><text class="tm" x="107.5" y="205.5" text-anchor="middle">breakpoint en</text><text class="tm" x="107.5" y="224.5" text-anchor="middle">CalculateRating</text><text class="tm" x="107.5" y="243.5" text-anchor="middle">DaysOverdue = 45</text><rect class="acc" x="215" y="154" width="195" height="112" rx="10"/><text class="tb" x="312.5" y="186.5" text-anchor="middle">Snapshot</text><text class="tm" x="312.5" y="205.5" text-anchor="middle">breakOnNext Background</text><text class="tm" x="312.5" y="224.5" text-anchor="middle">armado poco antes</text><text class="tm" x="312.5" y="243.5" text-anchor="middle">ventana de 30 min</text></svg><figcaption>El modo lo eligen el acceso y el momento, como en la lección 027.</figcaption></figure>
+</section>
+<section id="s4" data-t="164">
+<div><div class="ts">2:44</div><h2>Task 4: Synchronize basta para un campo nuevo, pero falta OnValidateUpgradePerCompany</h2><pre><code>trigger OnValidateUpgradePerCompany()
+var
+    Customer: Record Customer;
+begin
+    Customer.SetRange(&quot;Contoso Risk Rating&quot;,
+        Customer.&quot;Contoso Risk Rating&quot;::&quot; &quot;);
+    if not Customer.IsEmpty() then
+        Error(UpgradeIncompleteErr);
+end;</code></pre><p>El upgrade codeunit pasa los clientes en blanco a <b>Unrated</b>, pero el checklist de Contoso exige validar el resultado.</p></div><figure><svg viewBox="0 0 420 276" role="img" aria-label="Log de despliegue v2"><defs><marker id="a304" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r304" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="10" y="10" width="400" height="46" rx="10"/><text class="tb" x="210.0" y="28.5" text-anchor="middle">Publish-NAVApp 1.3.0.0</text><text class="tm" x="210.0" y="47.5" text-anchor="middle">staged, symbols validated</text><line x1="210" y1="58" x2="210" y2="72" marker-end="url(#a304)"/><rect class="acc" x="10" y="76" width="400" height="46" rx="10"/><text class="tb" x="210.0" y="94.5" text-anchor="middle">Sync-NAVApp 1.3.0.0</text><text class="tm" x="210.0" y="113.5" text-anchor="middle">1 table extension field added, 0 rows lost</text><line x1="210" y1="124" x2="210" y2="138" marker-end="url(#a304)"/><rect class="box" x="10" y="142" width="400" height="46" rx="10"/><text class="tb" x="210.0" y="160.5" text-anchor="middle">Start-NAVAppDataUpgrade 1.3.0.0</text><text class="tm" x="210.0" y="179.5" text-anchor="middle">upgrade completed for tenant contoso-dev</text><rect class="acc" x="10" y="206" width="400" height="60" rx="10"/><text class="tb" x="210.0" y="231.5" text-anchor="middle">Synchronize = correcto</text><text class="tm" x="210.0" y="250.5" text-anchor="middle">Recreate: tira datos · ForceSync: solo dev/test</text></svg><figcaption>Subir de versión: publish, sync y data upgrade, no install.</figcaption></figure>
+</section>
+<section id="s5" data-t="205">
+<div><div class="ts">3:25</div><h2>Se acepta la v2 solo con el trigger de validación añadido</h2><ul><li><b>Accept</b>: con <code>OnValidateUpgradePerCompany</code>, porque código, versión, XLIFF y Synchronize ya están bien.</li><li><b>Do not accept</b> tal como llegó: sin validación no hay evidencia de que se migró cada registro.</li></ul></div><figure><svg viewBox="0 0 420 276" role="img" aria-label="Decisión de aceptación"><defs><marker id="a305" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r305" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs><rect class="box" x="10" y="10" width="195" height="130" rx="10"/><text class="tb" x="107.5" y="42.0" text-anchor="middle">Tal como llegó</text><text class="tm" x="107.5" y="61.0" text-anchor="middle">sin trigger de</text><text class="tm" x="107.5" y="80.0" text-anchor="middle">validación</text><text class="ta" x="107.5" y="99.0" text-anchor="middle">✗ NO aceptar</text><text class="tm" x="107.5" y="118.0" text-anchor="middle">sin evidencia</text><rect class="acc" x="215" y="10" width="195" height="130" rx="10"/><text class="tb" x="312.5" y="42.0" text-anchor="middle">Con Validate</text><text class="tm" x="312.5" y="61.0" text-anchor="middle">código · versión</text><text class="tm" x="312.5" y="80.0" text-anchor="middle">XLIFF · Synchronize</text><text class="ta" x="312.5" y="99.0" text-anchor="middle">✓ ACEPTAR</text><text class="tm" x="312.5" y="118.0" text-anchor="middle">todo correcto</text><rect class="box" x="10" y="166" width="400" height="100" rx="10"/><text class="tb" x="210.0" y="192.5" text-anchor="middle">Success criteria</text><text class="tm" x="210.0" y="211.5" text-anchor="middle">rating correcto para cada rango · XLIFF sin huecos</text><text class="tm" x="210.0" y="230.5" text-anchor="middle">modo de debug según acceso y momento</text><text class="tm" x="210.0" y="249.5" text-anchor="middle">datos conservados + upgrade verificado</text></svg><figcaption>Sin validación no hay evidencia de migración completa.</figcaption></figure>
+</section>
+<section id="s6" data-t="245">
+<div style="grid-column:1/-1"><div class="ts">4:05</div><h2>Resumen para el examen</h2><table><thead><tr><th>Situación</th><th>Respuesta</th><th>Trampa</th></tr></thead><tbody><tr><td><b>Enum y procedure nuevos</b></td><td>Aditivo: 1.2 → 1.3 (política)</td><td>No subir versión</td></tr><tr><td><b>Faltan textos en fr-FR</b></td><td>Añadir trans-units con el id del source</td><td>Inventar ids</td></tr><tr><td><b>Label Locked</b></td><td>Solo con GenerateLockedTranslations</td><td>Siempre en el target</td></tr><tr><td><b>Fallo que reproduzco</b></td><td>Interactive</td><td>Snapshot</td></tr><tr><td><b>Job nocturno en producción</b></td><td>Snapshot, Background</td><td>Attach reiniciando</td></tr><tr><td><b>Añadir un campo</b></td><td>Synchronize</td><td>Recreate o ForceSync</td></tr><tr><td><b>Aceptar el upgrade</b></td><td>Con OnValidateUpgradePerCompany</td><td>Sin validación</td></tr></tbody></table></div>
+</section>
+</main>
+<p class="note">Fuente: <a href="https://learn.microsoft.com/en-us/training/modules/create-debug-deploy-business-central-extension/exercise" target="_blank">Exercise: Complete and deploy a diagnosable extension</a> (Microsoft Learn). Todo el código, los logs y el XLIFF son de la unidad, recortados (en el snapshot se omiten <code>name</code>, <code>type</code> y <code>userId</code>).</p>
+
+<script>
+{
+const DUR=267.06, secs=[...document.querySelectorAll('section')], marks=secs.map(s=>+s.dataset.t);
+const names=["Task 1", "Task 2", "Task 3", "Task 4", "Decisión", "Resumen"];
+const tabs=document.getElementById('tabs'), aud=document.getElementById('aud'), play=document.getElementById('play'), fill=document.getElementById('fill'), time=document.getElementById('time'), st=document.getElementById('st');
+tabs.innerHTML=names.map((n,i)=>`<button data-i="${i}">${n}</button>`).join('');
+// Notion solo deja reproducir audio "data:" (media-src data:) pero sí deja hacer fetch a cdn.jsdelivr.net.
+// Por eso: se descarga el MP3 del repo vía jsDelivr y se convierte en data: URL.
+// Si falla, los esquemas avanzan con un reloj.
+const AUDIO_URL='https://cdn.jsdelivr.net/gh/elzanganocurioso-droid/fini-estudio@main/mb-820/030-exercise-diagnosable-extension/audio.mp3';
+let hasAudio=true;
+fetch(AUDIO_URL).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.blob()})
+ .then(b=>new Promise((ok,ko)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=ko;fr.readAsDataURL(b)}))
+ .then(d=>{aud.src=d})
+ .catch(e=>{hasAudio=false;st.textContent='audio: no carga ('+e.message+'), modo reloj'});
+aud.addEventListener('canplay',()=>{st.textContent='audio: listo'});
+aud.addEventListener('playing',()=>{st.textContent='audio: sonando'});
+aud.addEventListener('error',()=>{hasAudio=false;st.textContent='audio: no carga (modo reloj)'});
+let t=0,run=false,last=0,cur=-1;
+const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+function show(){
+  let i=0;marks.forEach((m,k)=>{if(t>=m)i=k});
+  fill.style.width=(t/DUR*100)+'%';time.textContent=fmt(t)+' / '+fmt(DUR);
+  if(i!==cur){cur=i;secs.forEach((s,k)=>s.classList.toggle('on',k===i));[...tabs.children].forEach((b,k)=>b.setAttribute('aria-current',k===i));
+    if(run)secs[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})}
+}
+function tick(now){if(!run)return;if(hasAudio)t=aud.currentTime;else{t+=(now-last)/1000;last=now}if(t>=DUR){t=DUR;stop()}show();requestAnimationFrame(tick)}
+function start(){run=true;play.textContent='❚❚ Pausa';last=performance.now();if(hasAudio){aud.currentTime=t;aud.play().catch(e=>{hasAudio=false;st.textContent='audio: bloqueado ('+e.name+'), modo reloj';last=performance.now()})}requestAnimationFrame(tick)}
+function stop(){run=false;play.textContent='▶ Play';if(hasAudio)aud.pause()}
+function seek(s){t=Math.max(0,Math.min(DUR,s));if(hasAudio)aud.currentTime=t;cur=-1;show();secs[cur].scrollIntoView({block:'center'})}
+play.addEventListener('click',()=>run?stop():start());
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)seek(marks[+b.dataset.i])});
+document.getElementById('prog').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();seek((e.clientX-r.left)/r.width*DUR)});
+aud.addEventListener('ended',stop);
+show();
+}
+</script>
+</body>
+</html>
